@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>Brooklyn RP</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="grade"></div>
+  <canvas id="fx"></canvas>
+
+  <!-- ============ INÍCIO ============ -->
+  <section class="tela ativa" id="t-inicio">
+    <div class="capa">
+      <div class="brilho"></div>
+      <div class="palavra">Brooklyn</div>
+      <div class="elenco">
+        <img src="assets/p1.webp" class="e e1" alt="" />
+        <img src="assets/p2.webp" class="e e2" alt="" />
+        <img src="assets/p4.webp" class="e e3" alt="" />
+      </div>
+      <div class="desce"></div>
+      <header class="topo">
+        <div class="marca"><img src="assets/logo.png" alt="" /><span><b>Brooklyn</b><i>Roleplay</i></span></div>
+        <button class="chip-conta" id="chipConta" data-ir="conta"><span id="chipNome">Entrar</span></button>
+      </header>
+    </div>
+
+    <div class="corpo">
+      <div class="kicker"><i id="pontinho"></i><span id="online">Conectando na cidade…</span><em id="tema" hidden></em></div>
+      <h1>Sua vida.<br /><span>Suas regras.</span></h1>
+      <p class="texto">Crie seu personagem, arrume um corre e escreva a sua história. Quem decide o rumo é você.</p>
+
+      <button class="jogar" id="jogar"><span>Jogar</span><small>Abre o MobileSA com o IP do Brooklyn</small></button>
+      <button class="ip" id="ip"><small>IP do servidor · toque pra copiar</small><b>191.96.78.19:22077</b></button>
+
+      <h2 class="sec">Novidades <a data-ir="novidades">Ver tudo</a></h2>
+      <div class="carrossel" id="carrossel"></div>
+
+      <h2 class="sec">Quem você vai ser?</h2>
+      <div class="papeis">
+        <div class="papel"><img src="assets/p1.webp" alt="" /><b>O trabalhador</b><span>Bate ponto e junta cada centavo.</span></div>
+        <div class="papel"><img src="assets/p2.webp" alt="" /><b>O fora da lei</b><span>Rota, esquema e lealdade.</span></div>
+        <div class="papel"><img src="assets/p3.webp" alt="" /><b>O empresário</b><span>Mexe com a economia da cidade.</span></div>
+        <div class="papel"><img src="assets/p4.webp" alt="" /><b>A dona da quebrada</b><span>Ninguém faz nada sem ela saber.</span></div>
+        <div class="papel"><img src="assets/p5.webp" alt="" /><b>O piloto</b><span>Racha de madrugada, carro no talo.</span></div>
+        <div class="papel"><img src="assets/p6.webp" alt="" /><b>A sombra</b><span>Melhor ninguém saber de onde veio.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOVIDADES ============ -->
+  <section class="tela" id="t-novidades">
+    <div class="cab"><h1>Novidades da <span>cidade</span></h1></div>
+    <div class="corpo"><div class="feed" id="feed"></div></div>
+  </section>
+
+  <!-- ============ JOGAR PELO CELULAR ============ -->
+  <section class="tela" id="t-guia">
+    <div class="cab"><h1>Como <span>jogar</span></h1><p>Três passos e você tá na cidade.</p></div>
+    <div class="corpo">
+      <ol class="passos">
+        <li><b>01</b><div><h3>Instale o MobileSA</h3><p>É o app que roda o MTA no Android. Baixe pela Play Store.</p><button class="btn" id="baixarMSA">Abrir na Play Store</button></div></li>
+        <li><b>02</b><div><h3>Faça a WL no Discord</h3><p>Entre no Discord, leia as regras e responda à whitelist.</p><button class="btn" data-link="discord">Abrir o Discord</button></div></li>
+        <li><b>03</b><div><h3>Adicione o Brooklyn</h3><p>No MobileSA, toque em adicionar servidor, cole o IP e salve nos favoritos. Depois é só tocar em Jogar aqui no app.</p><button class="btn btn--rosa" id="copiarIP">Copiar IP</button></div></li>
+      </ol>
+      <div class="links">
+        <button data-link="regras">Regras da cidade <i>→</i></button>
+        <button data-link="forum">Fórum <i>→</i></button>
+        <button data-link="site">Site oficial <i>→</i></button>
+        <button data-link="discord">Discord <i>→</i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTA ============ -->
+  <section class="tela" id="t-conta">
+    <div class="cab"><h1>Sua <span>conta</span></h1><p id="contaSub">Entre com a mesma conta e senha do jogo.</p></div>
+    <div class="corpo">
+      <form class="login" id="login">
+        <label>Conta<input id="lConta" autocomplete="username" autocapitalize="off" spellcheck="false" /></label>
+        <label>Senha<input id="lSenha" type="password" autocomplete="current-password" /></label>
+        <button class="jogar jogar--menor" type="submit"><span>Entrar</span></button>
+        <p class="erro" id="lErro" hidden></p>
+      </form>
+      <div id="perfil" hidden>
+        <div class="perfil-topo">
+          <div class="avatar" id="pAvatar"></div>
+          <div><h3 id="pNome"></h3><span id="pCargo"></span></div>
+        </div>
+        <div class="numeros">
+          <div><b id="pPV">0</b><small>PV</small></div>
+          <div><b id="pChars">0</b><small>Personagens</small></div>
+          <div><b id="pTop">0</b><small>Tópicos</small></div>
+        </div>
+        <div class="chars" id="pLista"></div>
+        <button class="btn btn--linha" id="sair">Sair da conta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- barra de baixo -->
+  <nav class="abas">
+    <button class="ativa" data-ir="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+    <button data-ir="novidades"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>Novidades</span></button>
+    <button data-ir="guia"><svg viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM11 17h2"/></svg><span>Jogar</span></button>
+    <button data-ir="conta"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>Conta</span></button>
+  </nav>
+
+  <div class="aviso" id="aviso" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

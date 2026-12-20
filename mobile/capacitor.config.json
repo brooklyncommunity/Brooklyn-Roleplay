@@ -1,0 +1,12 @@
+{
+  "appId": "br.com.brooklynroleplay.app",
+  "appName": "Brooklyn RP",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "android": { "backgroundColor": "#000000", "allowMixedContent": false },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#000000", "showSpinner": false, "androidScaleType": "CENTER_INSIDE" },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#000000", "overlaysWebView": false }
+  }
+}
