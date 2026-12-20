@@ -295,6 +295,84 @@ PAG.feed = async () => {
   await mais();
   if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth' }), 400);
 };
+// ---------------------------------------------------------------- loja de PV (Pix · Mercado Pago)
+PAG.loja = async () => {
+  const raiz = $('#p-raiz');
+  const brl = n => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+  const pvf = n => Number(n || 0).toLocaleString('pt-BR');
+  raiz.innerHTML = `<div class="p-top"><div><h1 class="p-h1">Loja de <em>PV</em></h1><p class="p-sub">Compre PV no Pix e ele cai na sua conta sozinho, em segundos. Use no jogo (F2) para VIP, roupas e itens.</p></div></div><div id="lj"><div class="p-skel" style="height:360px"></div></div>`;
+  const r = await api('pv_loja');
+  if (!r.ok) { $('#lj').innerHTML = `<div class="p-card p-vazio">${esc(r.erro || 'Não consegui falar com a cidade agora.')}</div>`; return; }
+  const ST = { pago: ['ok', 'Pago · PV entregue'], pendente: ['o', 'Esperando o Pix'], criando: ['o', 'Gerando Pix'], expirado: ['', 'Venceu'], recusado: ['', 'Recusado'], cancelado: ['', 'Cancelado'], falhou: ['', 'Não deu certo'], revisar: ['', 'Em análise'], aprovado: ['o', 'Pago · entregando'] };
+  let escolha = (r.pacotes.find(p => p.selo) || r.pacotes[1] || r.pacotes[0]).pv;
+  const valorDe = pv => Math.floor(pv / r.porReal);
+  $('#lj').innerHTML = `
+    ${r.ativa ? '' : '<div class="p-card lj-aviso">A loja do site abre em breve. Enquanto isso, nada é cobrado aqui.</div>'}
+    <div class="lj-grid">
+      <div class="p-card">
+        <div class="p-h2">1. Escolha quanto PV</div>
+        <div class="lj-pacotes">${r.pacotes.map(p => `<button class="lj-pac" data-pv="${p.pv}">${p.selo ? `<em>${esc(p.selo)}</em>` : ''}<b>${pvf(p.pv)}</b><small>PV</small><span>${brl(p.valor)}</span></button>`).join('')}</div>
+        <label class="lj-outro">Outro valor <input class="p-input" id="ljQtd" type="number" min="${r.minimo / 1000}" max="${r.maximo / 1000}" step="1" placeholder="em reais, ex.: 15"></label>
+        <div class="lj-resumo"><div><small>Você recebe</small><b id="ljPv">0 PV</b></div><div><small>Você paga</small><b id="ljVal">R$ 0,00</b></div></div>
+        ${TOKEN ? `<button class="btn btn--primary btn--lg lj-pagar" id="ljPagar" ${r.ativa ? '' : 'disabled'}><span>Pagar com Pix</span></button><p class="p-mute lj-conta">Os PV vão para a conta <b>${esc((eu() || {}).conta || '')}</b>${r.saldo != null ? ` · saldo atual ${pvf(r.saldo)} PV` : ''}.</p>`
+          : `<a class="btn btn--primary btn--lg lj-pagar" href="/perfil?volta=/loja"><span>Entre na sua conta para comprar</span></a><p class="p-mute lj-conta">Use a mesma conta e senha do jogo.</p>`}
+      </div>
+      <div class="p-card" id="ljPix"><div class="p-h2">2. Pague no Pix</div><div class="lj-vazio"><div class="lj-qr-ph"></div><p>Escolha o PV e toque em <b>Pagar com Pix</b>. O QR Code aparece aqui.</p><ul><li>Pagamento pelo Mercado Pago, com qualquer banco.</li><li>O PV cai sozinho assim que o Pix for aprovado.</li><li>Se estiver no jogo, chega um aviso na hora.</li></ul></div></div>
+    </div>
+    ${r.pedidos && r.pedidos.length ? `<div class="p-card" style="margin-top:16px"><div class="p-h2">Suas compras</div><div class="lj-hist">${r.pedidos.map(p => { const s = ST[p.status] || ['', p.status]; return `<div><b>${pvf(p.pv)} PV</b><span>${brl(p.valor)}</span><span class="p-tag ${s[0] === 'ok' ? 'p-tag--ok' : s[0] === 'o' ? 'p-tag--o' : ''}">${s[1]}</span><small>${new Date(p.criado * 1000).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small>${p.status === 'pendente' ? `<button class="btn btn--glass" data-ver="${p.id}"><span>Ver Pix</span></button>` : ''}</div>`; }).join('')}</div></div>` : ''}
+    <p class="p-mute lj-rodape">1.000 PV = R$ 1,00. PV é um item do jogo e não pode ser trocado de volta por dinheiro. Problema com uma compra? Abra um chamado no Discord com o número do pedido.</p>`;
+  const marcar = pv => {
+    escolha = pv;
+    $$('.lj-pac').forEach(b => b.classList.toggle('on', +b.dataset.pv === pv));
+    $('#ljPv').textContent = pvf(pv) + ' PV'; $('#ljVal').textContent = brl(valorDe(pv));
+  };
+  $$('.lj-pac').forEach(b => b.onclick = () => { $('#ljQtd').value = ''; marcar(+b.dataset.pv); });
+  $('#ljQtd').oninput = e => { const v = Math.floor(+e.target.value || 0); if (v >= r.minimo / 1000 && v <= r.maximo / 1000) marcar(v * 1000); };
+  marcar(escolha);
+
+  let vigia = null;
+  const mostrarPix = async id => {
+    clearInterval(vigia);
+    const box = $('#ljPix');
+    box.innerHTML = '<div class="p-h2">2. Pague no Pix</div><div class="p-skel" style="height:300px"></div>';
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    let tent = 0;
+    const olhar = async () => {
+      const x = await api('pv_pedido', { id });
+      if (!x.ok) { box.innerHTML = `<div class="p-h2">2. Pague no Pix</div><div class="p-vazio">${esc(x.erro)}</div>`; clearInterval(vigia); return; }
+      const p = x.pedido;
+      if (p.status === 'criando') { if (++tent > 20) { box.innerHTML = '<div class="p-h2">2. Pague no Pix</div><div class="p-vazio">O Pix está demorando para sair. Tente de novo em instantes.</div>'; clearInterval(vigia); } return; }
+      if (p.status === 'pago' || p.status === 'aprovado') {
+        clearInterval(vigia);
+        box.innerHTML = `<div class="lj-ok"><div class="lj-ok__i">✓</div><h3>Pagamento aprovado!</h3><p><b>${pvf(p.pv)} PV</b> entraram na sua conta. Abra a loja no jogo (F2) e aproveite.</p><a class="btn btn--glass" href="/loja"><span>Comprar mais</span></a></div>`;
+        return;
+      }
+      if (p.status !== 'pendente') { clearInterval(vigia); box.innerHTML = `<div class="p-h2">2. Pague no Pix</div><div class="p-vazio">${p.status === 'falhou' ? 'Não consegui gerar o Pix agora. Tente de novo em alguns minutos.' : 'Esse Pix não vale mais. Gere outro.'}</div>`; return; }
+      if (!box.querySelector('.lj-qr')) {
+        box.innerHTML = `<div class="p-h2">2. Pague no Pix · pedido #${p.id}</div><div class="lj-pix">
+          <div class="lj-qr">${p.qrImg ? `<img alt="QR Code do Pix" src="data:image/png;base64,${p.qrImg}">` : ''}</div>
+          <div class="lj-pix__info"><div class="lj-valor">${brl(p.valor)}</div><div class="p-mute">${pvf(p.pv)} PV · vence em <b id="ljTempo">--:--</b></div>
+          <ol><li>Abra o app do seu banco e escolha <b>Pix</b>.</li><li>Escaneie o QR Code ou use o <b>copia e cola</b>.</li><li>Pronto: esta tela avisa quando cair.</li></ol>
+          <textarea class="p-text lj-cc" readonly>${esc(p.qr || '')}</textarea><button class="btn btn--primary" id="ljCopiar"><span>Copiar código Pix</span></button>
+          <div class="lj-esperando"><i></i>Esperando o pagamento…</div></div></div>`;
+        $('#ljCopiar').onclick = async () => { try { await navigator.clipboard.writeText(p.qr); } catch (e) { box.querySelector('.lj-cc').select(); document.execCommand('copy'); } $('#ljCopiar span').textContent = 'Copiado!'; setTimeout(() => $('#ljCopiar') && ($('#ljCopiar span').textContent = 'Copiar código Pix'), 2000); };
+      }
+      const resta = Math.max(0, p.expira - Math.floor(Date.now() / 1000));
+      const t = $('#ljTempo'); if (t) t.textContent = resta ? `${String(Math.floor(resta / 60)).padStart(2, '0')}:${String(resta % 60).padStart(2, '0')}` : 'agora';
+    };
+    await olhar();
+    vigia = setInterval(olhar, 4000);
+  };
+  $('#ljPagar')?.addEventListener('click', async () => {
+    const b = $('#ljPagar'); b.disabled = true; b.querySelector('span').textContent = 'Gerando Pix…';
+    const x = await api('pv_criar', { pv: escolha });
+    b.disabled = false; b.querySelector('span').textContent = 'Pagar com Pix';
+    if (!x.ok) { if (x.sair) location.href = '/perfil?volta=/loja'; else alert(x.erro || 'Não deu certo.'); return; }
+    mostrarPix(x.pedido);
+  });
+  $$('[data-ver]').forEach(b => b.onclick = () => mostrarPix(+b.dataset.ver));
+};
+
 // novidades da página inicial: as 3 últimas do Feed viram faixas (se não tiver post, ficam as faixas-surpresa)
 async function feedInicio() {
   const el = $('#p-feed-home'); if (!el) return;

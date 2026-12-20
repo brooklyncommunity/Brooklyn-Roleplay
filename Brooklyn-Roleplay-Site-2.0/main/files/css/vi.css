@@ -284,3 +284,46 @@ body[data-pagina="regras"] .p-card li, body[data-pagina="regras"] .p-card p { fo
               conic-gradient(from 150deg at 50% 0, #f4c542 0 60deg, transparent 0) 14px 0 / 28px 14px repeat-x;
 }
 @keyframes viPisca { 50% { filter: drop-shadow(0 0 1px rgba(255,255,255,.2)) brightness(.55); } }
+
+/* ---------- Loja de PV ---------- */
+.p-tag--ok { background: rgba(43,212,106,.16); color: #7dffad; }
+.lj-aviso { margin-bottom: 16px; border-color: var(--pink-a); }
+.lj-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lj-grid { grid-template-columns: 1fr; } }
+.lj-pacotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; }
+.lj-pac { position: relative; padding: 18px 12px 14px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.12); background: #0b0b0d; text-align: center; transition: border-color .2s, transform .2s; }
+.lj-pac:hover { border-color: rgba(255,255,255,.4); transform: translateY(-2px); }
+.lj-pac.on { border-color: var(--pink); background: linear-gradient(180deg, var(--orange-soft), #0b0b0d); }
+.lj-pac em { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 2px 8px; border-radius: 4px; background: var(--pink); color: #fff; font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .12em; }
+.lj-pac b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1; }
+.lj-pac small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .2em; color: var(--pink); margin-bottom: 8px; }
+.lj-pac span { font-weight: 700; color: var(--text-dim); }
+.lj-outro { display: grid; gap: 6px; margin-top: 14px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-mute); }
+.lj-resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; padding: 16px; border-radius: 8px; background: rgba(255,255,255,.04); }
+.lj-resumo small { display: block; font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.lj-resumo b { font-family: var(--font-display); font-weight: 400; font-size: 34px; }
+.lj-pagar { width: 100%; justify-content: center; }
+.lj-pagar[disabled] { opacity: .45; cursor: not-allowed; }
+.lj-conta { margin-top: 10px; text-align: center; }
+.lj-vazio { text-align: center; color: var(--text-dim); }
+.lj-vazio ul { text-align: left; margin: 16px auto 0; max-width: 340px; display: grid; gap: 6px; padding-left: 18px; font-size: .92rem; }
+.lj-qr-ph { width: 180px; height: 180px; margin: 10px auto 16px; border-radius: 10px; border: 2px dashed rgba(255,255,255,.15); background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 10px, transparent 10px 20px); }
+.lj-pix { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 560px) { .lj-pix { grid-template-columns: 1fr; } .lj-qr { margin: 0 auto; } }
+.lj-qr { width: 220px; height: 220px; padding: 10px; border-radius: 10px; background: #fff; }
+.lj-qr img { width: 100%; height: 100%; image-rendering: pixelated; }
+.lj-valor { font-family: var(--font-display); font-size: 44px; line-height: 1; }
+.lj-pix ol { margin: 14px 0; padding-left: 18px; display: grid; gap: 4px; color: var(--text-dim); font-size: .92rem; }
+.lj-cc { width: 100%; min-height: 70px; font-family: var(--font-mono); font-size: 11px; margin-bottom: 10px; resize: none; }
+.lj-esperando { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: .88rem; color: var(--text-dim); }
+.lj-esperando i { width: 10px; height: 10px; border-radius: 50%; background: var(--pink); animation: viPulse2 1.4s infinite; }
+@keyframes viPulse2 { 50% { opacity: .25; } }
+.lj-ok { text-align: center; padding: 26px 10px; }
+.lj-ok__i { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: #2bd46a; color: #000; font-size: 36px; font-weight: 900; }
+.lj-ok h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 40px; }
+.lj-ok p { color: var(--text-dim); margin: 8px 0 18px; }
+.lj-hist { display: grid; gap: 8px; }
+.lj-hist > div { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,.03); }
+.lj-hist small { color: var(--text-mute); margin-left: auto; }
+.lj-hist .btn { height: 34px; padding: 0 12px; font-size: .7rem; }
+.lj-rodape { margin-top: 18px; font-size: .82rem; }
