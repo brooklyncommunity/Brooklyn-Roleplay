@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'" />
+  <title>Brooklyn Launcher</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="grade"></div>
+  <div class="brilho"></div>
+  <canvas id="fx"></canvas>
+  <div class="palavra">Brooklyn</div>
+  <div class="elenco">
+    <img src="../assets/p6.webp" class="e e1" alt="" />
+    <img src="../assets/p3.webp" class="e e2" alt="" />
+    <img src="../assets/p2.webp" class="e e3" alt="" />
+    <img src="../assets/p4.webp" class="e e4" alt="" />
+    <img src="../assets/p5.webp" class="e e5" alt="" />
+  </div>
+  <div class="sombra"></div>
+
+  <!-- barra de cima (arrasta a janela) -->
+  <header class="topo">
+    <div class="marca"><img src="../assets/logo.png" alt="" /><span><b>Brooklyn</b><i>Roleplay</i></span></div>
+    <nav>
+      <button class="ativo" data-aba="inicio">Início</button>
+      <button data-aba="novidades">Novidades</button>
+      <button data-link="regras">Regras</button>
+      <button data-link="forum">Fórum</button>
+      <button data-link="discord">Discord</button>
+      <button data-link="site">Site</button>
+    </nav>
+    <div class="janela">
+      <button data-j="min" title="Minimizar"><svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg></button>
+      <button data-j="fechar" class="x" title="Fechar"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" /></svg></button>
+    </div>
+  </header>
+
+  <!-- início -->
+  <main class="aba" id="aba-inicio">
+    <div class="kicker"><i id="pontinho"></i><span id="online">Conectando na cidade…</span><em id="tema" hidden></em></div>
+    <h1>Sua vida.<br /><span>Suas regras.</span></h1>
+    <p class="texto">Crie seu personagem, arrume um corre e escreva a sua história. Quem decide o rumo é você.</p>
+
+    <section class="noticia" id="noticia">
+      <div class="noticia__img" id="nImg"></div>
+      <div class="noticia__txt">
+        <em id="nSelo">Novidade</em>
+        <h3 id="nTitulo">Tá chegando coisa na cidade.</h3>
+        <p id="nSub">Fica de olho: as novidades aparecem aqui primeiro.</p>
+      </div>
+      <div class="noticia__pontos" id="nPontos"></div>
+    </section>
+  </main>
+
+  <!-- novidades -->
+  <main class="aba" id="aba-novidades" hidden>
+    <h2>Novidades da <span>cidade</span></h2>
+    <div class="lista" id="lista"></div>
+  </main>
+
+  <!-- barra de baixo -->
+  <footer class="base">
+    <div class="checks">
+      <div class="check" id="cGTA"><i></i><div><b>GTA San Andreas</b><small>Procurando…</small></div></div>
+      <div class="check" id="cMTA"><i></i><div><b>MTA:SA</b><small>Procurando…</small></div></div>
+      <div class="check" id="cCID"><i></i><div><b>Cidade</b><small>Conectando…</small></div></div>
+    </div>
+    <div class="acao">
+      <label class="opt"><input type="checkbox" id="fechar" /> <span>Fechar o launcher ao jogar</span></label>
+      <button class="jogar" id="jogar"><span id="jogarTxt">Jogar</span><small id="jogarSub">191.96.78.19:22077</small><b class="barra" id="barra"></b></button>
+    </div>
+  </footer>
+  <div class="versao" id="versao"></div>
+  <div class="aviso" id="aviso" hidden></div>
+
+  <!-- quando falta o GTA -->
+  <div class="modal" id="modalGTA" hidden>
+    <div class="modal__box">
+      <h3>Falta o <span>GTA San Andreas</span></h3>
+      <p>Pra jogar no Brooklyn você precisa ter o GTA San Andreas (PC) instalado. O MTA roda em cima dele.</p>
+      <ol>
+        <li>Instale o seu GTA San Andreas no PC.</li>
+        <li>Volte aqui e clique em <b>Jogar</b>. O launcher instala o MTA pra você.</li>
+      </ol>
+      <p class="mini">Já tem o GTA e mesmo assim apareceu isso? Clique em "Continuar mesmo assim": o instalador do MTA deixa você escolher a pasta do jogo.</p>
+      <div class="modal__btns">
+        <button class="btn" data-fecha>Entendi</button>
+        <button class="btn btn--rosa" id="continuar">Continuar mesmo assim</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "name": "brooklyn-launcher",
+  "productName": "Brooklyn Launcher",
+  "version": "1.0.0",
+  "description": "Launcher oficial do Brooklyn Roleplay",
+  "author": "Brooklyn Roleplay",
+  "homepage": "https://www.brooklynroleplay.com.br",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "br.com.brooklynroleplay.launcher",
+    "productName": "Brooklyn Launcher",
+    "copyright": "Brooklyn Roleplay",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "ui/**",
+      "assets/**",
+      "node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2",
+      "node_modules/@fontsource/inter/files/inter-latin-{400,600,800}-normal.woff2",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Brooklyn-Launcher-Setup.${ext}",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Brooklyn Roleplay",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallDisplayName": "Brooklyn Launcher",
+      "language": "1046"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "brooklyncommunity",
+        "repo": "brooklyn-roleplay",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+name: Launcher Brooklyn
+
+# Gera o instalador do launcher no Windows e publica na aba Releases.
+# Para lançar versão nova: aumente "version" em launcher/package.json e faça push.
+on:
+  push:
+    branches: [main]
+    paths: ['launcher/package.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx electron-builder --win nsis --x64 --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
