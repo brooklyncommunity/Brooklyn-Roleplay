@@ -69,7 +69,7 @@ function botaoConta() {
   const el = $('#p-conta'); if (!el) return;
   const e = TOKEN && eu();
   if (e) {
-    el.innerHTML = `<a class="p-conta" href="/perfil"><span class="p-ini" data-ini="${esc(ini(e.nome))}">${e.foto ? `<img data-src="${esc(e.foto)}" alt="">` : esc(ini(e.nome))}</span><span class="hide-sm">${esc(e.nome)}</span></a>`;
+    el.innerHTML = `${e.equipe ? `<a class="btn btn--primary p-studio" href="/studio" title="Abrir o BK Studio"><span>BK Studio</span></a>` : ''}<a class="p-conta" href="/perfil"><span class="p-ini" data-ini="${esc(ini(e.nome))}">${e.foto ? `<img data-src="${esc(e.foto)}" alt="">` : esc(ini(e.nome))}</span><span class="hide-sm">${esc(e.nome)}</span></a>`;
     imagens(el);
   } else {
     el.innerHTML = `<a class="btn btn--glass" href="/perfil"><span>Entrar</span></a>`;
@@ -84,10 +84,11 @@ PAG.perfil = async () => {
   const raiz = $('#p-raiz');
   if (!TOKEN) return telaLogin(raiz);
   raiz.innerHTML = '<div class="p-skel" style="height:320px"></div>';
-  const r = await api('eu');
+  const r = await api('eu', { querStudio: !ls.get('bk:token') });
   if (!r.ok) { if (!TOKEN) return telaLogin(raiz, r.erro); raiz.innerHTML = `<div class="p-card p-vazio">${esc(r.erro)}</div>`; return; }
   const p = r.perfil;
   ls.set('bk:eu', JSON.stringify({ nome: p.nome, conta: p.conta, foto: p.personagens[0]?.foto, equipe: p.equipe }));
+  if (p.studio) { ls.set('bk:token', p.studio); ls.set('bk:conta', p.conta); }
   botaoConta();
   desenharPerfil(raiz, p, true);
 };
@@ -112,6 +113,7 @@ function telaLogin(raiz, erro) {
     $('#lb').disabled = false;
     if (!r.ok) { $('#le').textContent = r.erro; return; }
     TOKEN = r.token; ls.set('bk:portal', TOKEN);
+    if (r.studio) { ls.set('bk:token', r.studio); ls.set('bk:conta', r.conta); }   // já entra no BK Studio junto
     const volta = params.get('volta');
     if (volta && volta.startsWith('/')) location.href = volta; else PAG.perfil();
   };
@@ -153,7 +155,7 @@ function desenharPerfil(raiz, p, meu) {
   $$('.p-aba', raiz).forEach(b => b.onclick = () => mostrar(+b.dataset.i));
   if (p.personagens.length) mostrar(0); else imagens(raiz);
   if (meu) {
-    $('#p-sair').onclick = async () => { await api('sair'); TOKEN = null; ls.set('bk:portal', null); ls.set('bk:eu', null); botaoConta(); PAG.perfil(); };
+    $('#p-sair').onclick = async () => { await api('sair'); TOKEN = null; ls.set('bk:portal', null); ls.set('bk:eu', null); ls.set('bk:token', null); botaoConta(); PAG.perfil(); };
     $('#pv-salvar').onclick = async () => { const r = await api('preferencias', { invPublico: $('#pv-inv').checked, bio: $('#pv-bio').value }); toast(r.ok ? r.msg : r.erro, !r.ok); };
   }
 }
@@ -267,13 +269,53 @@ PAG.topico = async () => {
   $$('[data-apr]', raiz).forEach(b => b.onclick = () => mod({ id: +b.dataset.apr, acao: 'apagarResposta' }, 'Apagar essa resposta?'));
 };
 
+
+// ---------------------------------------------------------------- FEED
+function cardFeed(p, grande) {
+  return `<article class="p-feed ${grande ? 'p-feed--grande' : ''}" id="post-${p.id}">
+    <div class="p-feed__capa">${p.img ? `<img data-src="${esc(p.img)}" alt="">` : ''}<div class="p-feed__sobre">${p.destaque ? `<span class="p-feed__selo">${esc(p.destaque)}</span>` : ''}<h2>${p.fixo ? '📌 ' : ''}${esc(p.titulo)}</h2>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}</div></div>
+    <div class="p-feed__corpo">${p.texto ? `<div class="p-feed__texto">${esc(p.texto)}</div>` : ''}
+      <div class="p-feed__pe"><span class="p-mute">${esc(p.autor)} · ${data(p.criado)}</span>${p.link ? `<a class="btn btn--primary" href="${esc(p.link)}" target="_blank" rel="noopener"><span>Saiba mais</span></a>` : ''}</div></div></article>`;
+}
+PAG.feed = async () => {
+  const raiz = $('#p-raiz');
+  raiz.innerHTML = `<div class="p-top"><div><h1 class="p-h1">Feed da <em>cidade</em></h1><p class="p-sub">Novidades, eventos e atualizações do Brooklyn, direto da equipe.</p></div></div><div id="p-feed"><div class="p-skel" style="height:420px"></div></div>`;
+  let pag = 0, acabou = false;
+  const mais = async () => {
+    const r = await api('feed', { pagina: pag, limite: 8 });
+    const l = r.lista || [];
+    if (!pag) $('#p-feed').innerHTML = l.length ? '<div class="p-feed-lista"></div>' : `<div class="p-card p-vazio">${esc(r.erro || 'Nenhuma novidade ainda.')}</div>`;
+    const alvo = $('.p-feed-lista');
+    if (alvo) alvo.insertAdjacentHTML('beforeend', l.map((p, i) => cardFeed(p, !pag && i === 0)).join(''));
+    acabou = l.length < 8; pag++;
+    $('#p-mais')?.remove();
+    if (!acabou && alvo) alvo.insertAdjacentHTML('afterend', '<div style="text-align:center;margin-top:20px" id="p-mais"><button class="btn btn--glass"><span>Ver mais</span></button></div>'), $('#p-mais button').onclick = mais;
+    imagens($('#p-feed'));
+  };
+  await mais();
+  if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth' }), 400);
+};
+// prévia do feed na página inicial
+async function feedInicio() {
+  const el = $('#p-feed-home'); if (!el) return;
+  const r = await api('feed', { limite: 3 });
+  const l = r.lista || [];
+  if (!l.length) { el.closest('section')?.remove(); return; }
+  el.innerHTML = `<div class="p-feed-tres">${l.map(p => `<a href="/feed#post-${p.id}" class="p-feed-mini"><div class="p-feed__capa">${p.img ? `<img data-src="${esc(p.img)}" alt="">` : ''}<div class="p-feed__sobre">${p.destaque ? `<span class="p-feed__selo">${esc(p.destaque)}</span>` : ''}<h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}</div></div></a>`).join('')}</div>`;
+  imagens(el);
+}
+
 // ---------------------------------------------------------------- início
 document.addEventListener('DOMContentLoaded', () => {
   botaoConta();
   // atualiza "quem sou" em segundo plano (foto, cargo, se a sessão venceu)
-  if (TOKEN && !document.body.dataset.pagina?.startsWith('perfil')) api('eu').then(r => { if (r.ok) { const p = r.perfil; ls.set('bk:eu', JSON.stringify({ nome: p.nome, conta: p.conta, foto: p.personagens[0]?.foto, equipe: p.equipe })); } botaoConta(); });
+  if (TOKEN) api('eu', { querStudio: !ls.get('bk:token') }).then(r => {
+    if (r.ok) { const p = r.perfil; ls.set('bk:eu', JSON.stringify({ nome: p.nome, conta: p.conta, foto: p.personagens[0]?.foto, equipe: p.equipe })); if (p.studio) { ls.set('bk:token', p.studio); ls.set('bk:conta', p.conta); } }
+    botaoConta();
+  });
   const pg = document.body.dataset.pagina;
   if (PAG[pg]) PAG[pg]();
+  feedInicio();
   // menu do celular
   const b = $('#burger'), n = $('#nav');
   if (pg && b && n && !b.dataset.ok) { b.dataset.ok = 1; b.onclick = () => { const on = n.classList.toggle('is-open'); b.setAttribute('aria-expanded', on); }; }
