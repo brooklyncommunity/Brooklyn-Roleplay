@@ -1,0 +1,18 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/studio", "destination": "/brooklyn_bkstudio/", "permanent": false },
+    { "source": "/studio/", "destination": "/brooklyn_bkstudio/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/mta/:fn", "destination": "http://191.96.78.19:22199/brooklyn_bkstudio/call/:fn" },
+    { "source": "/brooklyn_bkstudio/:path*", "destination": "http://191.96.78.19:22199/brooklyn_bkstudio/:path*" },
+    { "source": "/jogador/:conta", "destination": "/jogador.html" },
+    { "source": "/forum/topico/:id", "destination": "/topico.html" },
+    { "source": "/forum/:cat", "destination": "/forum.html" }
+  ],
+  "headers": [
+    { "source": "/api/mta/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/brooklyn_bkstudio/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ]
+}

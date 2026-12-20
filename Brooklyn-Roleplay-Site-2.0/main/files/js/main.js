@@ -8,8 +8,7 @@
   /* ============ CONFIG — edite aqui ============ */
   const CONFIG = {
     ip: '191.96.78.19:22077',
-    whatsapp: '5575992026081',            // DDI + DDD + número, só dígitos
-    discord: 'https://discord.gg/Z6g32S2Fvn',
+    discord: 'https://discord.gg/KSP7CSW2YY',
     natal: true,                          // neve caindo no site (false pra desligar)
     // Logo do site. Quando salvar a natalina, troque para 'main/files/images/logo-natal.png'
     logo: 'main/files/images/logo.png'
@@ -218,90 +217,6 @@
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 50) openLightbox(lbIndex + (dx < 0 ? 1 : -1));
     touchX = null;
-  });
-
-  /* ============ Inscrição (sem banco de dados) ============ */
-  const form = $('#signupForm');
-  const hist = $('#f-historia');
-  const histCount = $('#histCount');
-  const DRAFT_KEY = 'bkrp_inscricao_rascunho';
-
-  // rascunho só no navegador da pessoa (opcional)
-  try {
-    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-    if (d) Object.keys(d).forEach((k) => { const el = form.elements[k]; if (el && el.type !== 'checkbox') el.value = d[k]; });
-  } catch (e) { /* sem storage, segue */ }
-  const saveDraft = () => {
-    try {
-      const d = {};
-      ['nome', 'idade', 'discord', 'personagem', 'experiencia', 'origem', 'historia'].forEach((k) => { d[k] = form.elements[k].value; });
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
-    } catch (e) { /* ignora */ }
-  };
-  const updCount = () => { histCount.textContent = hist.value.length; };
-  hist.addEventListener('input', updCount); updCount();
-  form.addEventListener('input', (e) => {
-    const f = e.target.closest('.field, .check');
-    if (f) f.classList.remove('is-invalid');
-    saveDraft();
-  });
-
-
-  function validate() {
-    let firstBad = null;
-    const required = ['nome', 'idade', 'discord', 'personagem', 'experiencia', 'historia'];
-    required.forEach((k) => {
-      const el = form.elements[k];
-      let bad = !el.value.trim();
-      if (k === 'idade') { const n = parseInt(el.value, 10); bad = !(n >= 18 && n <= 99); }
-      if (k === 'historia') bad = el.value.trim().length < 30;
-      el.closest('.field').classList.toggle('is-invalid', bad);
-      if (bad && !firstBad) firstBad = el;
-    });
-    const reg = form.elements.regras;
-    $('#f-regras-wrap').classList.toggle('is-invalid', !reg.checked);
-    if (!reg.checked && !firstBad) firstBad = reg;
-
-    if (firstBad) {
-      firstBad.focus({ preventScroll: false });
-      const idade = parseInt(form.elements.idade.value, 10);
-      if (form.elements.idade.value && idade < 18) toast('O Brooklyn é só para maiores de 18 anos.');
-      else if (firstBad === form.elements.historia && hist.value.trim()) toast('Conta um pouco mais da história (mínimo 30 caracteres).');
-      else toast('Preencha os campos obrigatórios.');
-      return false;
-    }
-    return true;
-  }
-
-  function buildMessage() {
-    const v = (k) => form.elements[k].value.trim();
-    return [
-      '📝 *INSCRIÇÃO WL — BROOKLYN ROLEPLAY*',
-      '',
-      '👤 *Nome/apelido:* ' + v('nome'),
-      '🎂 *Idade:* ' + v('idade'),
-      '💬 *Discord:* ' + v('discord'),
-      '🎭 *Personagem:* ' + v('personagem'),
-      '🎮 *Experiência com RP:* ' + v('experiencia'),
-      '📍 *Conheceu por:* ' + (v('origem') || 'Não informado'),
-      '',
-      '📖 *História do personagem:*',
-      v('historia'),
-      '',
-      '✅ Confirmo ter 18+ e respeitar as regras.',
-      '— enviado pelo site brooklynroleplay.com'
-    ].join('\n');
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    const msg = buildMessage();
-
-    const url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
-    window.open(url, '_blank', 'noopener');
-    toast('Abrindo o WhatsApp… é só apertar enviar!', 4000);
-    try { localStorage.removeItem(DRAFT_KEY); } catch (err) { /* ignora */ }
   });
 
   /* ============ Reveal ============ */

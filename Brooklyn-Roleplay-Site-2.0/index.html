@@ -6,13 +6,13 @@
   <title>Brooklyn Roleplay — Servidor de RP brasileiro no MTA:SA</title>
   <meta name="description" content="Brooklyn Roleplay: servidor brasileiro de roleplay para MTA:SA. Sistemas próprios, concessionária, tunagem, empregos, celular e muito mais. Closed Beta aberto — conecte em 191.96.78.19:22077." />
   <meta name="theme-color" content="#ff6a00" />
-  <link rel="canonical" href="https://brooklynroleplay.com/" />
+  <link rel="canonical" href="https://brooklynroleplay.com.br/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://brooklynroleplay.com/" />
+  <meta property="og:url" content="https://brooklynroleplay.com.br/" />
   <meta property="og:title" content="Brooklyn Roleplay — Closed Beta" />
   <meta property="og:description" content="A cidade abriu. Sistemas próprios, economia viva e histórias que ficam. Entre no servidor e no nosso Discord." />
-  <meta property="og:image" content="https://brooklynroleplay.com/main/files/images/og-banner.jpg" />
+  <meta property="og:image" content="https://brooklynroleplay.com.br/main/files/images/og-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" href="main/files/images/favicon.png" />
@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="main/files/css/style.css" />
+  <link rel="stylesheet" href="main/files/css/portal.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -73,17 +74,19 @@
           <a href="#galeria">Galeria</a>
           <a href="#como-entrar">Como entrar</a>
           <a href="#inscricao">Whitelist</a>
-          <a href="#apoiar">Apoiar</a>
-          <a href="#redes">Redes</a>
+          <a href="/forum">Fórum</a>
+          <a href="/regras">Regras</a>
+          <a href="/jogador">Jogadores</a>
         </nav>
 
         <div class="header__actions">
-          <a href="https://discord.gg/Z6g32S2Fvn" target="_blank" rel="noopener" class="btn btn--glass hide-sm">
+          <a href="https://discord.gg/KSP7CSW2YY" target="_blank" rel="noopener" class="btn btn--glass hide-sm">
             <svg><use href="#i-discord"/></svg><span>Discord</span>
           </a>
           <a href="mtasa://191.96.78.19:22077" class="btn btn--primary hide-sm js-connect">
             <svg><use href="#i-play"/></svg><span>Jogar</span>
           </a>
+          <span id="p-conta"><a class="btn btn--glass" href="/perfil"><span>Entrar</span></a></span>
           <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
         </div>
       </div>
@@ -112,7 +115,7 @@
             <a href="mtasa://191.96.78.19:22077" class="btn btn--primary btn--lg js-connect">
               <svg><use href="#i-play"/></svg><span>Conectar ao servidor</span>
             </a>
-            <a href="https://discord.gg/Z6g32S2Fvn" target="_blank" rel="noopener" class="btn btn--glass btn--lg">
+            <a href="https://discord.gg/KSP7CSW2YY" target="_blank" rel="noopener" class="btn btn--glass btn--lg">
               <svg><use href="#i-discord"/></svg><span>Entrar no Discord</span>
             </a>
           </div>
@@ -237,8 +240,8 @@
             <span class="step__num">02</span>
             <div class="step__icon"><svg><use href="#i-pen"/></svg></div>
             <h3>Faça a WL</h3>
-            <p>Preencha a inscrição básica e envie pro nosso WhatsApp. A WL e o resultado chegam por lá.</p>
-            <a href="#inscricao" class="btn btn--glass"><span>Ir pra inscrição</span><svg><use href="#i-arrow"/></svg></a>
+            <p>Entre no nosso Discord e faça a WL por lá. Aprovado, você cria a conta direto no jogo.</p>
+            <a href="#inscricao" class="btn btn--glass"><span>Como fazer a WL</span><svg><use href="#i-arrow"/></svg></a>
           </article>
           <article class="step glass" data-reveal data-delay="2">
             <span class="step__num">03</span>
@@ -258,75 +261,26 @@
           <span class="eyebrow" data-reveal>Whitelist oficial</span>
           <h2 class="h2" data-reveal data-delay="1">Bora fazer parte <em>do Brooklyn?</em></h2>
           <p class="lead" data-reveal data-delay="2">
-            A WL começa aqui: preencha a inscrição básica e ela vai direto pro nosso
-            WhatsApp oficial. Lá a equipe te manda a WL e te passa o resultado.
+            A WL agora é toda pelo <strong>Discord</strong>. Entre no servidor, faça a sua WL no canal certo
+            e acompanhe o resultado por lá mesmo.
           </p>
           <ol class="wlflow" data-reveal data-delay="3">
-            <li class="glass"><b>01</b><div><strong>Inscrição básica</strong><span>Preencha o formulário aqui no site.</span></div></li>
-            <li class="glass"><b>02</b><div><strong>WL pelo WhatsApp</strong><span>Você envia a inscrição e recebe as perguntas da WL por lá.</span></div></li>
-            <li class="glass"><b>03</b><div><strong>Resultado e liberação</strong><span>Aprovado, é só conectar e entrar na cidade.</span></div></li>
+            <li class="glass"><b>01</b><div><strong>Entre no Discord</strong><span>Clique no botão e entre no servidor oficial.</span></div></li>
+            <li class="glass"><b>02</b><div><strong>Faça a WL</strong><span>No canal de whitelist, responda às perguntas sobre RP e regras.</span></div></li>
+            <li class="glass"><b>03</b><div><strong>Aprovado? Bora jogar</strong><span>Conecte no servidor, crie sua conta e já entra na cidade.</span></div></li>
           </ol>
           <div class="notice glass" data-reveal data-delay="4">
             <svg><use href="#i-shield"/></svg>
-            <span>Este site <strong>não guarda nenhum dado</strong>. Sua inscrição sai do seu navegador direto pra conversa no WhatsApp — nada fica salvo aqui.</span>
+            <span>Antes da WL, leia as <a href="/regras" style="color:var(--orange-2);font-weight:700">regras da cidade</a>. Requisitos: 18+, estar no Discord e respeitar as regras.</span>
           </div>
         </div>
-
-        <form class="form glass" id="signupForm" novalidate data-reveal data-delay="1">
-          <div class="form__grid">
-            <div class="field">
-              <label for="f-nome">Seu nome ou apelido <i>*</i></label>
-              <input id="f-nome" name="nome" type="text" maxlength="60" placeholder="Como te chamamos?" required />
-            </div>
-            <div class="field">
-              <label for="f-idade">Idade <i>*</i></label>
-              <input id="f-idade" name="idade" type="number" min="18" max="99" inputmode="numeric" placeholder="Ex: 21" required />
-            </div>
-            <div class="field">
-              <label for="f-discord">Usuário do Discord <i>*</i></label>
-              <input id="f-discord" name="discord" type="text" maxlength="40" placeholder="Ex: kira.lyma" required />
-            </div>
-            <div class="field">
-              <label for="f-personagem">Nome do personagem <i>*</i></label>
-              <input id="f-personagem" name="personagem" type="text" maxlength="50" placeholder="Ex: Kira Lyma" required />
-            </div>
-            <div class="field">
-              <label for="f-exp">Experiência com RP <i>*</i></label>
-              <select id="f-exp" name="experiencia" required>
-                <option value="">Selecione…</option>
-                <option>Nunca joguei RP</option>
-                <option>Menos de 6 meses</option>
-                <option>De 6 meses a 2 anos</option>
-                <option>Mais de 2 anos</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-origem">Como conheceu o Brooklyn?</label>
-              <select id="f-origem" name="origem">
-                <option value="">Selecione…</option>
-                <option>Discord</option>
-                <option>TikTok</option>
-                <option>Instagram</option>
-                <option>YouTube</option>
-                <option>Indicação de amigo</option>
-                <option>Outro</option>
-              </select>
-            </div>
-            <div class="field field--full">
-              <label for="f-historia">Conte um pouco do seu personagem <i>*</i></label>
-              <textarea id="f-historia" name="historia" maxlength="800" placeholder="Quem ele é, de onde vem, o que busca na cidade…" required></textarea>
-              <span class="field__count"><span id="histCount">0</span>/800</span>
-            </div>
-            <div class="field field--full">
-              <label class="check" id="f-regras-wrap"><input type="checkbox" id="f-regras" name="regras" required /><span>Confirmo que tenho 18 anos ou mais e vou respeitar as regras do servidor.</span></label>
-            </div>
-          </div>
-
-          <div class="form__actions">
-            <button type="submit" class="btn btn--wpp btn--lg"><svg><use href="#i-whatsapp"/></svg><span>Enviar inscrição no WhatsApp</span></button>
-          </div>
-          <p class="form__hint">O WhatsApp abre com a inscrição já escrita — é só apertar enviar. Requisitos: 18+, estar no Discord e respeitar as regras.</p>
-        </form>
+        <div class="form glass" data-reveal data-delay="1" style="display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center">
+          <svg style="width:64px;height:64px;margin:0 auto;color:#5865f2"><use href="#i-discord"/></svg>
+          <h3 style="font-size:26px">WL pelo Discord</h3>
+          <p class="lead" style="margin:0 auto">Rápido, sem formulário e com resposta da equipe no próprio Discord.</p>
+          <a href="https://discord.gg/KSP7CSW2YY" target="_blank" rel="noopener" class="btn btn--primary btn--lg" style="justify-content:center"><svg><use href="#i-discord"/></svg><span>Fazer a WL no Discord</span></a>
+          <a href="/perfil" class="btn btn--glass" style="justify-content:center"><span>Já joga? Entre com a sua conta</span></a>
+        </div>
       </div>
     </section>
 
@@ -362,7 +316,7 @@
             <div><span>Favorecido</span><span>Brooklyn Roleplay</span></div>
             <div><span>Finalidade</span><span>Apoio ao projeto</span></div>
           </div>
-          <p class="pix__note"><strong>Depois de enviar</strong>, manda o comprovante no Discord ou no WhatsApp oficial pra receber sua tag de apoiador.</p>
+          <p class="pix__note"><strong>Depois de enviar</strong>, manda o comprovante no nosso Discord pra receber sua tag de apoiador.</p>
         </aside>
       </div>
     </section>
@@ -378,7 +332,7 @@
           <p class="lead" data-reveal data-delay="2">Clipes, novidades, eventos e bastidores do Brooklyn. Tudo em <strong>@bkrp.gg</strong>.</p>
         </div>
         <div class="socials">
-          <a class="social glass" style="--c:#5865f2" href="https://discord.gg/Z6g32S2Fvn" target="_blank" rel="noopener" data-reveal>
+          <a class="social glass" style="--c:#5865f2" href="https://discord.gg/KSP7CSW2YY" target="_blank" rel="noopener" data-reveal>
             <svg class="social__go"><use href="#i-out"/></svg>
             <div class="social__icon"><svg><use href="#i-discord"/></svg></div>
             <div><strong>Discord</strong><span>Comunidade oficial</span></div>
@@ -397,11 +351,6 @@
             <svg class="social__go"><use href="#i-out"/></svg>
             <div class="social__icon" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><svg><use href="#i-instagram"/></svg></div>
             <div><strong>Instagram</strong><span>@bkrp.gg</span></div>
-          </a>
-          <a class="social glass" style="--c:#25d366" href="https://wa.me/5575992026081" target="_blank" rel="noopener" data-reveal data-delay="4">
-            <svg class="social__go"><use href="#i-out"/></svg>
-            <div class="social__icon"><svg><use href="#i-whatsapp"/></svg></div>
-            <div><strong>WhatsApp</strong><span>(75) 99202-6081</span></div>
           </a>
         </div>
       </div>
@@ -444,6 +393,9 @@
             <li><a href="#sistemas">Sistemas</a></li>
             <li><a href="#galeria">Galeria</a></li>
             <li><a href="#inscricao">Whitelist</a></li>
+            <li><a href="/forum">Fórum</a></li>
+            <li><a href="/regras">Regras</a></li>
+            <li><a href="/perfil">Minha conta</a></li>
             <li><a href="#apoiar">Apoiar</a></li>
           </ul>
         </div>
@@ -458,14 +410,13 @@
         <div>
           <h4>Contato</h4>
           <ul>
-            <li><a href="https://discord.gg/Z6g32S2Fvn" target="_blank" rel="noopener">Discord oficial</a></li>
-            <li><a href="https://wa.me/5575992026081" target="_blank" rel="noopener">WhatsApp (75) 99202-6081</a></li>
+            <li><a href="https://discord.gg/KSP7CSW2YY" target="_blank" rel="noopener">Discord oficial</a></li>
             <li><a href="https://www.instagram.com/bkrp.gg" target="_blank" rel="noopener">Instagram @bkrp.gg</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© <span id="year">2026</span> Brooklyn Roleplay · brooklynroleplay.com</span>
+        <span>© <span id="year">2026</span> Brooklyn Roleplay · brooklynroleplay.com.br</span>
         <span>Projeto independente. Não afiliado à Rockstar Games, Take-Two ou ao MTA:SA.</span>
       </div>
     </div>
@@ -482,6 +433,7 @@
   <button class="to-top" id="toTop" aria-label="Voltar ao topo"><svg><use href="#i-up"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="/main/files/js/portal.js" defer></script>
   <script src="main/files/js/main.js"></script>
 </body>
 </html>
