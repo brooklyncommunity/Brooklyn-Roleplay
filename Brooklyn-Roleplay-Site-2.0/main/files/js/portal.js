@@ -295,13 +295,13 @@ PAG.feed = async () => {
   await mais();
   if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth' }), 400);
 };
-// prévia do feed na página inicial
+// novidades da página inicial: as 3 últimas do Feed viram faixas (se não tiver post, ficam as faixas-surpresa)
 async function feedInicio() {
   const el = $('#p-feed-home'); if (!el) return;
   const r = await api('feed', { limite: 3 });
-  const l = r.lista || [];
-  if (!l.length) { el.closest('section')?.remove(); return; }
-  el.innerHTML = `<div class="p-feed-tres">${l.map(p => `<a href="/feed#post-${p.id}" class="p-feed-mini"><div class="p-feed__capa">${p.img ? `<img data-src="${esc(p.img)}" alt="">` : ''}<div class="p-feed__sobre">${p.destaque ? `<span class="p-feed__selo">${esc(p.destaque)}</span>` : ''}<h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}</div></div></a>`).join('')}</div>`;
+  const l = (r.lista || []).filter(p => p.img);
+  if (!l.length) return;
+  el.innerHTML = l.map(p => `<a class="vi-faixa" href="/feed#post-${p.id}"><img data-src="${esc(p.img)}" alt=""><div class="container">${p.destaque ? `<span class="vi-selo">${esc(p.destaque)}</span>` : ''}<h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}</div></a>`).join('');
   imagens(el);
 }
 

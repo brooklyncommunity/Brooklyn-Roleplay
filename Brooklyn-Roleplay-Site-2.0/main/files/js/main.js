@@ -1,6 +1,5 @@
 /* =========================================================
-   BROOKLYN ROLEPLAY — SITE 2.0
-   100% estático: sem banco de dados, sem login, sem Supabase.
+   BROOKLYN ROLEPLAY — página inicial
    ========================================================= */
 (function () {
   'use strict';
@@ -9,68 +8,33 @@
   const CONFIG = {
     ip: '191.96.78.19:22077',
     discord: 'https://discord.gg/KSP7CSW2YY',
-    natal: true,                          // neve caindo no site (false pra desligar)
-    // Logo do site. Quando salvar a natalina, troque para 'main/files/images/logo-natal.png'
+    // link do instalador do Launcher Brooklyn (deixe vazio enquanto não tiver)
+    launcher: '',
     logo: 'main/files/images/logo.png'
   };
-
-  const IMG = 'main/files/images/galeria/';
-
-  /* Sistemas (aba "Sistemas") */
-  const SYSTEMS = [
-    { name: 'Criação de personagem', img: 'criacao-personagem', text: 'Monte seu personagem do jeito que quiser: nome, idade, nacionalidade e história. Tudo num painel limpo, com prévia em tempo real e tempo de jogo salvo.', tags: ['Até 3 personagens', 'Histórico', 'Prévia ao vivo'] },
-    { name: 'Troca rápida de personagem', img: 'tres-personagens', text: 'Tem mais de um personagem? Troque entre eles por um menu radial, sem sair do servidor e sem perder o progresso de nenhum.', tags: ['Menu radial', '3 slots', 'Sem relog'] },
-    { name: 'Concessionária futurista', img: 'concessionaria', text: 'Escolha o carro, veja velocidade e aceleração, personalize cor, faróis e rodas antes de comprar e faça o test drive pela cidade.', tags: ['Test drive', 'Customização', 'Dinheiro ou PV'] },
-    { name: 'Garagem', img: 'garagem', text: 'Seus veículos organizados com placa, status e desempenho. Resgate, compartilhe com amigos, venda ou troque com outros jogadores.', tags: ['Resgate', 'Compartilhada', 'Venda e troca'] },
-    { name: 'Tunagem', img: 'tunagem', text: 'Modos de performance prontos ou ajuste manual: rodas, peças, neon, efeitos, som e tração. Veja o ganho de cada peça antes de confirmar.', tags: ['Performance', 'Neon', 'Tração'] },
-    { name: 'Agência de empregos', img: 'agencia-empregos', text: 'Escolha onde trabalhar entre empresas da cidade — Speedy, EcoClean, Tasty, PowerFix, CityBus, BeefMaster, DeepMine — cada uma com salário, vagas e progressão.', tags: ['7+ empresas', 'Salário por nível', 'Progressão'] },
-    { name: 'Celular', img: 'celular', text: 'Um iPhone de verdade no bolso: WhatsApp, Instagram, Spotify, TikTok, X, YouTube e Netflix dentro do RP. Baixe só os apps que quiser.', tags: ['WhatsApp', 'Redes sociais', 'Loja de apps'] },
-    { name: 'Inventário', img: 'inventario', text: 'Inventário por peso com slots, troca segura entre jogadores, uso rápido de itens e registro de tudo que entra e sai.', tags: ['Peso', 'Troca', 'Logs'] },
-    { name: 'Oficina mecânica', img: 'mecanico', text: 'Notebook da oficina com baias, diagnóstico, ordem de serviço, nota fiscal e estoque. Mecânico aqui é profissão de verdade.', tags: ['Baias', 'Diagnóstico', 'Nota fiscal'] },
-    { name: 'Guarda-roupa', img: 'guarda-roupa', text: 'Suas peças organizadas por coleção. Vista, venda, descarte ou passe pra outro jogador — seu estilo, suas regras.', tags: ['Coleções', 'Venda', 'Presentear'] },
-    { name: 'Lojas de roupa', img: 'loja-roupas', text: 'Máscaras, óculos, bonés, coletes e muito mais. Monte o visual do seu personagem com centenas de itens.', tags: ['Centenas de itens', 'Acessórios', 'Estilo'] },
-    { name: 'Cidade viva', img: 'neon', text: 'Neon no carro, HUD própria, minimapa com GPS e uma cidade que não dorme. Cada detalhe com a identidade do Brooklyn.', tags: ['HUD própria', 'GPS', 'Noite'] },
-    { name: 'Tela de carregamento', img: 'tela-carregamento', text: 'Da tela de carregamento ao primeiro passo na cidade, tudo foi desenhado pra te colocar no clima do Brooklyn.', tags: ['Economia viva', 'Identidade própria'] }
-  ];
-
-  /* Galeria — size: big | wide | tall | '' */
-  const GALLERY = [
-    { img: 'concessionaria', cap: 'Concessionária futurista', size: 'big' },
-    { img: 'neon', cap: 'Neon na madrugada', size: 'tall' },
-    { img: 'tunagem', cap: 'Tunagem', size: '' },
-    { img: 'criacao-personagem', cap: 'Criação de personagem', size: '' },
-    { img: 'celular', cap: 'Celular', size: 'wide' },
-    { img: 'garagem', cap: 'Garagem', size: '' },
-    { img: 'loja-roupas', cap: 'Loja de roupas', size: '' },
-    { img: 'agencia-empregos', cap: 'Agência de empregos', size: 'wide' },
-    { img: 'mecanico', cap: 'Oficina mecânica', size: 'big' },
-    { img: 'inventario', cap: 'Inventário', size: 'tall' },
-    { img: 'guarda-roupa', cap: 'Guarda-roupa', size: '' },
-    { img: 'tres-personagens', cap: 'Troca de personagem', size: '' },
-    { img: 'tela-carregamento', cap: 'Tela de carregamento', size: 'wide' }
-  ];
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
-  /* ============ Logo (configurável) ============ */
   $$('.js-logo').forEach((img) => { if (CONFIG.logo) img.src = CONFIG.logo; });
 
   /* ============ Toast ============ */
   const toastEl = $('#toast');
   let toastTimer;
   const toast = (msg, ms = 2600) => {
+    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), ms);
   };
+  window.bkToast = toast;
 
   /* ============ Copiar ============ */
   const copy = async (text) => {
     try {
       if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
-    } catch (e) { /* cai no fallback */ }
+    } catch (e) { /* fallback */ }
     const t = document.createElement('textarea');
     t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
     document.body.appendChild(t); t.select();
@@ -78,7 +42,6 @@
     document.body.removeChild(t);
     return ok;
   };
-
   document.addEventListener('click', async (e) => {
     const el = e.target.closest('[data-copy]');
     if (!el) return;
@@ -86,11 +49,16 @@
     toast(ok ? (el.getAttribute('data-toast') || 'Copiado!') : 'Não deu pra copiar. Selecione e copie manualmente.');
   });
 
-  /* ============ Conectar (mtasa://) ============ */
-  $$('.js-connect').forEach((a) => {
-    a.addEventListener('click', () => {
-      toast('Abrindo o MTA… Se não abrir, instale o MTA:SA ou cole o IP no Quick Connect.', 4200);
-    });
+  /* ============ Conectar / launcher ============ */
+  $$('.js-connect').forEach((a) => a.addEventListener('click', () => {
+    toast('Abrindo o MTA… Se não abrir, instale o MTA:SA ou cole o IP no Quick Connect.', 4200);
+  }));
+  $$('.js-launcher').forEach((a) => {
+    if (CONFIG.launcher) { a.href = CONFIG.launcher; a.setAttribute('download', ''); }
+    else {
+      a.querySelector('span').textContent = 'Em breve';
+      a.addEventListener('click', (e) => { e.preventDefault(); toast('O launcher sai em breve! Fica de olho no Discord.', 3600); });
+    }
   });
 
   /* ============ Header / menu ============ */
@@ -99,15 +67,16 @@
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 20);
-    toTop.classList.toggle('is-visible', y > 800);
+    if (toTop) toTop.classList.toggle('is-visible', y > 800);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   const burger = $('#burger');
   const nav = $('#nav');
   const closeNav = () => { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); };
+  burger.dataset.ok = 1;
   burger.addEventListener('click', () => {
     const open = !nav.classList.contains('is-open');
     nav.classList.toggle('is-open', open);
@@ -115,7 +84,6 @@
   });
   $$('a', nav).forEach((a) => a.addEventListener('click', closeNav));
 
-  // link ativo
   const sections = $$('main section[id]');
   const links = $$('a', nav);
   if ('IntersectionObserver' in window) {
@@ -127,99 +95,7 @@
     sections.forEach((s) => so.observe(s));
   }
 
-  /* ============ Sistemas ============ */
-  const sysList = $('#sysList');
-  const sysShot = $('#sysShot');
-  const sysImg = $('#sysImg');
-  let sysIndex = 0;
-  const arrowSvg = '<svg><use href="#i-arrow"/></svg>';
-
-  SYSTEMS.forEach((s, i) => {
-    const b = document.createElement('button');
-    b.className = 'sys-tab';
-    b.type = 'button';
-    b.setAttribute('role', 'tab');
-    b.innerHTML = `<span class="sys-tab__num">${String(i + 1).padStart(2, '0')}</span><span class="sys-tab__name">${s.name}</span>${arrowSvg}`;
-    b.addEventListener('click', () => showSystem(i, true));
-    sysList.appendChild(b);
-    const pre = new Image(); pre.src = IMG + s.img + '.webp';
-  });
-
-  function showSystem(i, user) {
-    sysIndex = i;
-    const s = SYSTEMS[i];
-    $$('.sys-tab', sysList).forEach((t, k) => {
-      t.classList.toggle('is-active', k === i);
-      t.setAttribute('aria-selected', String(k === i));
-    });
-    sysShot.classList.add('is-swapping');
-    setTimeout(() => {
-      sysImg.src = IMG + s.img + '.webp';
-      sysImg.alt = s.name;
-      sysShot.classList.remove('is-swapping');
-    }, 180);
-    $('#sysTitle').textContent = s.name;
-    $('#sysText').textContent = s.text;
-    $('#sysTags').innerHTML = s.tags.map((t) => `<span class="tag">${t}</span>`).join('');
-    if (user && window.innerWidth <= 960) {
-      const tab = $$('.sys-tab', sysList)[i];
-      sysList.scrollTo({ left: tab.offsetLeft - 20, behavior: 'smooth' });
-    }
-  }
-  showSystem(0);
-  sysShot.addEventListener('click', () => {
-    const gi = GALLERY.findIndex((g) => g.img === SYSTEMS[sysIndex].img);
-    openLightbox(gi >= 0 ? gi : 0);
-  });
-
-  /* ============ Galeria + Lightbox ============ */
-  const gallery = $('#gallery');
-  GALLERY.forEach((g, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'gallery__item' + (g.size ? ' gallery__item--' + g.size : '');
-    b.setAttribute('data-reveal', '');
-    b.setAttribute('aria-label', 'Ampliar: ' + g.cap);
-    const src = (g.size === 'big' || g.size === 'wide') ? g.img + '.webp' : g.img + '-thumb.webp';
-    b.innerHTML = `<img src="${IMG + src}" alt="${g.cap}" loading="lazy" /><span>${g.cap}</span>`;
-    b.addEventListener('click', () => openLightbox(i));
-    gallery.appendChild(b);
-  });
-
-  const lb = $('#lightbox');
-  const lbImg = $('#lbImg');
-  const lbCap = $('#lbCap');
-  let lbIndex = 0;
-  function openLightbox(i) {
-    lbIndex = (i + GALLERY.length) % GALLERY.length;
-    const g = GALLERY[lbIndex];
-    lbImg.src = IMG + g.img + '.webp';
-    lbImg.alt = g.cap;
-    lbCap.textContent = g.cap + '  ·  ' + (lbIndex + 1) + '/' + GALLERY.length;
-    lb.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-  const closeLightbox = () => { lb.classList.remove('is-open'); document.body.style.overflow = ''; };
-  $('#lbClose').addEventListener('click', closeLightbox);
-  $('#lbPrev').addEventListener('click', (e) => { e.stopPropagation(); openLightbox(lbIndex - 1); });
-  $('#lbNext').addEventListener('click', (e) => { e.stopPropagation(); openLightbox(lbIndex + 1); });
-  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
-  document.addEventListener('keydown', (e) => {
-    if (!lb.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
-    if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
-  });
-  let touchX = null;
-  lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) openLightbox(lbIndex + (dx < 0 ? 1 : -1));
-    touchX = null;
-  });
-
-  /* ============ Reveal ============ */
+  /* ============ Aparecer ao rolar ============ */
   const revealEls = $$('[data-reveal]');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -230,49 +106,15 @@
     revealEls.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ============ Parallax leve nos personagens ============ */
-  const chars = $('.chars');
-  if (chars && window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const hero = $('.hero');
-    hero.addEventListener('mousemove', (e) => {
+  /* ============ Personagens acompanham o mouse ============ */
+  const inner = $('.vi-chars__in');
+  if (inner && window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('.hero').addEventListener('mousemove', (e) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 2;
       const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      chars.style.transform = `translate(${x * -10}px, ${y * -6}px)`;
+      inner.style.transform = `translate(${x * -12}px, ${y * -6}px)`;
     });
   }
 
-  $('#year').textContent = new Date().getFullYear();
-
-  /* ============ Neve (versão natalina) ============ */
-  const canvas = $('#snow');
-  if (CONFIG.natal && canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ctx = canvas.getContext('2d');
-    let w, h, flakes = [];
-    const resize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      const n = Math.min(90, Math.round(w / 16));
-      flakes = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.25,
-        d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.25
-      }));
-    };
-    resize();
-    window.addEventListener('resize', resize);
-    let running = true;
-    document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(tick); });
-    function tick() {
-      if (!running) return;
-      ctx.clearRect(0, 0, w, h);
-      for (const f of flakes) {
-        f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.35;
-        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
+  const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 })();
