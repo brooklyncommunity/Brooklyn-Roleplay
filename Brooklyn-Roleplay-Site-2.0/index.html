@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brooklyn Roleplay — Servidor de RP brasileiro no MTA:SA</title>
   <meta name="description" content="Brooklyn Roleplay: servidor brasileiro de roleplay para MTA:SA. Sistemas próprios, concessionária, tunagem, empregos, celular e muito mais. Closed Beta aberto — conecte em 191.96.78.19:22077." />
-  <meta name="theme-color" content="#ff6a00" />
+  <meta name="theme-color" content="#ff2d87" />
   <link rel="canonical" href="https://brooklynroleplay.com.br/" />
 
   <meta property="og:type" content="website" />
@@ -20,9 +20,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="main/files/css/style.css" />
   <link rel="stylesheet" href="main/files/css/portal.css" />
+  <link rel="stylesheet" href="main/files/css/vi.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -54,16 +55,13 @@
     <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
   </svg>
 
-  <div class="bg" aria-hidden="true"></div>
-  <div class="glow glow--a" aria-hidden="true"></div>
-  <div class="glow glow--b" aria-hidden="true"></div>
-  <canvas id="snow" aria-hidden="true"></canvas>
+    <canvas id="snow" aria-hidden="true"></canvas>
 
   <!-- ================= HEADER ================= -->
   <header class="header" id="header">
     <div class="container" style="position:relative">
       <div class="header__bar">
-        <a href="#inicio" class="brand" aria-label="Brooklyn Roleplay — início">
+        <a href="/" class="brand" aria-label="Brooklyn Roleplay — início">
           <img src="main/files/images/logo.png" alt="" class="js-logo" />
           <span class="brand__text"><strong>Brooklyn</strong><em>Roleplay</em></span>
         </a>
@@ -91,55 +89,37 @@
 
   <main>
     <!-- ================= HERO ================= -->
-    <section class="hero" id="inicio">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <span class="pill" data-reveal><span class="dot"></span>Closed Beta aberto<span class="sep"></span>18+<span class="sep"></span>MTA:SA</span>
-
-          <h1 class="hero__title" data-reveal data-delay="1">
-            <span>Brooklyn</span>
-            <span class="outline">Roleplay</span>
-          </h1>
-
+    <section class="hero vi-hero" id="inicio">
+      <div class="vi-sky" aria-hidden="true"></div>
+      <div class="vi-sun" aria-hidden="true"></div>
+      <div class="vi-lines" aria-hidden="true"></div>
+      <h1 class="vi-word" aria-label="Brooklyn Roleplay"><span>Brooklyn</span></h1>
+      <div class="chars vi-chars" aria-hidden="true">
+        <img class="char char--1" src="main/files/images/personagens/p1.webp" alt="" />
+        <img class="char char--3" src="main/files/images/personagens/p3.webp" alt="" />
+        <img class="char char--2" src="main/files/images/personagens/p2.webp" alt="" />
+        <img class="char char--4" src="main/files/images/personagens/p4.webp" alt="" />
+      </div>
+      <div class="vi-fade" aria-hidden="true"></div>
+      <div class="container vi-hero__bottom">
+        <div class="vi-hero__copy">
+          <span class="vi-kicker" data-reveal><i></i>Closed Beta aberto · 18+ · MTA:SA</span>
+          <p class="vi-sub" data-reveal data-delay="1">Role<em>play</em></p>
           <p class="hero__text" data-reveal data-delay="2">
             A cidade abriu as portas. <strong>Sistemas 100% próprios</strong>, economia viva,
             empregos, concessionária, tunagem e um celular de verdade no bolso.
-            Aqui a sua história <strong>começa e fica</strong>.
           </p>
-
-          <div class="hero__ctas" data-reveal data-delay="3">
-            <a href="mtasa://191.96.78.19:22077" class="btn btn--primary btn--lg js-connect">
-              <svg><use href="#i-play"/></svg><span>Conectar ao servidor</span>
-            </a>
-            <a href="https://discord.gg/KSP7CSW2YY" target="_blank" rel="noopener" class="btn btn--glass btn--lg">
-              <svg><use href="#i-discord"/></svg><span>Entrar no Discord</span>
-            </a>
-          </div>
-
-          <div class="ipcard glass" data-reveal data-delay="4">
-            <div class="ipcard__info">
-              <div class="ipcard__label">IP do servidor</div>
-              <div class="ipcard__ip">191.96.78.19:22077</div>
-            </div>
-            <div class="ipcard__btns">
-              <button class="icon-btn" data-copy="191.96.78.19:22077" data-toast="IP copiado! Cole no Quick Connect do MTA." aria-label="Copiar IP"><svg><use href="#i-copy"/></svg></button>
-              <a class="icon-btn icon-btn--solid js-connect" href="mtasa://191.96.78.19:22077" aria-label="Conectar"><svg><use href="#i-play"/></svg></a>
-            </div>
-          </div>
         </div>
-
-        <div class="hero__visual" aria-hidden="true">
-          <div class="hero__halo"></div>
-          <img class="hero__mark" src="main/files/images/logo.png" alt="" />
-          <div class="chars">
-            <img class="char char--1" src="main/files/images/personagens/p1.webp" alt="" />
-            <img class="char char--3" src="main/files/images/personagens/p3.webp" alt="" />
-            <img class="char char--2" src="main/files/images/personagens/p2.webp" alt="" />
-            <img class="char char--4" src="main/files/images/personagens/p4.webp" alt="" />
-          </div>
+        <div class="vi-hero__acts" data-reveal data-delay="3">
+          <a href="mtasa://191.96.78.19:22077" class="btn btn--primary btn--lg js-connect">
+            <svg><use href="#i-play"/></svg><span>Conectar ao servidor</span>
+          </a>
+          <button class="vi-ip" data-copy="191.96.78.19:22077" data-toast="IP copiado! Cole no Quick Connect do MTA.">
+            <small>IP do servidor · clique pra copiar</small><b>191.96.78.19:22077</b>
+          </button>
         </div>
       </div>
-      <a href="#sobre" class="scroll-hint"><span>Role</span><i></i></a>
+      <a href="#novidades" class="scroll-hint"><span>Role</span><i></i></a>
     </section>
 
     <!-- ================= MARQUEE ================= -->
@@ -161,7 +141,7 @@
       </div>
     </section>
 
-    <section class="section" id="sobre">
+    <section class="section vi-light" id="sobre">
       <div class="container about">
         <div class="about__text">
           <span class="eyebrow" data-reveal>Sobre a cidade</span>
@@ -225,7 +205,7 @@
     </section>
 
     <!-- ================= COMO ENTRAR ================= -->
-    <section class="section" id="como-entrar">
+    <section class="section vi-light" id="como-entrar">
       <div class="container">
         <div class="section__head">
           <div>
@@ -261,7 +241,7 @@
     </section>
 
     <!-- ================= INSCRIÇÃO ================= -->
-    <section class="section" id="inscricao">
+    <section class="section vi-pink" id="inscricao">
       <div class="container signup">
         <div class="signup__side">
           <span class="eyebrow" data-reveal>Whitelist oficial</span>
@@ -291,7 +271,7 @@
     </section>
 
     <!-- ================= APOIAR ================= -->
-    <section class="section" id="apoiar">
+    <section class="section vi-light" id="apoiar">
       <div class="container support">
         <div>
           <span class="eyebrow" data-reveal>Apoie o projeto</span>
@@ -386,7 +366,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__about">
-          <a href="#inicio" class="brand">
+          <a href="/" class="brand">
             <img src="main/files/images/logo.png" alt="" class="js-logo" />
             <span class="brand__text"><strong>Brooklyn</strong><em>Roleplay</em></span>
           </a>
