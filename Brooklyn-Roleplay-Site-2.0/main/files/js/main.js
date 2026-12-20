@@ -9,7 +9,7 @@
     ip: '191.96.78.19:22077',
     discord: 'https://discord.gg/KSP7CSW2YY',
     // link do instalador do Launcher Brooklyn (deixe vazio enquanto não tiver)
-    launcher: '',
+    launcher: 'https://github.com/brooklyncommunity/brooklyn-roleplay/releases/latest/download/Brooklyn-Launcher-Setup.exe',
     logo: 'main/files/images/logo.png'
   };
 
