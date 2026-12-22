@@ -131,4 +131,4 @@ h1 span { color: var(--pink); }
 .abas .ativa { color: #fff; }
 .abas .ativa svg { stroke: var(--pink); }
 
-.aviso { position: fixed; left: 20px; right: 20px; bottom: calc(var(--abas) + 14px); z-index: 40; background: #fff; color: #000; font-weight: 700; padding: 13px 16px; border-radius: 8px; font-size: 13.5px; text-align: center; }
+.aviso { position: fixed; left: 100px; right: 16px; bottom: calc(var(--abas) + 14px); z-index: 40; background: #fff; color: #000; font-weight: 700; padding: 13px 16px; border-radius: 8px; font-size: 13.5px; text-align: center; }

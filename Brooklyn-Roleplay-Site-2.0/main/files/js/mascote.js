@@ -1,5 +1,5 @@
 /* =========================================================
-   BK — robozinho ajudante do Brooklyn Roleplay
+   BK — o gato ajudante do Brooklyn Roleplay
    Vive no canto da tela: pisca, olha pro mouse, acena, dorme,
    e responde as dúvidas de quem tá chegando e de quem já joga.
    Tudo roda no navegador (sem servidor, sem coletar nada).
@@ -15,39 +15,12 @@
   const L = h => (home && h[0] === '#') ? h : (window.BK_APP ? 'https://www.brooklynroleplay.com.br/' : '/') + (h[0] === '#' ? '' : h) + (h[0] === '#' ? h : '');           // links pra seção "launcher" funcionam em qualquer página
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------- o desenho ---------------- */
+  /* ---------------- o desenho (gerado por app/gato.js) ---------------- */
   const SVG = `
-<svg viewBox="0 0 160 200" aria-hidden="true" focusable="false">
-  <ellipse class="bk-sombra" cx="80" cy="190" rx="34" ry="6" fill="#000" opacity=".38"/>
-  <g class="bk-float">
-    <g class="bk-ant">
-      <line x1="80" y1="32" x2="80" y2="13" class="a-s" stroke-width="4" stroke-linecap="round"/>
-      <circle class="bk-ant-bola a-f" cx="80" cy="10" r="6"/>
-    </g>
-    <rect x="13" y="56" width="13" height="26" rx="6.5" fill="#1c1f26" class="a-s" stroke-width="3"/>
-    <rect x="134" y="56" width="13" height="26" rx="6.5" fill="#1c1f26" class="a-s" stroke-width="3"/>
-    <rect x="22" y="26" width="116" height="82" rx="32" fill="#14161b" class="a-s" stroke-width="4"/>
-    <rect x="34" y="38" width="92" height="58" rx="25" fill="#07080b"/>
-    <g class="bk-olhos">
-      <g class="bk-olho"><ellipse cx="62" cy="64" rx="9" ry="11.5" class="a-f"/><circle cx="58.5" cy="58.5" r="3.2" fill="#fff" opacity=".92"/></g>
-      <g class="bk-olho"><ellipse cx="98" cy="64" rx="9" ry="11.5" class="a-f"/><circle cx="94.5" cy="58.5" r="3.2" fill="#fff" opacity=".92"/></g>
-    </g>
-    <circle cx="45" cy="81" r="5.5" class="a-f" opacity=".22"/><circle cx="115" cy="81" r="5.5" class="a-f" opacity=".22"/>
-    <path class="bk-boca-sorriso a-s" d="M68 80 Q80 91 92 80" fill="none" stroke-width="3.6" stroke-linecap="round"/>
-    <ellipse class="bk-boca-o a-f" cx="80" cy="83" rx="6.5" ry="5"/>
-    <g class="bk-braco-e">
-      <path d="M48 128 Q36 136 34 154" fill="none" class="a-s" stroke-width="14" stroke-linecap="round"/>
-      <path d="M48 128 Q36 136 34 154" fill="none" stroke="#1c1f26" stroke-width="8" stroke-linecap="round"/>
-    </g>
-    <rect x="46" y="112" width="68" height="56" rx="24" fill="#14161b" class="a-s" stroke-width="4"/>
-    <text x="80" y="152" text-anchor="middle" font-size="34" font-weight="900" class="a-f" font-family="Anton, Impact, 'Arial Black', sans-serif">B</text>
-    <g class="bk-braco-d">
-      <path d="M112 128 Q124 136 126 154" fill="none" class="a-s" stroke-width="14" stroke-linecap="round"/>
-      <path d="M112 128 Q124 136 126 154" fill="none" stroke="#1c1f26" stroke-width="8" stroke-linecap="round"/>
-    </g>
-    <ellipse class="bk-jato a-f" cx="80" cy="176" rx="15" ry="5"/>
-    <text class="bk-zzz" x="116" y="30">Z</text><text class="bk-zzz" x="128" y="16" style="font-size:13px">z</text>
-  </g>
+<svg viewBox="0 0 200 244" aria-hidden="true" focusable="false">
+  <ellipse class="bk-sombra" cx="100" cy="237" rx="60" ry="7" fill="#89cff0" opacity=".25"/>
+  <g class="bk-float" transform="rotate(0 100 232)"><g opacity=".13"><path d="M128 200C158 214 182 192 172 166C166 148 184 140 188 150" fill="none" stroke="#89cff0" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 200L82 223" fill="none" stroke="#89cff0" stroke-width="45" stroke-linecap="round" stroke-linejoin="round"/><path d="M117 200L118 223" fill="none" stroke="#89cff0" stroke-width="45" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 118C64 148 58 178 63 202C67 217 133 217 137 202C142 178 136 148 124 118Z" fill="#89cff0" stroke="#89cff0" stroke-width="20" stroke-linejoin="round"/><g transform="translate(0 0) rotate(0 100 126)"><path d="M39 92C35 74 38 63 43 55L40 22C40 13 49 11 56 17L77 35C91 31 109 31 123 35L132 27.5 138 31 139.500 21.500 145 17C152 11 160 14 160 23L157 55C162 63 165 74 161 92C156 119 130 131 100 131C70 131 44 119 39 92Z" fill="#89cff0" stroke="#89cff0" stroke-width="20" stroke-linejoin="round"/></g></g><g opacity=".25"><path d="M128 200C158 214 182 192 172 166C166 148 184 140 188 150" fill="none" stroke="#89cff0" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 200L82 223" fill="none" stroke="#89cff0" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/><path d="M117 200L118 223" fill="none" stroke="#89cff0" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 118C64 148 58 178 63 202C67 217 133 217 137 202C142 178 136 148 124 118Z" fill="#89cff0" stroke="#89cff0" stroke-width="12" stroke-linejoin="round"/><g transform="translate(0 0) rotate(0 100 126)"><path d="M39 92C35 74 38 63 43 55L40 22C40 13 49 11 56 17L77 35C91 31 109 31 123 35L132 27.5 138 31 139.500 21.500 145 17C152 11 160 14 160 23L157 55C162 63 165 74 161 92C156 119 130 131 100 131C70 131 44 119 39 92Z" fill="#89cff0" stroke="#89cff0" stroke-width="12" stroke-linejoin="round"/></g></g><path d="M128 200C158 214 182 192 172 166C166 148 184 140 188 150" fill="none" stroke="#89cff0" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 200L82 223" fill="none" stroke="#89cff0" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M117 200L118 223" fill="none" stroke="#89cff0" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 118C64 148 58 178 63 202C67 217 133 217 137 202C142 178 136 148 124 118Z" fill="#89cff0" stroke="#89cff0" stroke-width="6" stroke-linejoin="round"/><g transform="translate(0 0) rotate(0 100 126)"><path d="M39 92C35 74 38 63 43 55L40 22C40 13 49 11 56 17L77 35C91 31 109 31 123 35L132 27.5 138 31 139.500 21.500 145 17C152 11 160 14 160 23L157 55C162 63 165 74 161 92C156 119 130 131 100 131C70 131 44 119 39 92Z" fill="#89cff0" stroke="#89cff0" stroke-width="6" stroke-linejoin="round"/></g><path d="M128 200C158 214 182 192 172 166C166 148 184 140 188 150" fill="none" stroke="#07090d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 200L82 223" fill="none" stroke="#07090d" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M117 200L118 223" fill="none" stroke="#07090d" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 118C64 148 58 178 63 202C67 217 133 217 137 202C142 178 136 148 124 118Z" fill="#07090d" stroke="#07090d" stroke-width="0" stroke-linejoin="round"/><g transform="translate(0 0) rotate(0 100 126)"><path d="M39 92C35 74 38 63 43 55L40 22C40 13 49 11 56 17L77 35C91 31 109 31 123 35L132 27.5 138 31 139.500 21.500 145 17C152 11 160 14 160 23L157 55C162 63 165 74 161 92C156 119 130 131 100 131C70 131 44 119 39 92Z" fill="#07090d" stroke="#07090d" stroke-width="0" stroke-linejoin="round"/></g><path d="M72 128Q100 146 128 128L123 141 102 166Q100 168 98 166L77 141Z" fill="#89cff0" stroke="#07090d" stroke-width="2.500" stroke-linejoin="round"/><path d="M94.500 143.500h7.200a4 4 0 0 1 1.800 7.600 4.400 4.400 0 0 1-1.400 8.500h-7.600zM98 146.700v3h3a1.500 1.500 0 0 0 0-3zM98 152.700v3.600h3.600a1.800 1.800 0 0 0 0-3.600z" fill="#06223d" fill-rule="evenodd"/><g transform="translate(0 0) rotate(0 100 126)"><path d="M39 92C35 74 38 63 43 55L40 22C40 13 49 11 56 17L77 35C91 31 109 31 123 35L132 27.5 138 31 139.500 21.500 145 17C152 11 160 14 160 23L157 55C162 63 165 74 161 92C156 119 130 131 100 131C70 131 44 119 39 92Z" fill="#07090d"/><path d="M48 49L47 25Q47 20 51 22L69 38Q56 41 48 49ZM152 49L153 26Q153 20 149 23L131 38Q144 41 152 49Z" fill="#1c3547"/><g class="bk-olhos"><clipPath id="mboe"><ellipse cx="73" cy="86" rx="17" ry="18"/></clipPath><g class="bk-olho"><g clip-path="url(#mboe)"><ellipse cx="73" cy="86" rx="16.300" ry="17.300" fill="#dff5ff"/><g class="bk-pupila"><ellipse cx="73" cy="89" rx="10.500" ry="12" fill="#89cff0"/><ellipse cx="73" cy="89" rx="4.4" ry="10" fill="#07090d"/><circle cx="69" cy="85" r="2.600" fill="#fff"/></g><rect x="39" y="1.6" width="68" height="80" fill="#07090d" transform="rotate(13 73 81.6)"/></g></g><clipPath id="mbod"><ellipse cx="127" cy="86" rx="17" ry="18"/></clipPath><g class="bk-olho"><g clip-path="url(#mbod)"><ellipse cx="127" cy="86" rx="16.300" ry="17.300" fill="#dff5ff"/><g class="bk-pupila"><ellipse cx="127" cy="89" rx="10.500" ry="12" fill="#89cff0"/><ellipse cx="127" cy="89" rx="4.4" ry="10" fill="#07090d"/><circle cx="123" cy="85" r="2.600" fill="#fff"/></g><rect x="93" y="1.6" width="68" height="80" fill="#07090d" transform="rotate(-13 127 81.6)"/></g></g></g><path d="M95 99h10q1.500 0 .5 1.500l-4 4.500q-1.500 1.500-3 0l-4-4.500q-1-1.500.5-1.500z" fill="#89cff0"/><g class="bk-boca-sorriso"><path d="M82 107Q91 116 100 108Q112 118 122 102" fill="none" stroke="#89cff0" stroke-width="3" stroke-linecap="round"/><path d="M107 109.5l9 -1.500 -3.500 10z" fill="#fff"/></g><ellipse class="bk-boca-o" cx="100" cy="114" rx="8" ry="7" fill="#2b6f94" stroke="#89cff0" stroke-width="2.600"/><path d="M50 100l-27 -5" stroke="#89cff0" stroke-width="2.200" stroke-linecap="round" opacity=".85"/><path d="M50 107l-26 3" stroke="#89cff0" stroke-width="2.200" stroke-linecap="round" opacity=".85"/><path d="M150 100l27 -5" stroke="#89cff0" stroke-width="2.200" stroke-linecap="round" opacity=".85"/><path d="M150 107l26 3" stroke="#89cff0" stroke-width="2.200" stroke-linecap="round" opacity=".85"/></g><g class="bk-braco-e"><path d="M58 188h.1" fill="none" stroke="#89cff0" stroke-width="39" stroke-linecap="round" opacity="0.15"/><path d="M71 147Q54.5 171.5 58 188" fill="none" stroke="#89cff0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0.15"/><path d="M58 188h.1" fill="none" stroke="#89cff0" stroke-width="32.5" stroke-linecap="round" opacity="1"/><path d="M71 147Q54.5 171.5 58 188" fill="none" stroke="#89cff0" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M58 188h.1" fill="none" stroke="#07090d" stroke-width="26.5" stroke-linecap="round" opacity="1"/><path d="M71 147Q54.5 171.5 58 188" fill="none" stroke="#07090d" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/></g><g class="bk-braco-d"><path d="M142 188h.1" fill="none" stroke="#89cff0" stroke-width="39" stroke-linecap="round" opacity="0.15"/><path d="M129 147Q145.5 171.5 142 188" fill="none" stroke="#89cff0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0.15"/><path d="M142 188h.1" fill="none" stroke="#89cff0" stroke-width="32.5" stroke-linecap="round" opacity="1"/><path d="M129 147Q145.5 171.5 142 188" fill="none" stroke="#89cff0" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M142 188h.1" fill="none" stroke="#07090d" stroke-width="26.5" stroke-linecap="round" opacity="1"/><path d="M129 147Q145.5 171.5 142 188" fill="none" stroke="#07090d" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/></g></g>
+  <text class="bk-zzz" x="160" y="26">Z</text><text class="bk-zzz" x="176" y="8" style="font-size:16px">z</text>
 </svg>`;
 
   /* ---------------- perguntas e respostas ---------------- */
@@ -82,8 +55,8 @@
     { id: 'equipe', q: 'Falar com a equipe', k: ['equipe', 'staff', 'suporte', 'ajuda humana', 'atendente', 'discord', 'problema', 'bug', 'erro', 'nao consigo', 'não consigo'],
       a: 'Se precisar de ajuda de verdade (bug, dúvida da WL, problema na conta), a equipe responde no <b>Discord</b>. Abre um chamado por lá que eles te atendem.',
       x: [A('Ir pro Discord', DISCORD)] },
-    { id: 'quem', q: '', k: ['quem e voce', 'quem é você', 'seu nome', 'voce e', 'você é', 'robo', 'robô', 'mascote', 'bk'],
-      a: 'Eu sou o <b>BK</b>, o robozinho do Brooklyn! Ajudo quem tá chegando e quem já joga. Pode perguntar o que quiser sobre a cidade.' },
+    { id: 'quem', q: '', k: ['quem e voce', 'quem é você', 'seu nome', 'voce e', 'você é', 'gato', 'gatinho', 'robo', 'mascote', 'bk'],
+      a: 'Eu sou o <b>BK</b>, o gato do Brooklyn! Ajudo quem tá chegando e quem já joga. Pode perguntar o que quiser sobre a cidade.' },
     { id: 'oi', q: '', k: ['oi', 'ola', 'olá', 'eae', 'e ai', 'e aí', 'opa', 'bom dia', 'boa tarde', 'boa noite', 'salve'],
       a: 'Opa, tudo certo? Me diz o que você precisa ou escolhe uma das opções aqui embaixo.' },
   ];
@@ -108,7 +81,7 @@
     return nota >= 2 ? melhor : null;
   }
 
-  /* dica da página em que o robô está */
+  /* dica da página em que o BK está */
   const p = location.pathname;
   const DICA = /regras/.test(p) ? 'Ficou com dúvida em alguma regra? Pergunta pra mim ou chama a equipe no <b>Discord</b>.'
     : /loja/.test(p) ? 'Aqui você compra <b>PV</b> por <b>Pix</b>, com entrega automática. Qualquer dúvida, é só chamar!'
@@ -236,7 +209,7 @@
     pular();
     if (!abriuAntes) {
       abriuAntes = true; montarChips();
-      msg('Oi! Eu sou o <b>BK</b>, o robozinho do Brooklyn. 👋<br>Ajudo quem tá chegando e quem já joga. É só escolher uma pergunta ou escrever a sua.', 'bot');
+      msg('Oi! Eu sou o <b>BK</b>, o gato do Brooklyn. 👋<br>Ajudo quem tá chegando e quem já joga. É só escolher uma pergunta ou escrever a sua.', 'bot');
       falar(1500); acenar();
     }
     setTimeout(() => $('#bk-in').focus({ preventScroll: true }), 300);

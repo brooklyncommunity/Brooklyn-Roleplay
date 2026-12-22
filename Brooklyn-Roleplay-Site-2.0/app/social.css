@@ -13,7 +13,7 @@
 .story:active .anel { transform: scale(.94); }
 .av { width: 100%; height: 100%; border-radius: 50%; background: #0b0b0d; display: grid; place-items: center; border: 2px solid #000; overflow: hidden; }
 .av svg { width: 24px; height: 24px; fill: none; stroke: var(--pink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.av--bk img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transform: scale(1.35); transform-origin: 50% 24%; }
+.av--bk img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform: scale(1.12); transform-origin: 50% 20%; }
 
 .status { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.1); }
 .status__l { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -61,43 +61,3 @@
 .breve li { padding: 14px 16px; border-radius: 14px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.08); }
 .breve b { display: block; } .breve span { font-size: 13px; color: rgba(255,255,255,.65); }
 @keyframes bob { 50% { transform: translateY(-8px); } }
-
-/* entrada (login / visitante) */
-#entrada { position: fixed; inset: 0; z-index: 60; background: #000; overflow-y: auto; padding-top: env(safe-area-inset-top); }
-.entrada__fundo { position: absolute; left: 0; right: 0; top: 0; height: 46%; display: flex; justify-content: center; align-items: flex-end; opacity: .5; mask: linear-gradient(#000 40%, transparent); -webkit-mask: linear-gradient(#000 40%, transparent); pointer-events: none; }
-.entrada__fundo img { height: 100%; margin: 0 -22px; }
-.entrada__corpo { position: relative; padding: 70px 22px 40px; display: grid; gap: 12px; }
-.entrada__logo { width: 64px; height: 64px; object-fit: contain; animation: bob 3.5s ease-in-out infinite; }
-.entrada__corpo h1 { margin: 4px 0 0; }
-.ou { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.5); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.ou i { flex: 1; height: 1px; background: rgba(255,255,255,.15); }
-.btn--grande { height: 54px; width: 100%; margin: 0; font-size: 13px; }
-.mini { font-size: 12.5px; color: rgba(255,255,255,.6); text-align: center; }
-.mini a { color: var(--pink); font-weight: 800; }
-.fechar-entrada { justify-self: center; color: rgba(255,255,255,.6); font-size: 13px; padding: 8px; }
-
-/* abertura */
-#splash { position: fixed; inset: 0; z-index: 100; background: #000; display: grid; place-items: center; overflow: hidden; transition: opacity .5s ease, transform .5s ease; }
-#splash.fim { opacity: 0; transform: scale(1.06); pointer-events: none; }
-.sp-grade { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask: radial-gradient(circle at 50% 45%, #000, transparent 70%); animation: gradeIn 1.2s ease both; }
-.sp-luz { position: absolute; width: 130vw; height: 130vw; border-radius: 50%; background: radial-gradient(circle, rgba(137,207,240,.35), transparent 62%); animation: luz 2.6s ease-out both; }
-@keyframes gradeIn { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
-@keyframes luz { from { opacity: 0; transform: scale(.3); } 40% { opacity: 1; } to { opacity: .55; transform: scale(1); } }
-.sp-centro { position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; margin-top: -60px; }
-.sp-logo { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
-.sp-logo img { width: 100%; position: relative; animation: logoIn .9s cubic-bezier(.2,1.4,.4,1) .2s both; filter: drop-shadow(0 0 22px rgba(137,207,240,.7)); }
-.sp-anel { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--pink); opacity: 0; animation: anel 1.6s ease-out .5s both; }
-.sp-anel--2 { animation-delay: .9s; }
-@keyframes logoIn { from { opacity: 0; transform: scale(.2) rotate(-25deg); } to { opacity: 1; transform: none; } }
-@keyframes anel { from { opacity: .9; transform: scale(.8); } to { opacity: 0; transform: scale(2.6); } }
-.sp-nome { text-align: center; }
-.sp-nome span { display: block; font-family: var(--tit); font-size: 46px; letter-spacing: .08em; line-height: 1; animation: nomeIn .8s ease .9s both; }
-.sp-nome em { display: block; font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: .6em; color: var(--pink); margin-top: 6px; padding-left: .6em; animation: nomeIn .8s ease 1.15s both; }
-@keyframes nomeIn { from { opacity: 0; transform: translateY(16px); letter-spacing: .3em; } to { opacity: 1; transform: none; } }
-.sp-bk { position: absolute; z-index: 3; bottom: -10px; right: 6%; width: 38vw; max-width: 170px; animation: bkSobe .9s cubic-bezier(.2,1.2,.4,1) 1.5s both, bob 2.4s ease-in-out 2.4s infinite; filter: drop-shadow(0 0 18px rgba(137,207,240,.45)); }
-@keyframes bkSobe { from { transform: translateY(120%); } to { transform: none; } }
-.sp-balao { position: absolute; z-index: 4; right: calc(6% + 28vw); bottom: calc(max(38vw * 1.25, 150px) - 30px); max-width: 52vw; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: #fff; color: #000; font-size: 13px; font-weight: 800; animation: balao .5s ease 2.2s both; }
-@keyframes balao { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
-.sp-barra { position: absolute; left: 20%; right: 20%; bottom: calc(24px + env(safe-area-inset-bottom)); height: 3px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
-.sp-barra i { display: block; height: 100%; width: 100%; background: var(--pink); transform-origin: left; animation: carrega 3s ease-out both; }
-@keyframes carrega { from { transform: scaleX(0); } to { transform: scaleX(1); } }

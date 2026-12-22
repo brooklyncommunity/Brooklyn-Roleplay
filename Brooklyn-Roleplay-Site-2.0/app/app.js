@@ -1,5 +1,5 @@
 // =========================================================
-// BROOKLYN RP — app Android (v0.3: abertura, entrada/visitante, estilo rede social)
+// BROOKLYN RP — app Android (v0.4: gato BK, abertura, entrada/visitante, estilo rede social)
 // Mesma cara do site. Fala com a cidade pelo portal do site.
 // =========================================================
 (() => {
@@ -118,7 +118,7 @@
     const coracao = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
     $('#feed').innerHTML = posts.map((p, i) => {
       const id = String(p.id || p.titulo).slice(0, 60), on = !!likes[id];
-      return `<article class="post" data-id="${esc(id)}"><div class="post__topo"><i class="av av--bk"><img src="assets/logo.png" alt="" /></i><div><b>${esc(p.autor || 'Brooklyn RP')}</b><small>${p.criado ? esc(quando(p.criado)) : 'Equipe Brooklyn'}</small></div>${p.destaque ? `<em class="selo">${esc(p.destaque)}</em>` : ''}</div>${p.foto ? `<div class="post__img" style="background-image:url('${esc(p.foto)}')"></div>` : ''}<div class="post__corpo"><h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div><div class="acoes"><button data-curtir class="${on ? 'curtiu' : ''}">${coracao}<span>${on ? 'Curtiu' : 'Curtir'}</span></button><button data-comentar><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comentar</span></button><button data-compartilhar><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/></svg><span>Enviar</span></button></div></article>`;
+      return `<article class="post" data-id="${esc(id)}"><div class="post__topo"><i class="av"><img src="assets/logo.png" alt="" /></i><div><b>${esc(p.autor || 'Brooklyn RP')}</b><small>${p.criado ? esc(quando(p.criado)) : 'Equipe Brooklyn'}</small></div>${p.destaque ? `<em class="selo">${esc(p.destaque)}</em>` : ''}</div>${p.foto ? `<div class="post__img" style="background-image:url('${esc(p.foto)}')"></div>` : ''}<div class="post__corpo"><h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div><div class="acoes"><button data-curtir class="${on ? 'curtiu' : ''}">${coracao}<span>${on ? 'Curtiu' : 'Curtir'}</span></button><button data-comentar><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comentar</span></button><button data-compartilhar><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/></svg><span>Enviar</span></button></div></article>`;
     }).join('') || '<p class="vazio">Nada por aqui ainda.</p>';
   }
   document.addEventListener('click', async (e) => {
@@ -160,18 +160,27 @@
     av.style.backgroundImage = f0 ? `url('${f0}')` : ''; av.textContent = f0 ? '' : ini(p.nome);
     $('#pLista').innerHTML = chars.map((c) => { const f = fotos[c.foto]; return `<div class="char"><div class="avatar" style="${f ? `background-image:url('${esc(f)}')` : ''}">${f ? '' : ini(c.nome)}</div><div><b>${esc(c.nome)}</b><small>${c.idJogo ? 'ID ' + esc(c.idJogo) : ''}${c.dinheiro != null ? ' · $' + Number(c.dinheiro).toLocaleString('pt-BR') : ''}</small></div></div>`; }).join('') || '<p class="vazio">Nenhum personagem ainda.</p>';
   }
+  const gatoLogin = window.BKEntrada.login();
+  const erroLogin = (t) => { $('#lErro').textContent = t; $('#lErro').hidden = false; gatoLogin.humor('erro', 900); };
   $('#login').onsubmit = async (e) => {
     e.preventDefault();
-    const conta = $('#lConta').value.trim(), senha = $('#lSenha').value;
+    const conta = $('#lConta').value.trim(), senha = $('#lSenha').value, bt = $('#lEntrar');
+    if (bt.disabled) return;
     $('#lErro').hidden = true;
-    if (!conta || !senha) { $('#lErro').textContent = 'Preencha a conta e a senha.'; $('#lErro').hidden = false; return; }
+    if (!conta || !senha) return erroLogin('Preencha a conta e a senha.');
+    bt.disabled = true; bt.textContent = 'Entrando…';
     let r;
-    try { r = await portal('entrar', { conta, senha }); } catch (e2) { r = { erro: 'Sem conexão com a cidade agora.' }; }
-    if (!r.ok) { $('#lErro').textContent = r.erro || 'Não deu certo.'; $('#lErro').hidden = false; return; }
-    token = r.token; await guardar('token', token);
-    $('#lSenha').value = '';
-    vibrar(); aviso('Bem-vindo de volta, ' + (r.nome || r.conta) + '!');
-    await guardar('modo', 'conta'); fecharEntrada(true); mostrarPerfil();
+    try { r = await portal('entrar', { conta, senha }); } catch (e2) { r = { erro: 'Sem conexão com a cidade agora. Tente de novo.' }; }
+    bt.disabled = false; bt.textContent = 'Entrar';
+    if (!r.ok) return erroLogin(r.erro || 'Não deu certo. Confira a conta e a senha.');
+    token = r.token;
+    // "Lembrar de mim" desmarcado: a sessão vale só até fechar o app
+    await guardar('token', $('#lLembrar').checked ? token : '');
+    await guardar('nome', $('#lLembrar').checked ? (r.nome || r.conta || '') : '');
+    await guardar('modo', 'conta');
+    $('#lSenha').value = ''; document.activeElement && document.activeElement.blur();
+    vibrar(); gatoLogin.humor('feliz', 1200); mostrarPerfil();
+    setTimeout(() => { fecharEntrada(); aviso('Bem-vindo de volta, ' + (r.nome || r.conta) + '!'); }, 900);
   };
   $('#sair').onclick = async () => {
     try { await portal('sair'); } catch (e) {}
@@ -209,8 +218,8 @@
   addEventListener('resize', () => efeito(tipo));
 
   // ---------------- entrada (login / visitante) e abertura
-  function abrirEntrada(podeVoltar) { document.body.classList.add('sem-bk'); $('#entrada').hidden = false; $('#fecharEntrada').hidden = !podeVoltar; }
-  function fecharEntrada() { $('#entrada').hidden = true; mostrarBK(); }
+  function abrirEntrada(podeVoltar) { document.body.classList.add('sem-bk'); gatoLogin.ligar(); $('#entrada').hidden = false; $('#fecharEntrada').hidden = !podeVoltar; }
+  function fecharEntrada() { $('#entrada').hidden = true; gatoLogin.desligar(); mostrarBK(); }
   const mostrarBK = () => document.body.classList.remove('sem-bk');
   $('#visitar').onclick = async () => { await guardar('modo', 'visitante'); vibrar(); fecharEntrada(); aviso('Você está como visitante. Dá pra entrar na conta quando quiser.', 3500); };
   $('#abrirEntrada').onclick = () => abrirEntrada(true);
@@ -220,20 +229,16 @@
 
   (async () => {
     try { P.StatusBar && P.StatusBar.setBackgroundColor({ color: '#000000' }); } catch (e) {}
-    const t0 = Date.now();
     token = await ler('token');
-    const modo = await ler('modo');
+    const modo = await ler('modo'), nome = (await ler('nome')).split(' ')[0];
+    if (nome) { $('#lgTit').textContent = `Bem-vindo de volta, ${nome}!`; }
+    // a tela de trás já fica pronta: é ela que aparece pelo rasgo da abertura
+    const direto = !!token || modo === 'visitante';
+    if (!direto) abrirEntrada(false);
     cidade(); feed();
     if (token) mostrarPerfil();
     setInterval(cidade, 20000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { cidade(); feed(); } });
-    // abertura: ~3s, toque pula
-    const sp = $('#splash'); let fim = false;
-    const sair = () => {
-      if (fim) return; fim = true; sp.classList.add('fim'); setTimeout(() => sp.remove(), 600);
-      if (token || modo === 'visitante') mostrarBK(); else abrirEntrada(false);
-    };
-    sp.onclick = sair;
-    setTimeout(sair, Math.max(300, 3200 - (Date.now() - t0)));
+    window.BKEntrada.abertura(() => { if (direto) mostrarBK(); });
   })();
 })();

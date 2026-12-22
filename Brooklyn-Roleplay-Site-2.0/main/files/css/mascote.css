@@ -1,27 +1,19 @@
 /* =========================================================
-   BK — robozinho ajudante do Brooklyn Roleplay
+   BK — gato ajudante do Brooklyn Roleplay
    A cor de destaque segue o tema do site (var(--pink)).
    ========================================================= */
 #bk-bot { --ac: var(--pink, #89cff0); --ac-glow: var(--orange-glow, rgba(137,207,240,.5)); --base: #14161b; --base2: #1c1f26; position: fixed; left: 18px; bottom: 18px; z-index: 60; font-family: var(--font-body, Inter, system-ui, sans-serif); color: #fff; }
 #bk-bot * { box-sizing: border-box; }
 
-/* botão do robô */
+/* botão do BK */
 .bk-fab { all: unset; cursor: pointer; display: block; width: 120px; height: 150px; position: relative; -webkit-tap-highlight-color: transparent; }
 .bk-fab:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; border-radius: 18px; }
 .bk-fab svg { width: 100%; height: 100%; overflow: visible; display: block; }
 .bk-fab:hover .bk-float { animation-duration: 1.6s; }
 
 /* ---- partes do desenho ---- */
-.bk-float { animation: bkFloat 3.4s ease-in-out infinite; transform-origin: 80px 100px; }
-@keyframes bkFloat { 0%,100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(1.2deg); } }
-.bk-sombra { animation: bkSombra 3.4s ease-in-out infinite; transform-origin: 80px 188px; }
-@keyframes bkSombra { 0%,100% { transform: scale(1); opacity: .38; } 50% { transform: scale(.82); opacity: .2; } }
-.bk-jato { animation: bkJato .18s steps(2) infinite; transform-origin: 80px 172px; }
-@keyframes bkJato { 0% { transform: scale(1, 1); opacity: .75; } 100% { transform: scale(.86, 1.25); opacity: .5; } }
-.bk-ant-bola { animation: bkAntena 2.2s ease-in-out infinite; transform-origin: 80px 10px; }
-@keyframes bkAntena { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
-.bk-ant { animation: bkAntSwing 3.4s ease-in-out infinite; transform-origin: 80px 28px; }
-@keyframes bkAntSwing { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.bk-float { animation: bkRespira 3.2s ease-in-out infinite; transform-origin: 100px 236px; }
+@keyframes bkRespira { 0%,100% { transform: scale(1, 1) rotate(-1deg); } 50% { transform: scale(1.015, .975) rotate(1deg); } }
 .bk-olho { transform-box: fill-box; transform-origin: center; transition: transform .09s; }
 .bk-pisca .bk-olho { transform: scaleY(.1); }
 .bk-olhos { transition: transform .12s ease-out; }
@@ -29,8 +21,8 @@
 .bk-fala .bk-boca-sorriso { opacity: 0; }
 .bk-fala .bk-boca-o { opacity: 1; animation: bkFala .26s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 @keyframes bkFala { from { transform: scale(1, .5); } to { transform: scale(1, 1.15); } }
-.bk-braco-d { transform-origin: 114px 126px; transition: transform .4s; }
-.bk-braco-e { transform-origin: 46px 126px; }
+.bk-braco-d { transform-origin: 129px 147px; transition: transform .4s; }
+.bk-braco-e { transform-origin: 71px 147px; }
 .bk-aceno .bk-braco-d { animation: bkAceno .55s ease-in-out 4; }
 @keyframes bkAceno { 0%,100% { transform: rotate(-70deg); } 50% { transform: rotate(-115deg); } }
 .bk-pulo .bk-float { animation: bkPulo .5s cubic-bezier(.3,1.6,.5,1) 1; }
@@ -38,16 +30,14 @@
 .bk-feliz .bk-boca-sorriso { transform: scale(1.18, 1.35); transform-box: fill-box; transform-origin: center; }
 
 /* dormindo */
-.bk-zzz { opacity: 0; font: 900 18px/1 var(--font-body, sans-serif); fill: var(--ac); }
+.bk-zzz { opacity: 0; font: 900 24px/1 var(--font-body, sans-serif); fill: var(--ac); }
 .bk-dorme .bk-olho { transform: scaleY(.08); }
 .bk-dorme .bk-float { animation-duration: 5.5s; }
-.bk-dorme .bk-jato { opacity: .35; animation: none; }
-.bk-dorme .bk-ant-bola { animation-duration: 5s; opacity: .5; }
 .bk-dorme .bk-zzz { animation: bkZzz 2.6s ease-in infinite; }
 .bk-dorme .bk-zzz + .bk-zzz { animation-delay: .9s; }
 @keyframes bkZzz { 0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -22px); } }
 
-/* ---- balão de fala (acima do robô) ---- */
+/* ---- balão de fala (acima do BK) ---- */
 .bk-balao { position: absolute; left: 88px; bottom: 126px; width: max-content; max-width: min(260px, calc(100vw - 100px)); background: #fff; color: #0b1620; border-radius: 16px 16px 16px 4px; padding: 11px 14px; font-size: .86rem; line-height: 1.4; font-weight: 600; box-shadow: 0 14px 34px -10px rgba(0,0,0,.7); opacity: 0; transform: translateY(8px) scale(.94); transform-origin: 0 100%; pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.3,1.5,.5,1); }
 .bk-balao.on { opacity: 1; transform: none; pointer-events: auto; }
 .bk-balao b { color: #1d6fa3; }
@@ -99,8 +89,3 @@
 @media (prefers-reduced-motion: reduce) {
   #bk-bot *, #bk-bot *::before, #bk-bot *::after { animation: none !important; transition: none !important; }
 }
-
-/* cores do desenho (seguem o tema do site) */
-#bk-bot .a-f { fill: var(--ac); }
-#bk-bot .a-s { stroke: var(--ac); }
-.bk-fab svg { filter: drop-shadow(0 0 7px var(--ac-glow)); }

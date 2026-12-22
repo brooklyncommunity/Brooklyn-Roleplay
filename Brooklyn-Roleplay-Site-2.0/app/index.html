@@ -7,6 +7,7 @@
   <title>Brooklyn RP</title>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="social.css" />
+  <link rel="stylesheet" href="entrada.css" />
   <link rel="stylesheet" href="/main/files/css/mascote.css" />
   <style>#bk-bot{left:10px;bottom:calc(var(--abas) + 6px)}.bk-fab{width:84px;height:106px}.bk-balao{left:62px;bottom:86px}.bk-painel{bottom:118px;max-height:calc(100vh - var(--abas) - 150px)}body.sem-bk #bk-bot{display:none}</style>
 </head>
@@ -131,39 +132,31 @@
 
   <!-- ============ ENTRADA (login / visitante) ============ -->
   <section id="entrada" hidden>
-    <div class="entrada__fundo"><img src="assets/p1.webp" alt="" /><img src="assets/p2.webp" alt="" /><img src="assets/p4.webp" alt="" /></div>
-    <div class="entrada__corpo">
-      <img class="entrada__logo" src="assets/logo.png" alt="" />
-      <h1>Bem-vindo à <span>cidade</span></h1>
-      <p class="texto">Entre com a mesma conta do jogo ou dê uma olhada como visitante.</p>
-      <form class="login" id="login">
-        <label>Conta<input id="lConta" autocomplete="username" autocapitalize="off" spellcheck="false" /></label>
-        <label>Senha<input id="lSenha" type="password" autocomplete="current-password" /></label>
-        <button class="jogar jogar--menor" type="submit"><span>Entrar</span></button>
-        <p class="erro" id="lErro" hidden></p>
+    <div class="lg">
+      <button class="lg-volta" id="fecharEntrada" type="button" aria-label="Voltar" hidden><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10"/></svg></button>
+      <h1 id="lgTit">Bem-vindo à cidade!</h1>
+      <p class="lg-sub" id="lgSub">Entre com a mesma conta do jogo.</p>
+      <form id="login" novalidate>
+        <div class="lg-gato" id="lgGato" aria-hidden="true"><svg viewBox="0 0 200 150"></svg></div>
+        <label class="lg-campo"><svg viewBox="0 0 24 24"><path d="M12 12.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM3.500 21a8.500 7 0 0 1 17 0z"/></svg><input id="lConta" placeholder="Sua conta" aria-label="Sua conta" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" /></label>
+        <label class="lg-campo"><svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2.500 0h7V8a3.500 3.500 0 0 0-7 0z"/></svg><input id="lSenha" type="password" placeholder="Sua senha" aria-label="Sua senha" autocomplete="current-password" enterkeyhint="go" /><button class="lg-ver" id="lVer" type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+        <div class="lg-linha"><label class="lg-lembrar"><input type="checkbox" id="lLembrar" checked /><i></i>Lembrar de mim</label><button type="button" class="lg-link" data-link="discord">Esqueci a senha</button></div>
+        <p class="lg-erro" id="lErro" role="alert" hidden></p>
+        <button class="lg-entrar" id="lEntrar" type="submit">Entrar</button>
       </form>
-      <div class="ou"><i></i><span>ou</span><i></i></div>
-      <button class="btn btn--grande" id="visitar">Entrar como visitante</button>
-      <p class="mini">Ainda não tem conta? Ela nasce na WL: <a data-link="discord">faça pelo Discord</a>.</p>
-      <button class="fechar-entrada" id="fecharEntrada" hidden>Voltar</button>
+      <div class="lg-ou"><i></i><span>ou</span><i></i></div>
+      <button class="lg-visitante" id="visitar" type="button">Entrar como visitante</button>
+      <p class="lg-novo">Ainda não tem conta? <button type="button" class="lg-link" data-link="discord">Fazer a WL</button></p>
     </div>
   </section>
 
-  <!-- ============ ABERTURA ============ -->
-  <div id="splash">
-    <div class="sp-grade"></div>
-    <div class="sp-luz"></div>
-    <div class="sp-centro">
-      <div class="sp-logo"><i class="sp-anel"></i><i class="sp-anel sp-anel--2"></i><img src="assets/logo.png" alt="" /></div>
-      <div class="sp-nome"><span>BROOKLYN</span><em>ROLEPLAY</em></div>
-    </div>
-    <img class="sp-bk" src="assets/mascote-bk.svg" alt="" />
-    <div class="sp-balao">Bem-vindo à cidade!</div>
-    <div class="sp-barra"><i></i></div>
-  </div>
+  <!-- ============ ABERTURA (cena em entrada.js) ============ -->
+  <div id="splash"><svg id="cena" aria-hidden="true"></svg><button type="button" id="pular">Pular</button></div>
 
   <div class="aviso" id="aviso" hidden></div>
   <script>window.BK_APP=true</script>
+  <script src="gato.js"></script>
+  <script src="entrada.js"></script>
   <script src="app.js"></script>
   <script src="/main/files/js/mascote.js" defer></script>
 </body>
