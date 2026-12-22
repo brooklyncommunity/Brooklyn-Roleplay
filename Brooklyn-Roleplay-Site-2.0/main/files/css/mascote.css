@@ -1,0 +1,106 @@
+/* =========================================================
+   BK — robozinho ajudante do Brooklyn Roleplay
+   A cor de destaque segue o tema do site (var(--pink)).
+   ========================================================= */
+#bk-bot { --ac: var(--pink, #89cff0); --ac-glow: var(--orange-glow, rgba(137,207,240,.5)); --base: #14161b; --base2: #1c1f26; position: fixed; left: 18px; bottom: 18px; z-index: 60; font-family: var(--font-body, Inter, system-ui, sans-serif); color: #fff; }
+#bk-bot * { box-sizing: border-box; }
+
+/* botão do robô */
+.bk-fab { all: unset; cursor: pointer; display: block; width: 120px; height: 150px; position: relative; -webkit-tap-highlight-color: transparent; }
+.bk-fab:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; border-radius: 18px; }
+.bk-fab svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.bk-fab:hover .bk-float { animation-duration: 1.6s; }
+
+/* ---- partes do desenho ---- */
+.bk-float { animation: bkFloat 3.4s ease-in-out infinite; transform-origin: 80px 100px; }
+@keyframes bkFloat { 0%,100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(1.2deg); } }
+.bk-sombra { animation: bkSombra 3.4s ease-in-out infinite; transform-origin: 80px 188px; }
+@keyframes bkSombra { 0%,100% { transform: scale(1); opacity: .38; } 50% { transform: scale(.82); opacity: .2; } }
+.bk-jato { animation: bkJato .18s steps(2) infinite; transform-origin: 80px 172px; }
+@keyframes bkJato { 0% { transform: scale(1, 1); opacity: .75; } 100% { transform: scale(.86, 1.25); opacity: .5; } }
+.bk-ant-bola { animation: bkAntena 2.2s ease-in-out infinite; transform-origin: 80px 10px; }
+@keyframes bkAntena { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.bk-ant { animation: bkAntSwing 3.4s ease-in-out infinite; transform-origin: 80px 28px; }
+@keyframes bkAntSwing { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.bk-olho { transform-box: fill-box; transform-origin: center; transition: transform .09s; }
+.bk-pisca .bk-olho { transform: scaleY(.1); }
+.bk-olhos { transition: transform .12s ease-out; }
+.bk-boca-o { opacity: 0; }
+.bk-fala .bk-boca-sorriso { opacity: 0; }
+.bk-fala .bk-boca-o { opacity: 1; animation: bkFala .26s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes bkFala { from { transform: scale(1, .5); } to { transform: scale(1, 1.15); } }
+.bk-braco-d { transform-origin: 114px 126px; transition: transform .4s; }
+.bk-braco-e { transform-origin: 46px 126px; }
+.bk-aceno .bk-braco-d { animation: bkAceno .55s ease-in-out 4; }
+@keyframes bkAceno { 0%,100% { transform: rotate(-70deg); } 50% { transform: rotate(-115deg); } }
+.bk-pulo .bk-float { animation: bkPulo .5s cubic-bezier(.3,1.6,.5,1) 1; }
+@keyframes bkPulo { 0% { transform: translateY(0); } 40% { transform: translateY(-22px) scale(1.04, .97); } 100% { transform: translateY(0); } }
+.bk-feliz .bk-boca-sorriso { transform: scale(1.18, 1.35); transform-box: fill-box; transform-origin: center; }
+
+/* dormindo */
+.bk-zzz { opacity: 0; font: 900 18px/1 var(--font-body, sans-serif); fill: var(--ac); }
+.bk-dorme .bk-olho { transform: scaleY(.08); }
+.bk-dorme .bk-float { animation-duration: 5.5s; }
+.bk-dorme .bk-jato { opacity: .35; animation: none; }
+.bk-dorme .bk-ant-bola { animation-duration: 5s; opacity: .5; }
+.bk-dorme .bk-zzz { animation: bkZzz 2.6s ease-in infinite; }
+.bk-dorme .bk-zzz + .bk-zzz { animation-delay: .9s; }
+@keyframes bkZzz { 0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -22px); } }
+
+/* ---- balão de fala (acima do robô) ---- */
+.bk-balao { position: absolute; left: 88px; bottom: 126px; width: max-content; max-width: min(260px, calc(100vw - 100px)); background: #fff; color: #0b1620; border-radius: 16px 16px 16px 4px; padding: 11px 14px; font-size: .86rem; line-height: 1.4; font-weight: 600; box-shadow: 0 14px 34px -10px rgba(0,0,0,.7); opacity: 0; transform: translateY(8px) scale(.94); transform-origin: 0 100%; pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.3,1.5,.5,1); }
+.bk-balao.on { opacity: 1; transform: none; pointer-events: auto; }
+.bk-balao b { color: #1d6fa3; }
+.bk-balao button.bk-x { all: unset; position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; border-radius: 50%; background: #0b1620; color: #fff; display: grid; place-items: center; font-size: 12px; cursor: pointer; border: 1.5px solid #fff; }
+.bk-balao button.bk-x:focus-visible { outline: 2px solid var(--ac); }
+
+/* ---- painel de ajuda ---- */
+.bk-painel { position: absolute; left: 0; bottom: 160px; width: min(344px, calc(100vw - 36px)); max-height: min(560px, calc(100vh - 200px)); display: flex; flex-direction: column; background: linear-gradient(180deg, #11141a, #0a0c10); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; box-shadow: 0 30px 70px -16px rgba(0,0,0,.85), 0 0 0 1px color-mix(in srgb, var(--ac) 22%, transparent); overflow: hidden; opacity: 0; transform: translateY(14px) scale(.96); transform-origin: 0 100%; pointer-events: none; transition: opacity .22s, transform .28s cubic-bezier(.3,1.4,.5,1); }
+.bk-painel.on { opacity: 1; transform: none; pointer-events: auto; }
+.bk-topo { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,.08); background: linear-gradient(90deg, color-mix(in srgb, var(--ac) 16%, transparent), transparent); }
+.bk-topo i { width: 9px; height: 9px; border-radius: 50%; background: #46d17a; box-shadow: 0 0 0 4px rgba(70,209,122,.18); flex: none; }
+.bk-topo strong { display: block; font-size: .95rem; letter-spacing: .02em; }
+.bk-topo small { display: block; color: #9aa7b3; font-size: .74rem; }
+.bk-topo .bk-fecha { all: unset; margin-left: auto; cursor: pointer; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #9aa7b3; font-size: 18px; }
+.bk-topo .bk-fecha:hover, .bk-topo .bk-fecha:focus-visible { background: rgba(255,255,255,.08); color: #fff; outline: none; }
+.bk-conv { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.bk-msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: .86rem; line-height: 1.5; animation: bkMsg .28s cubic-bezier(.3,1.4,.5,1); }
+@keyframes bkMsg { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.bk-msg.bot { align-self: flex-start; background: #1b2028; border-bottom-left-radius: 4px; color: #e8eef4; }
+.bk-msg.eu { align-self: flex-end; background: var(--ac); color: #06223d; font-weight: 700; border-bottom-right-radius: 4px; }
+.bk-msg b { color: #fff; }
+.bk-msg ol, .bk-msg ul { margin: 6px 0 0; padding-left: 18px; }
+.bk-msg li { margin: 3px 0; }
+.bk-msg kbd { background: #0b0d11; border: 1px solid rgba(255,255,255,.2); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 700 .76rem var(--font-mono, monospace); color: var(--ac); }
+.bk-acoes { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.bk-acoes a, .bk-acoes button { all: unset; cursor: pointer; box-sizing: border-box; padding: 7px 12px; border-radius: 999px; font-size: .76rem; font-weight: 800; letter-spacing: .03em; background: var(--ac); color: #06223d; }
+.bk-acoes a.sec, .bk-acoes button.sec { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+.bk-acoes a:hover, .bk-acoes button:hover { filter: brightness(1.12); }
+.bk-acoes a:focus-visible, .bk-acoes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bk-chips { padding: 10px 14px 4px; display: flex; flex-wrap: wrap; gap: 7px; border-top: 1px solid rgba(255,255,255,.06); max-height: 148px; overflow-y: auto; }
+.bk-chips button { all: unset; cursor: pointer; box-sizing: border-box; padding: 7px 11px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #cfe8f7; background: color-mix(in srgb, var(--ac) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 45%, transparent); transition: background .15s, color .15s; }
+.bk-chips button:hover, .bk-chips button:focus-visible { background: var(--ac); color: #06223d; outline: none; }
+.bk-form { display: flex; gap: 8px; padding: 10px 14px 14px; }
+.bk-form input { flex: 1; min-width: 0; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: #0b0d11; color: #fff; padding: 0 12px; font: inherit; font-size: .86rem; }
+.bk-form input:focus { outline: none; border-color: var(--ac); }
+.bk-form button { all: unset; cursor: pointer; width: 40px; height: 40px; border-radius: 10px; background: var(--ac); color: #06223d; display: grid; place-items: center; font-weight: 900; }
+.bk-form button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bk-digitando { align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; background: #1b2028; border-radius: 14px; border-bottom-left-radius: 4px; }
+.bk-digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); animation: bkDig 1s infinite; }
+.bk-digitando i:nth-child(2) { animation-delay: .15s; } .bk-digitando i:nth-child(3) { animation-delay: .3s; }
+@keyframes bkDig { 0%,60%,100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+@media (max-width: 600px) {
+  #bk-bot { left: 10px; bottom: 10px; }
+  .bk-fab { width: 76px; height: 96px; }
+  .bk-balao { left: 56px; bottom: 82px; }
+  .bk-painel { bottom: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bk-bot *, #bk-bot *::before, #bk-bot *::after { animation: none !important; transition: none !important; }
+}
+
+/* cores do desenho (seguem o tema do site) */
+#bk-bot .a-f { fill: var(--ac); }
+#bk-bot .a-s { stroke: var(--ac); }
+.bk-fab svg { filter: drop-shadow(0 0 7px var(--ac-glow)); }

@@ -7,11 +7,11 @@
 (() => {
   'use strict';
   const TEMAS = {
-    padrao:    { nome: '',                 cor: '#ff2d87', fx: null },
+    padrao:    { nome: '',                 cor: '#89cff0', fx: null },
     natal:     { nome: 'Natal na cidade',  cor: '#ff3b4e', fx: 'neve' },
     anonovo:   { nome: 'Ano Novo',         cor: '#f4c542', fx: 'fogos' },
     carnaval:  { nome: 'Carnaval',         cor: '#b14cff', fx: 'confete' },
-    pascoa:    { nome: 'Páscoa',           cor: '#ff9cc6', fx: 'confete' },
+    pascoa:    { nome: 'Páscoa',           cor: '#ffb3d4', fx: 'confete' },
     junina:    { nome: 'Festa Junina',     cor: '#ff9f1c', fx: 'brasa' },
     halloween: { nome: 'Halloween',        cor: '#ff6a00', fx: 'morcegos' },
     criancas:  { nome: 'Dia das Crianças', cor: '#2ec4f1', fx: 'confete' },
@@ -67,7 +67,7 @@
   function tam() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
   addEventListener('resize', () => { if (cv) { tam(); criar(); } });
   const R = (a, b) => a + Math.random() * (b - a);
-  const CORES = ['#ff2d87', '#ffffff', '#f4c542', '#2ec4f1', '#b14cff', '#2bd46a'];
+  const CORES = ['#89cff0', '#ffffff', '#f4c542', '#2ec4f1', '#b14cff', '#2bd46a'];
   function nova(inicio) {
     const y = inicio ? R(0, H) : -10;
     switch (tipo) {
