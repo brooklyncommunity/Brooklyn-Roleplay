@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
   <title>Brooklyn RP</title>
+  <script>try{document.documentElement.dataset.modo=localStorage.getItem("modoCor")||"escuro"}catch(e){}</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="/main/files/css/mascote.css" />
   <link rel="stylesheet" href="social.css" />
   <link rel="stylesheet" href="entrada.css" />
+  <link rel="stylesheet" href="rede.css" />
 </head>
 <body class="sem-bk">
   <canvas id="fx"></canvas>
@@ -18,7 +20,7 @@
     <header class="barra">
       <div class="marca"><img src="assets/logo.png" alt="Brooklyn RP" /><em id="tema" hidden></em></div>
       <div class="barra__dir">
-        <button class="redondo" data-link="forum" aria-label="Postar no fórum"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="redondo" id="novoPost" aria-label="Criar publicação"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="redondo" id="sino" aria-label="Avisos"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21.500h4"/></svg><i class="ponto" id="sinoPonto" hidden></i></button>
         <button class="redondo redondo--azul" data-ir="chat" aria-label="BKCHAT"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H10l-4 3.500V17H4zM8 9.500h8M8 13h5"/></svg></button>
       </div>
@@ -26,15 +28,17 @@
     <div class="stories" id="stories"></div>
     <div class="guias" role="tablist">
       <button role="tab" id="gFeed" aria-selected="true" aria-controls="feed">Pra você</button>
+      <button role="tab" id="gSeguindo" aria-selected="false" aria-controls="feedSeg">Seguindo</button>
       <button role="tab" id="gCidade" aria-selected="false" aria-controls="cidadeAba">Cidade</button>
     </div>
+    <div class="feed" id="feedSeg" role="tabpanel" hidden></div>
     <div class="feed" id="feed" role="tabpanel"></div>
     <div class="lista-cartoes" id="cidadeAba" role="tabpanel" hidden>
       <div class="cartao status"><i id="pontinho"></i><div><b id="online">Conectando na cidade…</b><small>Closed Beta, só pra maiores de 18</small></div></div>
       <button class="cartao linha-ip" id="ip"><span><small>IP do servidor</small><b>191.96.78.19:22077</b></span><em>Copiar</em></button>
       <div class="cartao"><b>Jogo no PC por enquanto</b><p>A versão pro celular está sendo criada pela nossa equipe. Enquanto isso, o app serve pra acompanhar tudo da cidade.</p><button class="pilula" data-ir="guia">Como entrar na cidade</button></div>
       <div class="atalhos">
-        <button data-link="regras">Regras da cidade</button><button data-link="forum">Fórum</button><button data-link="discord">Fazer a WL no Discord</button><button data-link="site">Site oficial</button>
+        <button data-ir="loja">Loja</button><button data-link="regras">Regras da cidade</button><button data-link="forum">Fórum</button><button data-link="discord">Fazer a WL no Discord</button><button data-link="site">Site oficial</button>
       </div>
     </div>
   </section>
@@ -42,6 +46,7 @@
   <!-- ============ AVISOS ============ -->
   <section class="tela" id="t-avisos">
     <div class="topo-tela"><button class="voltar" data-ir="inicio" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Avisos</h1></div>
+    <div id="atividade"></div>
     <div class="lista-cartoes" id="avisos"></div>
   </section>
 
@@ -53,7 +58,7 @@
 
   <!-- ============ LOJA ============ -->
   <section class="tela" id="t-loja">
-    <div class="topo-tela topo-tela--raiz"><h1>Loja</h1></div>
+    <div class="topo-tela"><button class="voltar" data-ir="inicio" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Loja</h1></div>
     <div class="lista-cartoes">
       <div class="cartao"><b>Comprar PV</b><p>Você paga por Pix no site e o PV cai na sua conta do jogo.</p><button class="pilula" data-link="loja">Abrir a loja</button></div>
       <div class="cartao"><b>Roupas no app</b><p>Em breve você vai ver as peças por aqui e guardar as que gostou pra lembrar quando entrar no jogo.</p></div>
@@ -64,7 +69,9 @@
   <section class="tela" id="t-buscar">
     <div class="topo-tela topo-tela--raiz"><h1>Buscar</h1></div>
     <label class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="q" type="search" placeholder="Novidades, regras, IP, loja…" aria-label="Buscar no app" autocomplete="off" enterkeyhint="search" /></label>
+    <div id="gente"></div>
     <div class="resultados" id="achados"></div>
+    <div class="grade-fotos" id="explorar"></div>
   </section>
 
   <!-- ============ COMO ENTRAR ============ -->
@@ -79,7 +86,7 @@
 
   <!-- ============ CONTA ============ -->
   <section class="tela" id="t-conta">
-    <div class="topo-tela topo-tela--raiz"><h1>Conta</h1><p id="contaSub">Você está como visitante.</p></div>
+    <div class="topo-tela"><button class="voltar" data-ir="ajustes" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>Conta do jogo</h1><p id="contaSub">Você está como visitante.</p></div></div>
     <div class="lista-cartoes">
       <div id="visitante" class="cartao">
         <b>Entre com a conta do jogo</b>
@@ -102,13 +109,43 @@
     </div>
   </section>
 
+  <!-- ============ REELS ============ -->
+  <section class="tela sempre-escuro" id="t-reels"></section>
+
+  <!-- ============ PERFIL (o meu ou de outra pessoa) ============ -->
+  <section class="tela" id="t-perfil"></section>
+
+  <!-- ============ AJUSTES ============ -->
+  <section class="tela" id="t-ajustes">
+    <div class="topo-tela"><button class="voltar" data-ir="perfil" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></div>
+    <div class="lista-cartoes">
+      <div class="cartao"><b>Aparência</b><p id="modoTxt">Escolha as cores do seu app.</p><div class="modos" id="modos"></div></div>
+      <div class="cartao" id="qualChar" hidden><b>Personagem do perfil</b><p>Cada personagem tem o próprio celular e o próprio perfil.</p><div class="chars-lista" id="charsLista"></div></div>
+      <div class="atalhos">
+        <button id="irStudio" hidden>BK Studio</button><button id="irDenuncias" hidden>Denúncias da rede</button>
+        <button data-ir="conta">Conta do jogo</button><button data-ir="loja">Loja</button><button data-link="regras">Regras da cidade</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BK STUDIO (só equipe) ============ -->
+  <section class="sempre-escuro" id="studio" hidden>
+    <header><button class="voltar" id="studioVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>BK Studio</b></header>
+    <iframe id="studioTela" title="BK Studio"></iframe>
+  </section>
+
+  <!-- ============ EDITORES E FOLHAS ============ -->
+  <section id="editor" role="dialog" aria-modal="true" hidden></section>
+  <div id="folha" hidden><div class="folha__fundo"></div><div class="folha__cx" role="dialog" aria-modal="true"></div></div>
+  <input type="file" id="arquivo" accept="image/*" hidden />
+
   <!-- barra de baixo: o rosto do BK é o botão do meio -->
   <nav class="abas">
     <button class="ativa" data-ir="inicio" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M4 11 12 4.500 20 11v8.500h-5.500V14h-5v5.500H4z"/></svg></button>
-    <button data-ir="loja" aria-label="Loja"><svg viewBox="0 0 24 24"><path d="M4 9.500 5.500 4.500h13L20 9.500M4 9.500a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0 2.700 2.700 0 0 0 5.300 0M5.500 12.500v7h13v-7"/></svg></button>
-    <button class="bk-meio" id="bkMeio" aria-label="Falar com o BK, ajudante do Brooklyn"><span data-rosto></span></button>
     <button data-ir="buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></button>
-    <button data-ir="conta" aria-label="Conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.6-4 3.700-6 7.500-6s6.900 2 7.500 6z"/></svg></button>
+    <button class="bk-meio" id="bkMeio" aria-label="Falar com o BK, ajudante do Brooklyn"><span data-rosto></span></button>
+    <button data-ir="reels" aria-label="Reels"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 9h16M9 4l2.500 5M14.500 4 17 9M10.500 12.500v4l3.500-2z"/></svg></button>
+    <button data-ir="perfil" aria-label="Meu perfil" id="abaPerfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.6-4 3.700-6 7.500-6s6.900 2 7.500 6z"/></svg></button>
   </nav>
 
   <!-- ============ STORY ABERTO ============ -->
@@ -148,6 +185,7 @@
   <script src="gato.js"></script>
   <script src="entrada.js"></script>
   <script src="app.js"></script>
+  <script src="rede.js"></script>
   <script src="/main/files/js/mascote.js" defer></script>
 </body>
 </html>

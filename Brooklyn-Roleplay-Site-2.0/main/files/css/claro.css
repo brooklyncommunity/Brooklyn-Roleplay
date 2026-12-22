@@ -1,0 +1,185 @@
+/* =========================================================
+   BROOKLYN — VERSÃO CINZA CLARO (padrão)
+   Painéis translúcidos iguais aos sistemas do jogo.
+   html.claro liga; o botão do topo troca para a escura.
+   ========================================================= */
+html.claro {
+  --bg: #c9ced5; --bg-2: #d5d9de; --acento: #124a6b; --ink: #161b22;
+  --glass: rgba(255,255,255,.46); --glass-2: rgba(255,255,255,.6); --glass-hi: rgba(255,255,255,.35); --glass-border: rgba(255,255,255,.75); --glass-border-2: rgba(22,27,34,.3);
+  --text: #161b22; --text-dim: #3a434e; --text-mute: #4b5561; --orange-soft: rgba(18,74,107,.13); --green: #0d6b34;
+}
+html.claro body { background: linear-gradient(170deg, #dde1e5, #c4cad2 45%, #b8bfc9) fixed; color: var(--ink); }
+html.claro ::-webkit-scrollbar-track { background: #c4cad2; } html.claro ::-webkit-scrollbar-thumb { background: #8a94a1; border-color: #c4cad2; }
+html.claro .btn--glass { background: rgba(255,255,255,0.46); }
+html.claro .btn--glass:hover { background: rgba(255,255,255,0.58); }
+html.claro .header::before { background: linear-gradient(180deg, rgba(255,255,255,0.6), transparent); }
+html.claro .header.is-scrolled .header__bar { background: rgba(255,255,255,0.59); }
+html.claro .brand__text em { color: var(--acento); }
+html.claro .nav a:hover, html.claro .nav a.is-active { background: rgba(255,255,255,0.48); }
+html.claro .burger { background: rgba(255,255,255,0.46); }
+html.claro .pill { color: var(--acento); }
+html.claro .pill .sep { background: rgba(255,255,255,0.74); }
+html.claro .icon-btn { background: rgba(255,255,255,0.46); }
+html.claro .eyebrow { color: var(--acento); }
+html.claro .h2 em { color: var(--acento); }
+html.claro .stat__num { color: var(--acento); }
+html.claro .sys-tab svg { color: var(--acento); }
+html.claro .sys-tab:hover { background: rgba(255,255,255,0.44); }
+html.claro .sys-tab.is-active .sys-tab__num { color: var(--acento); }
+html.claro .sys-shot { background: rgba(255,255,255,.58); }
+html.claro .tag { background: rgba(255,255,255,0.46); }
+html.claro .step__icon { color: var(--acento); }
+html.claro .step code { color: var(--acento); }
+html.claro .checklist li svg { color: var(--acento); }
+html.claro .field label i { color: var(--acento); }
+html.claro .field input, html.claro .field textarea, html.claro .field select { background: rgba(255,255,255,0.44); }
+html.claro .field select option { background: rgba(255,255,255,.58); }
+html.claro .field input:focus, html.claro .field textarea:focus, html.claro .field select:focus { background: rgba(255,255,255,0.47); }
+html.claro .check input { background: rgba(255,255,255,0.44); }
+html.claro .perk svg { color: var(--acento); }
+html.claro .pix__key { background: rgba(255,255,255,0.44); }
+html.claro .pix__rows div { border-bottom: 1px solid rgba(22,27,34,0.12); }
+html.claro .cta__bg::after { background: linear-gradient(90deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.4) 100%); }
+html.claro .footer { border-top: 1px solid rgba(22,27,34,0.12); background: linear-gradient(180deg, transparent, rgba(255,255,255,0.5)); }
+html.claro .footer ul a:hover, html.claro .footer ul button:hover { color: var(--acento); }
+html.claro .footer__bottom { border-top: 1px solid rgba(22,27,34,0.12); }
+html.claro .toast { background: rgba(255,255,255,0.6); }
+@media (max-width: 1100px) {
+html.claro .nav.is-open { background: rgba(255,255,255,0.62); }
+}
+@media (max-width: 640px) {
+html.claro .cta__bg::after { background: linear-gradient(180deg, rgba(255,255,255,0.51), rgba(255,255,255,0.63)); }
+}
+html.claro .wlflow b { color: var(--acento); }
+html.claro .btn--primary:hover { background: #161b22; color: #fff; }
+html.claro .btn--glass { background: rgba(255,255,255,0.46); border: 1.5px solid rgba(22,27,34,1); color: #161b22; }
+html.claro .btn--glass:hover { background: #161b22; color: #fff; }
+html.claro .brand__text em { color: var(--acento); }
+html.claro .nav a { color: rgba(22,27,34,0.81); }
+html.claro .nav a:hover { color: #161b22; }
+html.claro .nav a.is-active { color: #161b22; }
+html.claro #p-conta .p-studio { color: #161b22; }
+html.claro #p-conta .p-conta { background: rgba(255,255,255,.58); border: 1px solid rgba(22,27,34,0.2); }
+html.claro #p-conta .p-conta:hover { border-color: rgba(22,27,34,0.49); }
+@media (max-width: 1320px) {
+html.claro .nav.is-open { background: rgba(255,255,255,.58); border-color: rgba(22,27,34,0.2); }
+}
+html.claro .burger { border: 1px solid rgba(22,27,34,0.27); }
+html.claro .burger span { background: #161b22; }
+html.claro .vi-kicker { color: #161b22; }
+html.claro .vi-sub { color: #161b22; }
+html.claro .vi-sub em { color: var(--acento); }
+html.claro .vi-hero .hero__text { color: rgba(22,27,34,0.9); }
+html.claro .vi-hero .hero__text strong { color: #161b22; }
+html.claro .vi-ip { border: 1.5px solid rgba(22,27,34,1); background: rgba(255,255,255,0.49); }
+html.claro .vi-ip small { color: rgba(22,27,34,0.67); }
+html.claro .vi-ip:hover { background: #161b22; color: #fff; }
+html.claro .vi-link { color: rgba(22,27,34,0.78); }
+html.claro .vi-link b { color: #161b22; }
+html.claro .vi-link:hover { color: #161b22; }
+html.claro .eyebrow { color: var(--acento); }
+html.claro .h2 em { color: var(--acento); }
+html.claro .step__num { color: var(--acento); }
+html.claro .vi-regra { background: rgba(255,255,255,0.53); }
+html.claro .vi-regra svg { color: var(--acento); }
+html.claro .vi-regra b { color: #161b22; }
+html.claro .vi-final__box { background: rgba(255,255,255,.58); border: 1px solid rgba(22,27,34,0.17); }
+html.claro .footer { background: rgba(255,255,255,.58); border-top: 1px solid rgba(22,27,34,0.17); }
+html.claro .footer h4 { color: var(--acento); }
+html.claro .p-h1 em { color: var(--acento); }
+html.claro .p-card { background: rgba(255,255,255,0.61); border-color: rgba(22,27,34,0.14); }
+html.claro .p-h2 { color: var(--acento); }
+html.claro .p-h2 > a, html.claro .p-h2 > button { color: #161b22; }
+html.claro .p-tag--o { color: #161b22; }
+html.claro .p-tag--ok { color: #0d6b34; }
+html.claro .lj-pac { border: 1.5px solid rgba(22,27,34,0.2); background: rgba(255,255,255,.58); }
+html.claro .lj-pac:hover { border-color: rgba(22,27,34,0.56); }
+html.claro .lj-pac.on { background: linear-gradient(180deg, var(--orange-soft), rgba(255,255,255,.58)); }
+html.claro .lj-pac small { color: var(--acento); }
+html.claro .lj-resumo { background: rgba(255,255,255,0.42); }
+html.claro .lj-hist > div { background: rgba(255,255,255,0.4); }
+html.claro .lj-kick { color: var(--acento); }
+html.claro .lj-saldo { border: 1px solid rgba(22,27,34,0.2); background: rgba(255,255,255,0.6); }
+html.claro .lj-vipok { color: #7a5600; }
+html.claro .lj-evento { border: 1px solid rgba(22,27,34,0.17); background: rgba(255,255,255,0.61); }
+html.claro .lj-tags span { border: 1.5px solid rgba(22,27,34,0.82); }
+html.claro .lj-item { background: linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,.58)); border: 1px solid rgba(22,27,34,0.14); }
+html.claro .lj-preco small { color: var(--acento); }
+html.claro .lj-preco span { color: #7a5600; }
+html.claro .lj-vip { background: linear-gradient(120deg, rgba(244,197,66,.12), rgba(255,255,255,0.62) 45%); }
+html.claro .lj-vip h2 { color: #7a5600; }
+html.claro .lj-vip li::before { color: #7a5600; }
+html.claro .lj-sec__cab h2 em { color: var(--acento); }
+html.claro .app-btn { background: rgba(255,255,255,0.51); color: #161b22; }
+html.claro .app-passos { color: rgba(22,27,34,0.81); }
+html.claro .app-passos b { color: #161b22; }
+@media (max-width: 900px) {
+html.claro .vi-hero__acts .js-connect { background: rgba(255,255,255,0.51); color: #161b22; border: 1.5px solid rgba(22,27,34,0.95); }
+}
+html.claro .p-card { background: rgba(255,255,255,0.6); border: 1px solid rgba(22,27,34,0.14); }
+html.claro .p-h1 em { color: var(--acento); }
+html.claro .p-h2 > a, html.claro .p-h2 > button { color: var(--acento); }
+html.claro .p-input, html.claro .p-select, html.claro .p-text { background: rgba(255,255,255,0.49); border: 1px solid rgba(22,27,34,0.2); }
+html.claro .p-erro { color: #a8222a; }
+html.claro .p-tag { background: rgba(255,255,255,0.48); }
+html.claro .p-tag--o { color: var(--acento); }
+html.claro .p-tag--r { color: #a8222a; }
+html.claro .p-tag--y { color: #7a5600; }
+html.claro .p-skel { background: linear-gradient(90deg, rgba(255,255,255,0.42), rgba(255,255,255,0.52), rgba(255,255,255,0.42)); }
+html.claro .p-conta { background: rgba(255,255,255,0.46); border: 1px solid rgba(22,27,34,0.2); }
+html.claro .p-conta img { color: #fff; }
+html.claro .p-aviso { background: rgba(255,255,255,0.42); }
+html.claro .p-foto { background: linear-gradient(160deg, rgba(255,255,255,.58), rgba(255,255,255,.58)); border: 1px solid rgba(22,27,34,0.14); }
+html.claro .p-kv div { background: rgba(255,255,255,0.42); }
+html.claro .p-hist { background: rgba(255,255,255,0.4); }
+html.claro .p-item { background: radial-gradient(80% 80% at 50% 30%, rgba(255,255,255,0.5), rgba(255,255,255,0.38)); border: 1px solid rgba(22,27,34,0.14); }
+html.claro .p-item .q { color: var(--acento); }
+html.claro .p-aba { border: 1px solid rgba(22,27,34,0.2); }
+html.claro .p-aba.on { color: #161b22; }
+html.claro .p-jog { background: rgba(255,255,255,0.42); border: 1px solid rgba(22,27,34,0.13); }
+html.claro .p-jog img { background: rgba(255,255,255,.58); color: var(--acento); }
+html.claro .p-cat { background: rgba(255,255,255,0.4); border: 1px solid rgba(22,27,34,0.12); }
+html.claro .p-cat__ic { color: var(--acento); }
+html.claro .p-top-item { border-bottom: 1px solid rgba(22,27,34,0.12); }
+html.claro .p-top-item:hover b { color: var(--acento); }
+html.claro .p-post { border: 1px solid rgba(22,27,34,0.13); background: rgba(255,255,255,0.6); }
+html.claro .p-post__autor { background: rgba(255,255,255,0.4); border-right: 1px solid rgba(22,27,34,0.12); }
+html.claro .p-post__texto { color: #222a33; }
+@media (max-width: 640px) {
+html.claro .p-post__autor { border-bottom: 1px solid rgba(22,27,34,0.12); }
+}
+html.claro .p-btn-sm { background: rgba(255,255,255,0.46); border: 1px solid rgba(22,27,34,0.17); }
+html.claro .p-btn-sm--r { color: #a8222a; }
+html.claro .p-regras h3 span { color: var(--acento); }
+html.claro .p-indice a:hover { background: rgba(255,255,255,0.44); color: #161b22; }
+@media (max-width: 1320px) {
+html.claro .nav.is-open { background: rgba(255,255,255,0.63); }
+}
+html.claro .p-feed { background: rgba(255,255,255,0.61); border: 1px solid rgba(22,27,34,0.14); }
+html.claro .p-feed-mini { border: 1px solid rgba(22,27,34,0.14); }
+/* ajustes feitos à mão */
+html.claro .header.is-scrolled .header__bar { background: transparent; border-color: transparent; }
+html.claro .p-login .p-logo { filter: brightness(0); }
+html.claro .p-indice a[style] { color: var(--acento) !important; }
+html.claro .p-feed--grande { --text: #fff; --text-dim: #d3d8de; --text-mute: #b6bec7; --acento: #89cff0; color: #fff; background: #12161c; }
+html.claro .vi-grid { background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); }
+html.claro .header.is-scrolled { background: rgba(222,226,230,.84); border-bottom-color: rgba(255,255,255,.8); }
+html.claro :is(.brand img, .js-logo, .footer img[src*="logo"]) { filter: brightness(0); }
+html.claro :is(.vi-app, .vi-role, .lj-evento__capa) .js-logo, html.claro .vi-app__logo { filter: none; }
+html.claro :is(.glass, .p-card, .p-feed, .p-post, .lj-item, .lj-saldo, .vi-final__box, .step) { backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); box-shadow: 0 18px 40px -28px rgba(22,27,34,.5); }
+html.claro .vi-word { color: #fff; }
+html.claro .vi-fade { background: linear-gradient(180deg, transparent, rgba(203,208,214,.86) 36%, #cbd0d6 72%); height: 62%; }
+html.claro .vi-chars .char { filter: drop-shadow(0 16px 30px rgba(22,27,34,.35)); }
+@media (max-width: 560px) { html.claro .vi-fade { height: 70%; background: linear-gradient(180deg, transparent, rgba(203,208,214,.9) 14%, #cbd0d6 40%); } }
+html.claro .vi-glow { opacity: .35; }
+html.claro .nav.is-open, html.claro .nav.is-open a { background: none; } html.claro .nav.is-open { background: rgba(228,231,235,.97) !important; }
+html.claro .btn--primary { color: #06223d; } html.claro .btn--primary:hover { background: #161b22; color: #fff; }
+html.claro .btn--glass:hover, html.claro .vi-ip:hover { background: #161b22; color: #fff; } html.claro .vi-ip:hover small { color: rgba(255,255,255,.75); }
+html.claro .app-btn { background: rgba(255,255,255,.6); color: #161b22; border-color: #161b22; } html.claro .app-btn:hover { background: #161b22; color: #fff; }
+@media (max-width: 900px) { html.claro .vi-hero__acts .app-btn { background: var(--pink); color: #06223d; border-color: var(--pink); } html.claro .vi-hero__acts .js-connect { background: rgba(255,255,255,.6); color: #161b22; border-color: #161b22; } }
+html.claro .app-passos { color: #3a434e; } html.claro .app-passos b { color: #161b22; }
+html.claro .app-fones img { box-shadow: 0 34px 60px -26px rgba(22,27,34,.75); }
+html.claro .marquee { background: #161b22; }
+html.claro :is(.vi-role, .vi-faixa, .vi-app, .lj-evento__capa, .p-feed__capa) { --text: #fff; --text-dim: #c6ccd3; --acento: #89cff0; color: #fff; }
+.visual-btn { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 6px; border: 1px solid rgba(255,255,255,.18); } .visual-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html.claro .visual-btn { border-color: rgba(22,27,34,.3); } .visual-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }

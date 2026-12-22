@@ -1,5 +1,5 @@
 // =========================================================
-// BROOKLYN RP — app Android (v0.5: estilo rede social, stories, gato BK, abertura, entrada/visitante, estilo rede social)
+// BROOKLYN RP — app Android (v0.6: rede ligada ao celular do jogo, abertura, entrada/visitante, estilo rede social)
 // Mesma cara do site. Fala com a cidade pelo portal do site.
 // =========================================================
 (() => {
@@ -67,13 +67,14 @@
     if (qual === 'avisos') verAvisos();
     if (qual === 'buscar') buscar();
     vibrar();
+    document.dispatchEvent(new CustomEvent('bk:tela', { detail: qual }));
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ir]'); if (b) return ir(b.dataset.ir);
     const l = e.target.closest('[data-link]');
     if (l) abrirLink({ discord: DISCORD, regras: SITE + '/regras', forum: SITE + '/forum', site: SITE, feed: SITE + '/feed', loja: SITE + '/loja' }[l.dataset.link]);
   });
-  if (P.App) P.App.addListener('backButton', () => { if (!$('#visor').hidden) fecharStory(); else if ($('.bk-painel.on')) window.bk.fechar(); else if (!$('#entrada').hidden && !$('#fecharEntrada').hidden) fecharEntrada(); else if (!$('#t-inicio').classList.contains('ativa')) ir('inicio'); else P.App.exitApp(); });
+  if (P.App) P.App.addListener('backButton', () => { if (window.BKRede && window.BKRede.voltar()) return; if (!$('#visor').hidden) fecharStory(); else if ($('.bk-painel.on')) window.bk.fechar(); else if (!$('#entrada').hidden && !$('#fecharEntrada').hidden) fecharEntrada(); else if (!$('#t-inicio').classList.contains('ativa')) ir('inicio'); else P.App.exitApp(); });
 
   const copiarIP = async () => { vibrar(); aviso((await copiar(IP)) ? 'IP copiado! Cole no MTA, no PC.' : IP); };
   $('#ip').onclick = copiarIP;
@@ -120,14 +121,16 @@
     } catch (e) {}
     postsAtuais = posts; ehPadrao = posts === PADRAO;
     const likes = await curtidas();
-    $('#feed').innerHTML = posts.map((p) => {
-      const id = idPost(p), on = !!likes[id];
-      return `<article class="post" data-id="${esc(id)}"><header><span class="av"><img src="assets/logo.png" alt="" /></span><div><b>${esc(p.autor || 'Brooklyn RP')}</b><small>${p.criado ? esc(quando(p.criado)) : 'Equipe Brooklyn'}</small></div>${p.destaque ? `<em>${esc(p.destaque)}</em>` : ''}</header>${p.foto ? `<div class="post__img" style="background-image:url('${esc(p.foto)}')"></div>` : ''}<div class="acoes"><button data-curtir class="${on ? 'curtiu' : ''}" aria-pressed="${on}">${ICO.cora}<span>${on ? 'Curtiu' : 'Curtir'}</span></button><button data-comentar>${ICO.balao}<span>Comentar</span></button><button data-compartilhar aria-label="Copiar link">${ICO.envia}</button></div><div class="post__txt"><b>${esc(p.titulo)}</b>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div></article>`;
-    }).join('') || '<p class="vazio">Nada por aqui ainda.</p>';
+    window.BKRede ? window.BKRede.feed() : pintarFeed(posts.map((p) => cartaoOficial(p, likes)));
     montarStories();
     const visto = Number(await ler('avisosVistos')) || 0;
     $('#sinoPonto').hidden = ehPadrao || !posts.some((p) => carimbo(p.criado) > visto);
   }
+  const cartaoOficial = (p, likes) => {
+      const id = idPost(p), on = !!likes[id];
+      return `<article class="post" data-id="${esc(id)}"><header><span class="av"><img src="assets/logo.png" alt="" /></span><div><b>${esc(p.autor || 'Brooklyn RP')}</b><small>${p.criado ? esc(quando(p.criado)) : 'Equipe Brooklyn'}</small></div>${p.destaque ? `<em>${esc(p.destaque)}</em>` : ''}</header>${p.foto ? `<div class="post__img" style="background-image:url('${esc(p.foto)}')"></div>` : ''}<div class="acoes"><button data-curtir class="${on ? 'curtiu' : ''}" aria-pressed="${on}">${ICO.cora}<span>${on ? 'Curtiu' : 'Curtir'}</span></button><button data-comentar>${ICO.balao}<span>Comentar</span></button><button data-compartilhar aria-label="Copiar link">${ICO.envia}</button></div><div class="post__txt"><b>${esc(p.titulo)}</b>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div></article>`;
+  };
+  const pintarFeed = (l) => { $('#feed').innerHTML = l.join('') || '<p class="vazio">Nada por aqui ainda.</p>'; };
   const ICO = {
     cora: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-9-9.300A4.900 4.900 0 0 1 12 7.500a4.900 4.900 0 0 1 9 3.200C19.500 15.400 12 20 12 20z"/></svg>',
     balao: '<svg viewBox="0 0 24 24"><path d="M4 5h16v12H10l-4 3.500V17H4z"/></svg>',
@@ -156,9 +159,14 @@
   });
 
   // ---------------- abas do início
-  const guia = (cid) => { $('#gFeed').setAttribute('aria-selected', !cid); $('#gCidade').setAttribute('aria-selected', cid); $('#feed').hidden = cid; $('#cidadeAba').hidden = !cid; };
-  $('#gFeed').onclick = () => guia(false);
-  $('#gCidade').onclick = () => guia(true);
+  const guia = (g) => {
+    g = g === true ? 'cidade' : g || 'feed';
+    for (const [k, b, p] of [['feed', '#gFeed', '#feed'], ['seguindo', '#gSeguindo', '#feedSeg'], ['cidade', '#gCidade', '#cidadeAba']]) { $(b).setAttribute('aria-selected', k === g); $(p).hidden = k !== g; }
+    if (g === 'seguindo' && window.BKRede) window.BKRede.seguindo();
+  };
+  $('#gFeed').onclick = () => guia('feed');
+  $('#gSeguindo').onclick = () => guia('seguindo');
+  $('#gCidade').onclick = () => guia('cidade');
 
   // ---------------- avisos (sino)
   function verAvisos() {
@@ -192,9 +200,10 @@
       { id: 'entrar', nome: 'Como entrar', av: ICO.porta, slides: [['Faça a WL no Discord', 'Leia as regras e responda à whitelist. A equipe te responde por lá.', ['Abrir o Discord', () => abrirLink(DISCORD)]], ['Prepare o PC', 'Instale o MTA:SA ou use o nosso launcher. No celular ainda não dá pra jogar.', ['Ver no site', () => abrirLink(SITE)]], ['Entre na cidade', 'Adicione o IP do Brooklyn no MTA e jogue assim que for aprovado.', ['Copiar IP', copiarIP]]].map((x) => ({ bk: 1, tit: x[0], txt: x[1], acao: x[2] })) },
     ];
     let vistos = {}; try { vistos = JSON.parse((await ler('storiesVistos')) || '{}'); } catch (e) {}
-    $('#stories').innerHTML = `<button class="story story--eu" data-ir="conta"><span class="anel"><i id="stEu">${minhaFoto || ICO.gente}</i></span><small id="chipNome">${esc(meuNome)}</small></button>`
+    $('#stories').innerHTML = `<button class="story story--eu" data-meustory><span class="anel"><i id="stEu">${minhaFoto || ICO.gente}</i></span><small id="chipNome">${esc(meuNome)}</small></button>`
       + stories.map((x, i) => `<button class="story ${vistos[x.id] ? 'visto' : ''}" data-story="${i}"><span class="anel"><i>${x.av}</i></span><small>${x.nome}</small></button>`).join('');
     window.__vistos = vistos;
+    window.BKRede && window.BKRede.stories();
   }
   let meuNome = 'Visitante', minhaFoto = '';
   function eu(nome, foto) { meuNome = nome; minhaFoto = foto || ''; if ($('#chipNome')) { $('#chipNome').textContent = nome; $('#stEu').innerHTML = minhaFoto || ICO.gente; } }
@@ -205,7 +214,7 @@
     window.__vistos[stories[i].id] = 1; guardar('storiesVistos', JSON.stringify(window.__vistos));
     const b = $(`[data-story="${i}"]`); b && b.classList.add('visto');
   }
-  function fecharStory() { st = null; $('#visor').hidden = true; }
+  function fecharStory() { st = null; $('#visor').hidden = true; stories = stories.filter((x) => !x.pessoa); }
   async function slide() {
     const h = stories[st.i], x = h.slides[st.s]; st.passou = 0;
     $('#viBarras').innerHTML = h.slides.map((_, n) => `<i><b style="transform:scaleX(${n < st.s ? 1 : 0})"></b></i>`).join('');
@@ -213,13 +222,15 @@
     $('#viFoto').className = 'vi-foto' + (x.gente ? ' vi-foto--gente' : x.bk ? ' vi-foto--bk' : '');
     $('#viFoto').style.backgroundImage = x.foto || x.gente ? `url('${x.foto || x.gente}')` : ''; $('#viFoto').innerHTML = x.bk ? window.BKGato.rosto({ boca: st.s === 2 ? 1 : 0 }) : '';
     $('#viTit').textContent = x.tit; $('#viTxt').textContent = x.txt || '';
-    $('#viAcao').textContent = x.acao[0]; $('#viCora').hidden = !x.post;
+    $('#viAcao').hidden = !x.acao; if (x.acao) $('#viAcao').textContent = x.acao[0];
+    $('#viCora').hidden = !x.post && !x.curtir; $('#viCora').classList.toggle('curtiu', !!x.curti);
+    if (x.carregar) { const s0 = st; const f = await x.carregar(); if (st === s0 && f && h.slides[st.s] === x) $('#viFoto').style.backgroundImage = `url('${f}')`; }
     if (x.post) $('#viCora').classList.toggle('curtiu', !!(await curtidas())[x.post]);
   }
   function passar(d) {
     st.s += d;
     if (st.s < 0) { if (st.i > 0) { st.i--; st.s = 0; } else st.s = 0; }
-    if (st.s >= stories[st.i].slides.length) { if (st.i + 1 < stories.length) return abrirStory(st.i + 1); return fecharStory(); }
+    if (st.s >= stories[st.i].slides.length) { if (!stories[st.i].pessoa && stories[st.i + 1] && !stories[st.i + 1].pessoa) return abrirStory(st.i + 1); return fecharStory(); }
     slide();
   }
   function andar(agora) {
@@ -233,7 +244,7 @@
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-story]'); if (b) abrirStory(+b.dataset.story); });
   $('#viFecha').onclick = fecharStory;
   $('#viAcao').onclick = () => { const f = stories[st.i].slides[st.s].acao[1]; fecharStory(); f(); };
-  $('#viCora').onclick = async () => { const on = await curtir(stories[st.i].slides[st.s].post); $('#viCora').classList.toggle('curtiu', on); };
+  $('#viCora').onclick = async () => { const x = stories[st.i].slides[st.s]; if (x.curtir) { x.curti = !x.curti; $('#viCora').classList.toggle('curtiu', x.curti); vibrar(); return x.curtir(x.curti); } const on = await curtir(stories[st.i].slides[st.s].post); $('#viCora').classList.toggle('curtiu', on); };
   let toque = null;
   $('#visor').addEventListener('pointerdown', (e) => { if (e.target.closest('button') || !st) return; toque = { x: e.clientX, y: e.clientY, t: e.timeStamp }; st.seg = true; });
   const soltar = (e) => {
@@ -248,16 +259,19 @@
   addEventListener('keydown', (e) => { if (st && e.key === 'Escape') fecharStory(); });
 
   // ---------------- conta
+  let EU = null;
   async function mostrarPerfil() {
     $('#visitante').hidden = true; $('#perfil').hidden = false;
     let r;
-    try { r = await portal('eu'); } catch (e) { r = {}; }
+    try { r = await portal('eu', { querStudio: true }); } catch (e) { r = {}; }
     if (!r.ok) {
       if (r.sair) { token = ''; await guardar('token', ''); }
       $('#visitante').hidden = false; $('#perfil').hidden = true; eu('Visitante');
       return;
     }
-    const p = r.perfil;
+    const p = r.perfil; EU = r;
+    if (p.studio) try { localStorage.setItem('bk:token', p.studio); localStorage.setItem('bk:conta', p.conta); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('bk:conta', { detail: p }));
     eu((p.nome || p.conta).split(' ')[0]);
     $('#contaSub').textContent = 'Conta ' + p.conta + (p.online ? ' · na cidade agora' : '');
     $('#pNome').textContent = p.nome || p.conta;
@@ -298,6 +312,8 @@
   $('#sair').onclick = async () => {
     try { await portal('sair'); } catch (e) {}
     token = ''; await guardar('token', '');
+    try { localStorage.removeItem('bk:token'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('bk:conta', { detail: null }));
     $('#perfil').hidden = true; $('#visitante').hidden = false; eu('Visitante');
     $('#contaSub').textContent = 'Você está como visitante.'; await guardar('modo', 'visitante');
   };
@@ -340,6 +356,12 @@
   $('#sino').onclick = () => ir('avisos');
   $$('[data-rosto]').forEach((x) => { x.innerHTML = window.BKGato.rosto(); });
   $('#bkMeio').onclick = () => { vibrar(); if (!window.bk) return; $('.bk-painel.on') ? window.bk.fechar() : window.bk.abrir(); };
+
+  window.BKApp = {
+    portal, imagens, aviso, vibrar, esc, ir, guia, guardar, ler, quando, eu, abrirEntrada, ICO, cartaoOficial, pintarFeed, curtidas, carimbo,
+    logado: () => !!token, oficiais: () => (ehPadrao ? [] : postsAtuais), padrao: () => (ehPadrao ? postsAtuais : []),
+    abrirStoryDe: (h) => { stories.push(h); abrirStory(stories.length - 1); }, storyAberto: () => !$('#visor').hidden,
+  };
 
   (async () => {
     try { P.StatusBar && P.StatusBar.setBackgroundColor({ color: '#000000' }); } catch (e) {}

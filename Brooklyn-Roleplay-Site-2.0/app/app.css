@@ -6,7 +6,7 @@
 :root { --pink: #89cff0; --pink-a: rgba(137,207,240,.35); --on-pink: #06223d; --tit: 'Anton', 'Arial Narrow', sans-serif; --abas: calc(66px + env(safe-area-inset-bottom)); }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
-body { background: #000; color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; }
+body { background: var(--fundo); color: var(--tx); font-family: 'Inter', sans-serif; font-size: 15px; overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; }
 img { display: block; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 input { font: inherit; }
@@ -22,17 +22,17 @@ input { font: inherit; }
 .corpo { position: relative; padding: 0 20px 28px; }
 
 .perfil-topo { display: flex; align-items: center; gap: 14px; }
-.avatar { width: 64px; height: 64px; border-radius: 8px; background: #1a1a1d center / cover no-repeat; display: grid; place-items: center; font-family: var(--tit); font-size: 26px; }
+.avatar { width: 64px; height: 64px; border-radius: 8px; background: var(--sup) center / cover no-repeat; display: grid; place-items: center; font-family: var(--tit); font-size: 26px; }
 .perfil-topo h3 { font-family: var(--tit); font-weight: 400; text-transform: uppercase; font-size: 28px; line-height: 1; }
 .perfil-topo span { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); }
 .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
 .numeros div { padding: 14px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); text-align: center; }
 .numeros b { display: block; font-family: var(--tit); font-weight: 400; font-size: 26px; }
-.numeros small { font-size: 10.5px; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.numeros small { font-size: 10.5px; color: var(--fraco); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
 .chars { display: grid; gap: 10px; }
 .char { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(10,10,12,.85); }
 .char .avatar { width: 52px; height: 52px; font-size: 20px; }
 .char b { display: block; font-size: 15px; }
-.char small { color: rgba(255,255,255,.55); font-size: 12px; }
+.char small { color: var(--fraco); font-size: 12px; }
 
 .aviso { position: fixed; left: 16px; right: 16px; bottom: calc(var(--abas) + 26px); z-index: 40; background: #fff; color: #000; font-weight: 700; padding: 13px 16px; border-radius: 8px; font-size: 13.5px; text-align: center; }
