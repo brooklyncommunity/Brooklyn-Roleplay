@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/baixar", "destination": "https://github.com/brooklyncommunity/brooklyn-roleplay/releases/download/app/Brooklyn-RP.apk", "permanent": false },
     { "source": "/studio", "destination": "/brooklyn_bkstudio/", "permanent": false },
     { "source": "/studio/", "destination": "/brooklyn_bkstudio/", "permanent": false }
   ],
@@ -14,7 +15,23 @@
     { "source": "/forum/:cat", "destination": "/forum" }
   ],
   "headers": [
-    { "source": "/api/mta/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
-    { "source": "/brooklyn_bkstudio/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/api/mta/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/brooklyn_bkstudio/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }

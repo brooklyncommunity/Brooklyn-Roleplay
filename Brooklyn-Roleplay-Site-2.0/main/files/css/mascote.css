@@ -89,3 +89,19 @@
 @media (prefers-reduced-motion: reduce) {
   #bk-bot *, #bk-bot *::before, #bk-bot *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---- BK só com o rosto, num botão redondo ---- */
+.bk-fab { width: 72px; height: 72px; border-radius: 50%; background: #0a0d12; box-shadow: inset 0 0 0 2px var(--ac), 0 8px 24px rgba(0,0,0,.6); display: grid; place-items: center; }
+.bk-fab:focus-visible { border-radius: 50%; }
+.bk-fab svg { width: 56px; height: 49px; }
+.bk-float { transform-origin: 100px 120px; }
+.bk-fab .bk-zzz { position: absolute; right: 2px; top: -6px; font-size: 17px; color: var(--ac); }
+.bk-fab .bk-zzz + .bk-zzz { right: -8px; top: -18px; }
+.bk-balao { left: 64px; bottom: 62px; }
+.bk-painel { bottom: 88px; max-height: min(560px, calc(100vh - 130px)); }
+@media (max-width: 600px) {
+  .bk-fab { width: 60px; height: 60px; }
+  .bk-fab svg { width: 46px; height: 40px; }
+  .bk-balao { left: 52px; bottom: 52px; }
+  .bk-painel { bottom: 74px; }
+}
