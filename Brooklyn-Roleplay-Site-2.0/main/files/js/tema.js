@@ -1,38 +1,34 @@
 /* =========================================================
    BROOKLYN ROLEPLAY — tema ao vivo
    O site segue o tema escolhido no BK Studio (Natal, Ano Novo,
-   Carnaval...). Confere o servidor a cada 20 s e troca sozinho.
+   Carnaval...) só nos detalhes: ícones, luzes e efeitos. A cor
+   do site não muda. Confere o servidor a cada 20 s.
    Também mostra quantas pessoas estão na cidade agora.
    ========================================================= */
 (() => {
   'use strict';
+  // A cor do site é sempre a original (azul bebê). O tema muda só os detalhes:
+  // selo com ícone, luzes no topo, partículas (neve, fogos, confete...).
   const TEMAS = {
-    padrao:    { nome: '',                 cor: '#89cff0', fx: null },
-    natal:     { nome: 'Natal na cidade',  cor: '#ff3b4e', fx: 'neve' },
-    anonovo:   { nome: 'Ano Novo',         cor: '#f4c542', fx: 'fogos' },
-    carnaval:  { nome: 'Carnaval',         cor: '#b14cff', fx: 'confete' },
-    pascoa:    { nome: 'Páscoa',           cor: '#ffb3d4', fx: 'confete' },
-    junina:    { nome: 'Festa Junina',     cor: '#ff9f1c', fx: 'brasa' },
-    halloween: { nome: 'Halloween',        cor: '#ff6a00', fx: 'morcegos' },
-    criancas:  { nome: 'Dia das Crianças', cor: '#2ec4f1', fx: 'confete' },
+    padrao:    { nome: '',                 ic: '',  fx: null },
+    natal:     { nome: 'Natal na cidade',  ic: '❄', fx: 'neve' },
+    anonovo:   { nome: 'Ano Novo',         ic: '✦', fx: 'fogos' },
+    carnaval:  { nome: 'Carnaval',         ic: '✺', fx: 'confete' },
+    pascoa:    { nome: 'Páscoa',           ic: '✿', fx: 'confete' },
+    junina:    { nome: 'Festa Junina',     ic: '♨', fx: 'brasa' },
+    halloween: { nome: 'Halloween',        ic: '☾', fx: 'morcegos' },
+    criancas:  { nome: 'Dia das Crianças', ic: '★', fx: 'confete' },
   };
   const html = document.documentElement;
   let atual = null;
-
-  const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 
   function aplicar(id) {
     const t = TEMAS[id] || TEMAS.padrao;
     if (atual === id) return;
     atual = id;
     html.dataset.tema = TEMAS[id] ? id : 'padrao';
-    const s = html.style;
-    s.setProperty('--pink', t.cor); s.setProperty('--orange', t.cor);
-    s.setProperty('--orange-2', t.cor); s.setProperty('--orange-glow', hexA(t.cor, .5));
-    s.setProperty('--orange-soft', hexA(t.cor, .14)); s.setProperty('--pink-a', hexA(t.cor, .35));
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t.cor;
     const tg = document.getElementById('vi-tema');
-    if (tg) { tg.hidden = !t.nome; tg.textContent = t.nome; }
+    if (tg) { tg.hidden = !t.nome; tg.textContent = t.ic ? t.ic + '  ' + t.nome : t.nome; }
     efeito(t.fx);
   }
 
