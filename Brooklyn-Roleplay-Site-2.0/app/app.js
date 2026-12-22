@@ -347,8 +347,15 @@
   addEventListener('resize', () => efeito(tipo));
 
   // ---------------- entrada (login / visitante) e abertura
-  function abrirEntrada(podeVoltar) { document.body.classList.add('sem-bk'); gatoLogin.ligar(); $('#entrada').hidden = false; $('#fecharEntrada').hidden = !podeVoltar; }
-  function fecharEntrada() { $('#entrada').hidden = true; gatoLogin.desligar(); mostrarBK(); }
+  function abrirEntrada(podeVoltar) { setTimeout(barraDoCelular); document.body.classList.add('sem-bk'); gatoLogin.ligar(); $('#entrada').hidden = false; $('#fecharEntrada').hidden = !podeVoltar; }
+  function fecharEntrada() { $('#entrada').hidden = true; barraDoCelular(); gatoLogin.desligar(); mostrarBK(); }
+  // cor da barra de cima do celular (hora, bateria) acompanha o tema
+  function barraDoCelular() {
+    if (!P.StatusBar) return;
+    const escura = document.getElementById('splash') && !document.querySelector('#splash.fim') || !$('#entrada').hidden;
+    const c = escura ? ['#030406', 1] : ({ ceu: ['#c2e6fa', 0], cinza: ['#d6dade', 0], branco: ['#f4f6f8', 0], algodao: ['#ffd3e4', 0], menta: ['#c5f1dc', 0], por: ['#8c3324', 1], neon: ['#0a1440', 1] })[document.documentElement.dataset.modo] || ['#06080b', 1];
+    try { P.StatusBar.setBackgroundColor({ color: c[0] }); P.StatusBar.setStyle({ style: c[1] ? 'DARK' : 'LIGHT' }); } catch (e) {}
+  }
   const mostrarBK = () => document.body.classList.remove('sem-bk');
   $('#visitar').onclick = async () => { await guardar('modo', 'visitante'); vibrar(); fecharEntrada(); aviso('Você está como visitante. Dá pra entrar na conta quando quiser.', 3500); };
   $('#abrirEntrada').onclick = () => abrirEntrada(true);
@@ -357,14 +364,38 @@
   $$('[data-rosto]').forEach((x) => { x.innerHTML = window.BKGato.rosto(); });
   $('#bkMeio').onclick = () => { vibrar(); if (!window.bk) return; $('.bk-painel.on') ? window.bk.fechar() : window.bk.abrir(); };
 
+  // ---------------- atualização sozinha: as telas vêm do site. Se mudou algo lá, o app
+  // recarrega ao voltar pra ele ou depois de uns minutos, sem atrapalhar quem está no meio de algo.
+  const PARTES = ['./', 'app.js', 'rede.js', 'entrada.js', 'gato.js', 'app.css', 'social.css', 'entrada.css', 'rede.css'];
+  async function versaoNoSite() {
+    if (navigator.onLine === false) return null;
+    try {
+      const t = await Promise.all(PARTES.map(async (f) => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw 0; return r.text(); }));
+      let h = 5381; for (const x of t) for (let i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0; return h;
+    } catch (e) { return null; }
+  }
+  const ocupado = () => !!($('#splash') || !$('#visor').hidden || !$('#entrada').hidden || !$('#editor').hidden || !$('#folha').hidden || !$('#studio').hidden || $('.bk-painel.on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''));
+  async function vigiarAtualizacao() {
+    let minha = await versaoNoSite(), ult = Date.now(), nova = false;
+    const ver = async () => {
+      if (!nova) { if (Date.now() - ult < 60000) return; ult = Date.now(); const v = await versaoNoSite(); if (!v) return; if (!minha) { minha = v; return; } nova = v !== minha; }
+      if (nova && token && !(await ler('token'))) return;      // entrou sem "lembrar de mim": não derruba a sessão
+      if (nova && !ocupado()) { try { sessionStorage.setItem('bkNovo', '1'); } catch (e) {} location.reload(); }
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) ver(); });
+    setInterval(() => { if (!document.hidden) ver(); }, 180000);
+    window.__verAtualizacao = () => { ult = 0; return ver(); };
+  }
+
   window.BKApp = {
+    barraDoCelular,
     portal, imagens, aviso, vibrar, esc, ir, guia, guardar, ler, quando, eu, abrirEntrada, ICO, cartaoOficial, pintarFeed, curtidas, carimbo,
     logado: () => !!token, oficiais: () => (ehPadrao ? [] : postsAtuais), padrao: () => (ehPadrao ? postsAtuais : []),
     abrirStoryDe: (h) => { stories.push(h); abrirStory(stories.length - 1); }, storyAberto: () => !$('#visor').hidden,
   };
 
   (async () => {
-    try { P.StatusBar && P.StatusBar.setBackgroundColor({ color: '#000000' }); } catch (e) {}
+    barraDoCelular();
     token = await ler('token');
     const modo = await ler('modo'), nome = (await ler('nome')).split(' ')[0];
     if (nome) { $('#lgTit').textContent = `Bem-vindo de volta, ${nome}!`; }
@@ -375,6 +406,9 @@
     if (token) mostrarPerfil();
     setInterval(cidade, 20000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { cidade(); feed(); } });
-    window.BKEntrada.abertura(() => { if (direto) mostrarBK(); });
+    const pronta = () => { if (direto) mostrarBK(); barraDoCelular(); };
+    let recarregou = false; try { recarregou = !!sessionStorage.getItem('bkNovo'); sessionStorage.removeItem('bkNovo'); } catch (e) {}
+    if (recarregou && direto) { $('#splash').remove(); pronta(); aviso('App atualizado!'); } else window.BKEntrada.abertura(pronta);
+    vigiarAtualizacao();
   })();
 })();

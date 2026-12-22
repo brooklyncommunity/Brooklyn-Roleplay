@@ -277,7 +277,7 @@
     const r = await rede('perfil', u ? { usuario: u } : {}); if (a.dataset.de !== (u || '')) return;
     if (!r.ok) { a.innerHTML = nada('Não encontrei esse perfil', 'Ele pode ter mudado de nome.', '<button class="pilula" data-ir="inicio">Voltar ao início</button>'); return; }
     const p = r.perfil, g = lista(r.grade); if (meu) EU = { ...EU, ...p };
-    a.innerHTML = `<div class="capa" data-tema="${esc(p.tema || 'escuro')}">${p.banner ? img(p.banner, 'Banner') : ''}<div class="capa__b">${u ? `<button class="redondo" data-voltaperfil aria-label="Voltar">${IC.volta}</button>` : '<i></i>'}${meu ? `<button class="redondo" data-ir="ajustes" aria-label="Ajustes">${IC.ajustes}</button>` : ''}</div></div>
+    a.innerHTML = `<div class="capa" data-tema="${esc(p.tema || 'ceu')}">${p.banner ? img(p.banner, 'Banner') : ''}<div class="capa__b">${u ? `<button class="redondo" data-voltaperfil aria-label="Voltar">${IC.volta}</button>` : '<i></i>'}${meu ? `<button class="redondo" data-ir="ajustes" aria-label="Ajustes">${IC.ajustes}</button>` : ''}</div></div>
       <div class="pf"><button class="pf__foto ${p.story ? 'tem' : ''}" ${p.story ? `data-storyde="${esc(p.usuario)}"` : ''} aria-label="Foto de ${esc(p.usuario)}">${rostoDe(p)}</button>
       <div class="pf__n"><button data-lista="posts"><b>${num(p.posts)}</b>posts</button><button data-lista="seguidores"><b id="nSeguidores" data-de="${esc(p.usuario)}">${num(p.seguidores)}</b>seguidores</button><button data-lista="seguindo"><b>${num(p.seguindo)}</b>seguindo</button></div></div>
       <div class="pf__t"><h1>${esc(p.nome)}${selo(p.verificado)}</h1><small>@${esc(p.usuario)}${p.meSegue ? ' · segue você' : ''}</small>${p.bio ? `<p>${esc(p.bio)}</p>` : meu ? '<p class="fraco">Conte quem é o seu personagem. Toque em Editar perfil.</p>' : ''}
@@ -305,10 +305,10 @@
   }
   function editarPerfil() {
     const novo = {}, e = editor(`<header><button class="voltar" data-fecha aria-label="Cancelar">${IC.x}</button><h1>Editar perfil</h1><button class="pilula" data-vai>Salvar</button></header>
-      <div class="capa" data-tema="${esc(EU.tema || 'escuro')}">${EU.banner ? img(EU.banner) : ''}<button class="troca" data-troca="banner">${IC.foto}Trocar banner</button></div><div class="pf"><button class="pf__foto" data-troca="foto" aria-label="Trocar foto">${rostoDe(EU)}<i>${IC.foto}</i></button></div>
+      <div class="capa" data-tema="${esc(EU.tema || 'ceu')}">${EU.banner ? img(EU.banner) : ''}<button class="troca" data-troca="banner">${IC.foto}Trocar banner</button></div><div class="pf"><button class="pf__foto" data-troca="foto" aria-label="Trocar foto">${rostoDe(EU)}<i>${IC.foto}</i></button></div>
       <form class="forma"><label class="campo"><span>Nome</span><input name="nome" maxlength="30" value="${esc(EU.nome)}" /></label><label class="campo"><span>Bio</span><textarea name="bio" rows="3" maxlength="120" placeholder="Quem é você na cidade?">${esc(EU.bio || '')}</textarea></label>
-      <div class="campo"><span>Cor do seu perfil</span><div class="modos">${botoesModo(EU.tema || 'escuro')}</div></div></form>`); olhar(e);
-    let tema = EU.tema || 'escuro';
+      <div class="campo"><span>Cor do seu perfil</span><div class="modos">${botoesModo(EU.tema || 'ceu')}</div></div></form>`); olhar(e);
+    let tema = EU.tema || 'ceu';
     $('.modos', e).onclick = (ev) => { const b = ev.target.closest('[data-modo]'); if (!b) return; ev.preventDefault(); tema = b.dataset.modo; $$('.modos [data-modo]', e).forEach((x) => x.setAttribute('aria-pressed', x === b)); $('.capa', e).dataset.tema = tema; };
     $$('[data-troca]', e).forEach((b) => (b.onclick = async () => {
       const [arq] = await pegar(false); if (!arq) return; const q = b.dataset.troca;
@@ -346,10 +346,10 @@
   }
 
   // ---------------- aparência
-  const MODOS = { escuro: 'Noite', cinza: 'Cinza Brooklyn', branco: 'Branco', ceu: 'Céu', algodao: 'Algodão-doce', menta: 'Menta', por: 'Pôr do sol', neon: 'Neon' };
+  const MODOS = { ceu: 'Céu', escuro: 'Noite', cinza: 'Cinza Brooklyn', branco: 'Branco', algodao: 'Algodão-doce', menta: 'Menta', por: 'Pôr do sol', neon: 'Neon' };
   const botoesModo = (at) => { const f = /^f|mulher|menina/.test(genero), m = /^m|homem|menino/.test(genero); const o = f ? ['algodao', 'ceu', 'menta', 'por', 'branco', 'neon', 'cinza', 'escuro'] : m ? ['escuro', 'neon', 'cinza', 'por', 'ceu', 'branco', 'menta', 'algodao'] : Object.keys(MODOS); return o.map((k) => `<button type="button" data-modo="${k}" aria-pressed="${k === at}"><i data-tema="${k}"></i>${MODOS[k]}</button>`).join(''); };
-  const atualModo = () => document.documentElement.dataset.modo || 'escuro';
-  function modo(k, salvar) { if (!MODOS[k]) return; document.documentElement.dataset.modo = k; try { localStorage.setItem('modoCor', k); } catch (e) {} if (salvar) B.guardar('modoCor', k); }
+  const atualModo = () => document.documentElement.dataset.modo || 'ceu';
+  function modo(k, salvar) { if (!MODOS[k]) return; document.documentElement.dataset.modo = k; B.barraDoCelular(); try { localStorage.setItem('modoCor', k); } catch (e) {} if (salvar) B.guardar('modoCor', k); }
   function ajustes() {
     $('#modos').innerHTML = botoesModo(atualModo());
     $('#modoTxt').textContent = genero ? 'As que mais combinam com seu personagem vêm primeiro. Use a que quiser.' : 'Escolha as cores do seu app.';
