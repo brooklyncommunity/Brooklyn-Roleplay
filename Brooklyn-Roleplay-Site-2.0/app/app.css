@@ -3,7 +3,7 @@
 @font-face { font-family: 'Inter'; src: url('fonts/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
 @font-face { font-family: 'Inter'; src: url('fonts/inter-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
 
-:root { --pink: #ff2d87; --pink-a: rgba(255,45,135,.35); --tit: 'Anton', 'Arial Narrow', sans-serif; --abas: calc(64px + env(safe-area-inset-bottom)); }
+:root { --pink: #89cff0; --pink-a: rgba(137,207,240,.35); --on-pink: #06223d; --tit: 'Anton', 'Arial Narrow', sans-serif; --abas: calc(64px + env(safe-area-inset-bottom)); }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
 body { background: #000; color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; }
@@ -40,12 +40,12 @@ input { font: inherit; }
 .kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
 .kicker > i { width: 8px; height: 8px; border-radius: 50%; background: #666; }
 .on .kicker > i { background: #2bd46a; box-shadow: 0 0 0 4px rgba(43,212,106,.25); }
-.kicker em { font-style: normal; padding: 3px 7px; border-radius: 4px; background: var(--pink); }
+.kicker em { font-style: normal; padding: 3px 7px; border-radius: 4px; background: var(--pink); color: var(--on-pink); font-weight: 800; }
 h1 { font-family: var(--tit); font-weight: 400; text-transform: uppercase; font-size: 52px; line-height: .9; margin: 12px 0 10px; }
 h1 span { color: var(--pink); }
 .texto { color: rgba(255,255,255,.72); line-height: 1.5; }
 
-.jogar { width: 100%; margin-top: 22px; height: 70px; border-radius: 8px; background: var(--pink); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .15s; }
+.jogar { width: 100%; margin-top: 22px; height: 70px; border-radius: 8px; background: var(--pink); color: var(--on-pink); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .15s; }
 .jogar:active { transform: scale(.98); }
 .jogar span { font-family: var(--tit); font-size: 32px; line-height: 1; text-transform: uppercase; letter-spacing: .06em; }
 .jogar small { font-size: 11px; opacity: .85; margin-top: 3px; }
@@ -64,7 +64,7 @@ h1 span { color: var(--pink); }
 .card { text-align: left; flex: none; width: 86%; height: 190px; scroll-snap-align: start; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0b0b0d center / cover no-repeat; }
 .card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.92) 15%, rgba(0,0,0,.1) 75%); }
 .card div { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; }
-.selo { display: inline-block; padding: 3px 8px; border-radius: 4px; background: var(--pink); font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-style: normal; }
+.selo { display: inline-block; padding: 3px 8px; border-radius: 4px; background: var(--pink); color: var(--on-pink); font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-style: normal; }
 .card h3 { font-family: var(--tit); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: .98; margin: 7px 0 4px; }
 .card p { font-size: 12px; color: rgba(255,255,255,.72); }
 .card--segredo { filter: none; }
@@ -99,7 +99,7 @@ h1 span { color: var(--pink); }
 .passos p { color: rgba(255,255,255,.7); line-height: 1.5; font-size: 13.5px; }
 .btn { margin-top: 12px; height: 42px; padding: 0 16px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.8); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .btn:active { background: #fff; color: #000; }
-.btn--rosa { background: var(--pink); border-color: var(--pink); }
+.btn--rosa { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
 .btn--linha { width: 100%; margin-top: 22px; border-color: rgba(255,255,255,.3); }
 .links { margin-top: 22px; border-top: 1px solid rgba(255,255,255,.1); }
 .links button { width: 100%; display: flex; justify-content: space-between; padding: 17px 2px; border-bottom: 1px solid rgba(255,255,255,.1); font-weight: 600; }

@@ -14,15 +14,17 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // A cor do app é sempre a original (azul bebê). O tema do BK Studio muda só os detalhes:
+  // selo com ícone e efeitos (neve, confete).
   const TEMAS = {
-    padrao: { nome: '', cor: '#ff2d87', fx: null },
-    natal: { nome: 'Natal na cidade', cor: '#ff3b4e', fx: 'neve' },
-    anonovo: { nome: 'Ano Novo', cor: '#f4c542', fx: 'neve' },
-    carnaval: { nome: 'Carnaval', cor: '#b14cff', fx: 'confete' },
-    pascoa: { nome: 'Páscoa', cor: '#ff9cc6', fx: 'confete' },
-    junina: { nome: 'Festa Junina', cor: '#ff9f1c', fx: 'confete' },
-    halloween: { nome: 'Halloween', cor: '#ff6a00', fx: null },
-    criancas: { nome: 'Dia das Crianças', cor: '#2ec4f1', fx: 'confete' },
+    padrao: { nome: '', ic: '', fx: null },
+    natal: { nome: 'Natal na cidade', ic: '❄', fx: 'neve' },
+    anonovo: { nome: 'Ano Novo', ic: '✦', fx: 'neve' },
+    carnaval: { nome: 'Carnaval', ic: '✺', fx: 'confete' },
+    pascoa: { nome: 'Páscoa', ic: '✿', fx: 'confete' },
+    junina: { nome: 'Festa Junina', ic: '♨', fx: 'confete' },
+    halloween: { nome: 'Halloween', ic: '☾', fx: null },
+    criancas: { nome: 'Dia das Crianças', ic: '★', fx: 'confete' },
   };
 
   // ---------------- utilidades
@@ -97,10 +99,7 @@
   function tema(id) {
     if (temaAtual === id) return; temaAtual = id;
     const t = TEMAS[id] || TEMAS.padrao;
-    const n = parseInt(t.cor.slice(1), 16);
-    document.documentElement.style.setProperty('--pink', t.cor);
-    document.documentElement.style.setProperty('--pink-a', `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},.35)`);
-    $('#tema').hidden = !t.nome; $('#tema').textContent = t.nome;
+    $('#tema').hidden = !t.nome; $('#tema').textContent = t.ic ? t.ic + '  ' + t.nome : t.nome;
     efeito(t.fx);
   }
   async function cidade() {
@@ -187,7 +186,7 @@
   const cv = $('#fx'), ctx = cv.getContext('2d');
   let W, H, parts = [], tipo = null, rodando = false;
   const R = (a, b) => a + Math.random() * (b - a);
-  const CORES = ['#ff2d87', '#fff', '#f4c542', '#2ec4f1', '#b14cff', '#2bd46a'];
+  const CORES = ['#89cff0', '#fff', '#f4c542', '#2ec4f1', '#b14cff', '#2bd46a'];
   function tam() { const d = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
   const nova = (ini) => tipo === 'neve'
     ? { x: R(0, W), y: ini ? R(0, H) : -6, r: R(.6, 2), v: R(.3, .8), d: R(0, 6), o: R(.3, .8) }

@@ -3,10 +3,29 @@
   "appName": "Brooklyn RP",
   "webDir": "www",
   "backgroundColor": "#000000",
-  "android": { "backgroundColor": "#000000", "allowMixedContent": false },
+  "android": {
+    "backgroundColor": "#000000",
+    "allowMixedContent": false
+  },
   "plugins": {
-    "CapacitorHttp": { "enabled": true },
-    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#000000", "showSpinner": false, "androidScaleType": "CENTER_INSIDE" },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#000000", "overlaysWebView": false }
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#000000",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_INSIDE"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#000000",
+      "overlaysWebView": false
+    }
+  },
+  "server": {
+    "url": "https://www.brooklynroleplay.com.br/app/",
+    "errorPath": "index.html",
+    "androidScheme": "https"
   }
 }

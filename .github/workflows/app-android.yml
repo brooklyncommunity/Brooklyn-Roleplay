@@ -27,6 +27,10 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
+      - name: Interface do app (vem da pasta app/ do site)
+        run: |
+          rm -rf www && mkdir www
+          cp -r ../Brooklyn-Roleplay-Site-2.0/app/. www/
       - run: npx cap sync android
       - name: Chave de assinatura (se existir)
         env:

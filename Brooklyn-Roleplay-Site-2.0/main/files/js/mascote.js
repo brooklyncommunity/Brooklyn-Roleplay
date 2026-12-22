@@ -12,7 +12,7 @@
   const IP = '191.96.78.19:22077';
   const DISCORD = 'https://discord.gg/KSP7CSW2YY';
   const home = /^\/(index\.html)?$/.test(location.pathname);
-  const L = h => (home && h[0] === '#') ? h : '/' + h;           // links pra seção "launcher" funcionam em qualquer página
+  const L = h => (home && h[0] === '#') ? h : (window.BK_APP ? 'https://www.brooklynroleplay.com.br/' : '/') + (h[0] === '#' ? '' : h) + (h[0] === '#' ? h : '');           // links pra seção "launcher" funcionam em qualquer página
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------- o desenho ---------------- */
@@ -87,7 +87,15 @@
     { id: 'oi', q: '', k: ['oi', 'ola', 'olá', 'eae', 'e ai', 'e aí', 'opa', 'bom dia', 'boa tarde', 'boa noite', 'salve'],
       a: 'Opa, tudo certo? Me diz o que você precisa ou escolhe uma das opções aqui embaixo.' },
   ];
-  const CHIPS = ['entrar', 'wl', 'launcher', 'ip', 'regras', 'pv', 'teclas', 'equipe'];
+  // dentro do app Android: sem launcher (é de PC) e com o passo a passo do MobileSA
+  const APP = !!window.BK_APP;
+  if (APP) {
+    const e = FAQ.find(f => f.id === 'entrar');
+    e.a = 'É rapidinho, são 3 passos:<ol><li><b>Instale o MobileSA</b> pela Play Store. Ele roda o MTA no seu celular.</li><li><b>Faça a WL no Discord</b>: responda à whitelist e a equipe te responde por lá.</li><li><b>Adicione o IP do Brooklyn</b> no MobileSA e entre quando for aprovado.</li></ol>';
+    e.x = [A('Fazer a WL', DISCORD), { t: 'Copiar IP', copy: IP, s: 1 }];
+    const l = FAQ.find(f => f.id === 'launcher'); l.k = [];
+  }
+  const CHIPS = APP ? ['entrar', 'wl', 'ip', 'regras', 'pv', 'equipe'] : ['entrar', 'wl', 'launcher', 'ip', 'regras', 'pv', 'teclas', 'equipe'];
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   function achar(txt) {
     const t = ' ' + norm(txt) + ' ';
