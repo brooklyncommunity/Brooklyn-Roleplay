@@ -29,7 +29,7 @@
       const f = (d) => `<path d="${d}" fill="${cor}" stroke="${cor}" stroke-width="${extra}" stroke-linejoin="round"/>`;
       return (o.busto ? '' : l(rabo, 11)) + l(pernaE, 25) + l(pernaD, 25) + f(CORPO) + `<g transform="${giroC}">${f(CABECA)}</g>`;
     };
-    const camadas = (s) => `<g opacity=".13">${s(20, AZUL)}</g><g opacity=".25">${s(12, AZUL)}</g>${s(6, AZUL)}${s(0, PRETO)}`;
+    const camadas = (s) => `<g opacity=".1">${s(13, AZUL)}</g>${s(6, AZUL)}${s(0, PRETO)}`;
     const olho = (cx, i, palp, ang) => {
       const x = cx + p.rosto, y = 86 + p.rostoY;
       if (p.feliz > .5) return `<path d="M${n(x - 14)} ${n(y + 4)}Q${n(x)} ${n(y - 16)} ${n(x + 14)} ${n(y + 4)}" fill="none" stroke="#dff5ff" stroke-width="6" stroke-linecap="round"/>`;
@@ -47,7 +47,7 @@
       const g = p.garra && cl === 'bk-braco-d' ? [-7, 0, 7].map((q) => `<path d="M${n(m[0] + 6)} ${n(m[1] + q)}l${n(13 * p.garra)} ${n(q * .3)}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`).join('') : '';
       const pata = `M${n(m[0])} ${n(m[1])}h.1`;
       const s = (w, c, a) => `<path d="${pata}" fill="none" stroke="${c}" stroke-width="${w + 9}" stroke-linecap="round" opacity="${a}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${a}"/>`;
-      return `<g${k(cl)}>${g}${s(30, AZUL, .15)}${s(23.5, AZUL, 1)}${s(17.5, PRETO, 1)}</g>`;
+      return `<g${k(cl)}>${g}${s(27, AZUL, .1)}${s(23.5, AZUL, 1)}${s(17.5, PRETO, 1)}</g>`;
     };
     // no "busto" (login) o corpo some atrás da beirada; as patas ficam por cima
     const rec = o.busto ? [`<clipPath id="${id}b"><path d="M-60-90H260V${o.busto}H-60Z"/></clipPath><g clip-path="url(#${id}b)">`, '</g>'] : ['', ''];
