@@ -1,5 +1,5 @@
 // =========================================================
-// BROOKLYN RP — app Android (v0.4: gato BK, abertura, entrada/visitante, estilo rede social)
+// BROOKLYN RP — app Android (v0.5: estilo rede social, stories, gato BK, abertura, entrada/visitante, estilo rede social)
 // Mesma cara do site. Fala com a cidade pelo portal do site.
 // =========================================================
 (() => {
@@ -59,9 +59,13 @@
   // ---------------- navegação
   function ir(qual) {
     if (qual === 'novidades') qual = 'inicio';
+    if (qual === 'inicio' && $('#t-inicio').classList.contains('ativa')) $('#t-inicio').scrollTo({ top: 0, behavior: 'smooth' });
+    window.bk && window.bk.fechar();
     $$('.tela').forEach((t) => t.classList.toggle('ativa', t.id === 't-' + qual));
     $$('.abas button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === qual));
-    const t = $('#t-' + qual); if (t) t.scrollTop = 0;
+    const t = $('#t-' + qual); if (t && qual !== 'inicio') t.scrollTop = 0;
+    if (qual === 'avisos') verAvisos();
+    if (qual === 'buscar') buscar();
     vibrar();
   }
   document.addEventListener('click', (e) => {
@@ -69,7 +73,7 @@
     const l = e.target.closest('[data-link]');
     if (l) abrirLink({ discord: DISCORD, regras: SITE + '/regras', forum: SITE + '/forum', site: SITE, feed: SITE + '/feed', loja: SITE + '/loja' }[l.dataset.link]);
   });
-  if (P.App) P.App.addListener('backButton', () => { if (!$('#entrada').hidden && !$('#fecharEntrada').hidden) fecharEntrada(); else if (!$('#t-inicio').classList.contains('ativa')) ir('inicio'); else P.App.exitApp(); });
+  if (P.App) P.App.addListener('backButton', () => { if (!$('#visor').hidden) fecharStory(); else if ($('.bk-painel.on')) window.bk.fechar(); else if (!$('#entrada').hidden && !$('#fecharEntrada').hidden) fecharEntrada(); else if (!$('#t-inicio').classList.contains('ativa')) ir('inicio'); else P.App.exitApp(); });
 
   const copiarIP = async () => { vibrar(); aviso((await copiar(IP)) ? 'IP copiado! Cole no MTA, no PC.' : IP); };
   $('#ip').onclick = copiarIP;
@@ -80,7 +84,7 @@
   function tema(id) {
     if (temaAtual === id) return; temaAtual = id;
     const t = TEMAS[id] || TEMAS.padrao;
-    $('#tema').hidden = !t.nome; $('#tema').textContent = t.ic ? t.ic + '  ' + t.nome : t.nome;
+    $('#tema').hidden = !t.nome; $('#tema').textContent = t.ic ? t.ic + ' ' + t.nome : t.nome;
     efeito(t.fx);
   }
   async function cidade() {
@@ -114,26 +118,134 @@
         posts = l.map((p) => ({ ...p, foto: fotos[p.img] || '' }));
       }
     } catch (e) {}
-    const likes = JSON.parse((await ler('likes')) || '{}');
-    const coracao = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
-    $('#feed').innerHTML = posts.map((p, i) => {
-      const id = String(p.id || p.titulo).slice(0, 60), on = !!likes[id];
-      return `<article class="post" data-id="${esc(id)}"><div class="post__topo"><i class="av"><img src="assets/logo.png" alt="" /></i><div><b>${esc(p.autor || 'Brooklyn RP')}</b><small>${p.criado ? esc(quando(p.criado)) : 'Equipe Brooklyn'}</small></div>${p.destaque ? `<em class="selo">${esc(p.destaque)}</em>` : ''}</div>${p.foto ? `<div class="post__img" style="background-image:url('${esc(p.foto)}')"></div>` : ''}<div class="post__corpo"><h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div><div class="acoes"><button data-curtir class="${on ? 'curtiu' : ''}">${coracao}<span>${on ? 'Curtiu' : 'Curtir'}</span></button><button data-comentar><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comentar</span></button><button data-compartilhar><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/></svg><span>Enviar</span></button></div></article>`;
+    postsAtuais = posts; ehPadrao = posts === PADRAO;
+    const likes = await curtidas();
+    $('#feed').innerHTML = posts.map((p) => {
+      const id = idPost(p), on = !!likes[id];
+      return `<article class="post" data-id="${esc(id)}"><header><span class="av"><img src="assets/logo.png" alt="" /></span><div><b>${esc(p.autor || 'Brooklyn RP')}</b><small>${p.criado ? esc(quando(p.criado)) : 'Equipe Brooklyn'}</small></div>${p.destaque ? `<em>${esc(p.destaque)}</em>` : ''}</header>${p.foto ? `<div class="post__img" style="background-image:url('${esc(p.foto)}')"></div>` : ''}<div class="acoes"><button data-curtir class="${on ? 'curtiu' : ''}" aria-pressed="${on}">${ICO.cora}<span>${on ? 'Curtiu' : 'Curtir'}</span></button><button data-comentar>${ICO.balao}<span>Comentar</span></button><button data-compartilhar aria-label="Copiar link">${ICO.envia}</button></div><div class="post__txt"><b>${esc(p.titulo)}</b>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div></article>`;
     }).join('') || '<p class="vazio">Nada por aqui ainda.</p>';
+    montarStories();
+    const visto = Number(await ler('avisosVistos')) || 0;
+    $('#sinoPonto').hidden = ehPadrao || !posts.some((p) => carimbo(p.criado) > visto);
   }
+  const ICO = {
+    cora: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-9-9.300A4.900 4.900 0 0 1 12 7.500a4.900 4.900 0 0 1 9 3.200C19.500 15.400 12 20 12 20z"/></svg>',
+    balao: '<svg viewBox="0 0 24 24"><path d="M4 5h16v12H10l-4 3.500V17H4z"/></svg>',
+    envia: '<svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.500 18L10 14 3 9.500z"/></svg>',
+    porta: '<svg viewBox="0 0 24 24"><path d="M6 21V3.500h12V21M3.500 21h17M14.500 12v1.500"/></svg>',
+    gente: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.6-4 3.700-6 7.500-6s6.900 2 7.500 6z"/></svg>',
+  };
+  let postsAtuais = [], ehPadrao = true;
+  const idPost = (p) => String(p.id || p.titulo).slice(0, 60);
+  const carimbo = (t) => { const d = typeof t === 'number' ? t * 1000 : +new Date(String(t || '').replace(' ', 'T')); return d || 0; };
+  const curtidas = async () => { try { return JSON.parse((await ler('likes')) || '{}'); } catch (e) { return {}; } };
+  async function curtir(id, forcar) {
+    const likes = await curtidas(), on = forcar || !likes[id];
+    if (on) likes[id] = true; else delete likes[id];
+    await guardar('likes', JSON.stringify(likes)); vibrar();
+    $$('.post').filter((x) => x.dataset.id === id).forEach((x) => { const b = x.querySelector('[data-curtir]'); b.classList.toggle('curtiu', on); b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? 'Curtiu' : 'Curtir'; });
+    return on;
+  }
+  let ultimoToque = 0;
   document.addEventListener('click', async (e) => {
     const post = e.target.closest('.post'); if (!post) return;
-    if (e.target.closest('[data-curtir]')) {
-      const likes = JSON.parse((await ler('likes')) || '{}'); const id = post.dataset.id;
-      likes[id] = !likes[id]; if (!likes[id]) delete likes[id];
-      await guardar('likes', JSON.stringify(likes)); vibrar();
-      const b = post.querySelector('[data-curtir]'); b.classList.toggle('curtiu', !!likes[id]); b.querySelector('span').textContent = likes[id] ? 'Curtiu' : 'Curtir';
-    } else if (e.target.closest('[data-comentar]')) {
-      aviso(token ? 'Comentários chegam em breve!' : 'Comentários só pra quem tem conta (em breve).');
-    } else if (e.target.closest('[data-compartilhar]')) {
-      vibrar(); aviso((await copiar(SITE + '/feed')) ? 'Link copiado!' : SITE + '/feed');
-    }
+    if (e.target.closest('[data-curtir]')) curtir(post.dataset.id);
+    else if (e.target.closest('[data-comentar]')) aviso(token ? 'Comentários chegam em breve!' : 'Comentários vão ser só pra quem tem conta. Chegam em breve!');
+    else if (e.target.closest('[data-compartilhar]')) { vibrar(); aviso((await copiar(SITE + '/feed')) ? 'Link copiado!' : SITE + '/feed'); }
+    else if (e.target.closest('.post__img')) { if (e.timeStamp - ultimoToque < 320) curtir(post.dataset.id, true); ultimoToque = e.timeStamp; }
   });
+
+  // ---------------- abas do início
+  const guia = (cid) => { $('#gFeed').setAttribute('aria-selected', !cid); $('#gCidade').setAttribute('aria-selected', cid); $('#feed').hidden = cid; $('#cidadeAba').hidden = !cid; };
+  $('#gFeed').onclick = () => guia(false);
+  $('#gCidade').onclick = () => guia(true);
+
+  // ---------------- avisos (sino)
+  function verAvisos() {
+    $('#avisos').innerHTML = ehPadrao ? `<div class="vazio-bk">${window.BKGato.rosto({ palpE: 1.05, palpD: 1.05 })}<h2>Nenhum aviso novo</h2><p>Quando a equipe publicar uma novidade, ela aparece aqui.</p></div>`
+      : postsAtuais.map((p) => `<button class="cartao aviso-item" data-ir="inicio"><span class="av"><img src="assets/logo.png" alt="" /></span><span><b>${esc(p.titulo)}</b><small>${esc(quando(p.criado))}</small></span></button>`).join('');
+    $('#sinoPonto').hidden = true; guardar('avisosVistos', String(Date.now()));
+  }
+
+  // ---------------- buscar
+  const LUGARES = [
+    ['Como entrar na cidade', 'jogar entrar pc mta launcher instalar', 'ir', 'guia'], ['Fazer a WL', 'whitelist wl discord aprovacao', 'link', 'discord'], ['Regras da cidade', 'regras rdm vdm punicao', 'link', 'regras'],
+    ['Copiar o IP do servidor', 'ip servidor conectar', 'ip', ''], ['Comprar PV', 'loja pv pix vip comprar', 'link', 'loja'], ['BKCHAT', 'chat conversar', 'ir', 'chat'], ['Fórum', 'forum topico denuncia postar', 'link', 'forum'], ['Minha conta', 'conta perfil login personagem', 'ir', 'conta'],
+  ];
+  const semAcento = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function buscar() {
+    const q = semAcento($('#q').value.trim());
+    const l = LUGARES.filter((x) => !q || semAcento(x[0] + ' ' + x[1]).includes(q)).map((x) => `<button ${x[2] === 'ip' ? 'data-copiaip' : `data-${x[2]}="${x[3]}"`}><b>${x[0]}</b></button>`);
+    const n = q ? postsAtuais.filter((p) => semAcento(p.titulo + ' ' + (p.subtitulo || '') + ' ' + (p.texto || '')).includes(q)).map((p) => `<button data-ir="inicio"><b>${esc(p.titulo)}</b><small>Novidade</small></button>`) : [];
+    $('#achados').innerHTML = n.concat(l).join('') || '<p class="vazio">Não achei nada com esse nome. Pergunta pro BK, ele pode saber.</p>';
+  }
+  $('#q').oninput = buscar;
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-copiaip]')) copiarIP(); });
+
+  // ---------------- stories
+  let stories = [], st = null;
+  async function montarStories() {
+    const logo = '<img src="assets/logo.png" alt="" />';
+    stories = [
+      { id: 'novidades:' + idPost(postsAtuais[0] || { titulo: '' }), nome: 'Novidades', av: logo, slides: postsAtuais.slice(0, 6).map((p) => ({ foto: p.foto, tit: p.titulo, txt: p.subtitulo, post: idPost(p), acao: ['Ver no feed', () => { guia(false); ir('inicio'); }] })) },
+      { id: 'papeis', nome: 'Histórias', av: ICO.gente, slides: [['p1', 'O trabalhador', 'Bate ponto e junta cada centavo.'], ['p2', 'O fora da lei', 'Rota, esquema e lealdade.'], ['p3', 'O empresário', 'Mexe com a economia da cidade.'], ['p4', 'A dona da quebrada', 'Ninguém faz nada sem ela saber.'], ['p5', 'O piloto', 'Racha de madrugada, carro no talo.'], ['p6', 'A sombra', 'Melhor ninguém saber de onde veio.']].map((x) => ({ gente: `assets/${x[0]}.webp`, tit: x[1], txt: x[2], acao: ['Fazer a WL', () => abrirLink(DISCORD)] })) },
+      { id: 'entrar', nome: 'Como entrar', av: ICO.porta, slides: [['Faça a WL no Discord', 'Leia as regras e responda à whitelist. A equipe te responde por lá.', ['Abrir o Discord', () => abrirLink(DISCORD)]], ['Prepare o PC', 'Instale o MTA:SA ou use o nosso launcher. No celular ainda não dá pra jogar.', ['Ver no site', () => abrirLink(SITE)]], ['Entre na cidade', 'Adicione o IP do Brooklyn no MTA e jogue assim que for aprovado.', ['Copiar IP', copiarIP]]].map((x) => ({ bk: 1, tit: x[0], txt: x[1], acao: x[2] })) },
+    ];
+    let vistos = {}; try { vistos = JSON.parse((await ler('storiesVistos')) || '{}'); } catch (e) {}
+    $('#stories').innerHTML = `<button class="story story--eu" data-ir="conta"><span class="anel"><i id="stEu">${minhaFoto || ICO.gente}</i></span><small id="chipNome">${esc(meuNome)}</small></button>`
+      + stories.map((x, i) => `<button class="story ${vistos[x.id] ? 'visto' : ''}" data-story="${i}"><span class="anel"><i>${x.av}</i></span><small>${x.nome}</small></button>`).join('');
+    window.__vistos = vistos;
+  }
+  let meuNome = 'Visitante', minhaFoto = '';
+  function eu(nome, foto) { meuNome = nome; minhaFoto = foto || ''; if ($('#chipNome')) { $('#chipNome').textContent = nome; $('#stEu').innerHTML = minhaFoto || ICO.gente; } }
+  const TEMPO = 5500;
+  function abrirStory(i) {
+    if (!stories[i] || !stories[i].slides.length) return;
+    st = { i, s: 0, passou: 0, ant: 0, seg: false }; $('#visor').hidden = false; vibrar(); slide(); requestAnimationFrame(andar);
+    window.__vistos[stories[i].id] = 1; guardar('storiesVistos', JSON.stringify(window.__vistos));
+    const b = $(`[data-story="${i}"]`); b && b.classList.add('visto');
+  }
+  function fecharStory() { st = null; $('#visor').hidden = true; }
+  async function slide() {
+    const h = stories[st.i], x = h.slides[st.s]; st.passou = 0;
+    $('#viBarras').innerHTML = h.slides.map((_, n) => `<i><b style="transform:scaleX(${n < st.s ? 1 : 0})"></b></i>`).join('');
+    $('#viAv').innerHTML = h.av; $('#viNome').textContent = h.nome;
+    $('#viFoto').className = 'vi-foto' + (x.gente ? ' vi-foto--gente' : x.bk ? ' vi-foto--bk' : '');
+    $('#viFoto').style.backgroundImage = x.foto || x.gente ? `url('${x.foto || x.gente}')` : ''; $('#viFoto').innerHTML = x.bk ? window.BKGato.rosto({ boca: st.s === 2 ? 1 : 0 }) : '';
+    $('#viTit').textContent = x.tit; $('#viTxt').textContent = x.txt || '';
+    $('#viAcao').textContent = x.acao[0]; $('#viCora').hidden = !x.post;
+    if (x.post) $('#viCora').classList.toggle('curtiu', !!(await curtidas())[x.post]);
+  }
+  function passar(d) {
+    st.s += d;
+    if (st.s < 0) { if (st.i > 0) { st.i--; st.s = 0; } else st.s = 0; }
+    if (st.s >= stories[st.i].slides.length) { if (st.i + 1 < stories.length) return abrirStory(st.i + 1); return fecharStory(); }
+    slide();
+  }
+  function andar(agora) {
+    if (!st) return;
+    const dt = st.ant ? Math.min(100, agora - st.ant) : 0; st.ant = agora;
+    if (!st.seg && !document.hidden) st.passou += dt;
+    const b = $$('#viBarras b')[st.s]; if (b) b.style.transform = `scaleX(${Math.min(1, st.passou / TEMPO)})`;
+    if (st.passou >= TEMPO) { const v = st; passar(1); if (st && st !== v) return; }
+    requestAnimationFrame(andar);
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-story]'); if (b) abrirStory(+b.dataset.story); });
+  $('#viFecha').onclick = fecharStory;
+  $('#viAcao').onclick = () => { const f = stories[st.i].slides[st.s].acao[1]; fecharStory(); f(); };
+  $('#viCora').onclick = async () => { const on = await curtir(stories[st.i].slides[st.s].post); $('#viCora').classList.toggle('curtiu', on); };
+  let toque = null;
+  $('#visor').addEventListener('pointerdown', (e) => { if (e.target.closest('button') || !st) return; toque = { x: e.clientX, y: e.clientY, t: e.timeStamp }; st.seg = true; });
+  const soltar = (e) => {
+    if (!toque || !st) { toque = null; return; }
+    const dy = e.clientY - toque.y, dx = e.clientX - toque.x, rapido = e.timeStamp - toque.t < 260; toque = null; st.seg = false;
+    if (e.type === 'pointercancel') return;
+    if (dy > 90) return fecharStory();
+    if (Math.abs(dx) > 50) return passar(dx < 0 ? 1 : -1);
+    if (rapido) passar(e.clientX < innerWidth * .32 ? -1 : 1);
+  };
+  $('#visor').addEventListener('pointerup', soltar); $('#visor').addEventListener('pointercancel', soltar);
+  addEventListener('keydown', (e) => { if (st && e.key === 'Escape') fecharStory(); });
 
   // ---------------- conta
   async function mostrarPerfil() {
@@ -142,11 +254,11 @@
     try { r = await portal('eu'); } catch (e) { r = {}; }
     if (!r.ok) {
       if (r.sair) { token = ''; await guardar('token', ''); }
-      $('#visitante').hidden = false; $('#perfil').hidden = true; $('#chipNome').textContent = 'Visitante';
+      $('#visitante').hidden = false; $('#perfil').hidden = true; eu('Visitante');
       return;
     }
     const p = r.perfil;
-    $('#chipNome').textContent = (p.nome || p.conta).split(' ')[0];
+    eu((p.nome || p.conta).split(' ')[0]);
     $('#contaSub').textContent = 'Conta ' + p.conta + (p.online ? ' · na cidade agora' : '');
     $('#pNome').textContent = p.nome || p.conta;
     $('#pCargo').textContent = p.cargo || 'Morador';
@@ -158,6 +270,7 @@
     const ini = (n) => esc(String(n || '?').trim().charAt(0).toUpperCase());
     const av = $('#pAvatar'); const f0 = chars[0] && fotos[chars[0].foto];
     av.style.backgroundImage = f0 ? `url('${f0}')` : ''; av.textContent = f0 ? '' : ini(p.nome);
+    if (f0) eu((p.nome || p.conta).split(' ')[0], `<img class="foto" src="${esc(f0)}" alt="" />`);
     $('#pLista').innerHTML = chars.map((c) => { const f = fotos[c.foto]; return `<div class="char"><div class="avatar" style="${f ? `background-image:url('${esc(f)}')` : ''}">${f ? '' : ini(c.nome)}</div><div><b>${esc(c.nome)}</b><small>${c.idJogo ? 'ID ' + esc(c.idJogo) : ''}${c.dinheiro != null ? ' · $' + Number(c.dinheiro).toLocaleString('pt-BR') : ''}</small></div></div>`; }).join('') || '<p class="vazio">Nenhum personagem ainda.</p>';
   }
   const gatoLogin = window.BKEntrada.login();
@@ -185,7 +298,7 @@
   $('#sair').onclick = async () => {
     try { await portal('sair'); } catch (e) {}
     token = ''; await guardar('token', '');
-    $('#perfil').hidden = true; $('#visitante').hidden = false; $('#chipNome').textContent = 'Visitante';
+    $('#perfil').hidden = true; $('#visitante').hidden = false; eu('Visitante');
     $('#contaSub').textContent = 'Você está como visitante.'; await guardar('modo', 'visitante');
   };
 
@@ -224,8 +337,9 @@
   $('#visitar').onclick = async () => { await guardar('modo', 'visitante'); vibrar(); fecharEntrada(); aviso('Você está como visitante. Dá pra entrar na conta quando quiser.', 3500); };
   $('#abrirEntrada').onclick = () => abrirEntrada(true);
   $('#fecharEntrada').onclick = fecharEntrada;
-  $('#sino').onclick = () => { vibrar(); aviso('Notificações chegam em breve!'); };
-  $('#stBK').onclick = () => { vibrar(); window.bk && window.bk.abrir(); };
+  $('#sino').onclick = () => ir('avisos');
+  $$('[data-rosto]').forEach((x) => { x.innerHTML = window.BKGato.rosto(); });
+  $('#bkMeio').onclick = () => { vibrar(); if (!window.bk) return; $('.bk-painel.on') ? window.bk.fechar() : window.bk.abrir(); };
 
   (async () => {
     try { P.StatusBar && P.StatusBar.setBackgroundColor({ color: '#000000' }); } catch (e) {}

@@ -27,9 +27,10 @@
     const forma = (extra, cor) => {
       const l = (d, w) => `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${w + extra}" stroke-linecap="round" stroke-linejoin="round"/>`;
       const f = (d) => `<path d="${d}" fill="${cor}" stroke="${cor}" stroke-width="${extra}" stroke-linejoin="round"/>`;
+      if (o.rosto) return `<g transform="${giroC}">${f(CABECA)}</g>`;
       return (o.busto ? '' : l(rabo, 11)) + l(pernaE, 25) + l(pernaD, 25) + f(CORPO) + `<g transform="${giroC}">${f(CABECA)}</g>`;
     };
-    const camadas = (s) => `<g opacity=".1">${s(13, AZUL)}</g>${s(6, AZUL)}${s(0, PRETO)}`;
+    const camadas = (s) => `<g opacity=".1">${s(13, AZUL)}</g>${s(o.rosto ? 9 : 6, AZUL)}${s(0, PRETO)}`;
     const olho = (cx, i, palp, ang) => {
       const x = cx + p.rosto, y = 86 + p.rostoY;
       if (p.feliz > .5) return `<path d="M${n(x - 14)} ${n(y + 4)}Q${n(x)} ${n(y - 16)} ${n(x + 14)} ${n(y + 4)}" fill="none" stroke="#dff5ff" stroke-width="6" stroke-linecap="round"/>`;
@@ -52,13 +53,15 @@
     // no "busto" (login) o corpo some atrás da beirada; as patas ficam por cima
     const rec = o.busto ? [`<clipPath id="${id}b"><path d="M-60-90H260V${o.busto}H-60Z"/></clipPath><g clip-path="url(#${id}b)">`, '</g>'] : ['', ''];
     return `<g${k('bk-float')} transform="rotate(${n(p.corpo)} 100 232)">${rec[0]}${camadas(forma)}`
-      + `<path d="M72 128Q100 146 128 128L123 141 102 166Q100 168 98 166L77 141Z" fill="${AZUL}" stroke="${PRETO}" stroke-width="2.500" stroke-linejoin="round"/><path d="M94.500 143.500h7.200a4 4 0 0 1 1.800 7.600 4.400 4.400 0 0 1-1.400 8.500h-7.600zM98 146.700v3h3a1.500 1.500 0 0 0 0-3zM98 152.700v3.600h3.600a1.800 1.800 0 0 0 0-3.600z" fill="#06223d" fill-rule="evenodd"/>`
+      + (o.rosto ? '' : `<path d="M72 128Q100 146 128 128L123 141 102 166Q100 168 98 166L77 141Z" fill="${AZUL}" stroke="${PRETO}" stroke-width="2.500" stroke-linejoin="round"/><path d="M94.500 143.500h7.200a4 4 0 0 1 1.800 7.600 4.400 4.400 0 0 1-1.400 8.500h-7.600zM98 146.700v3h3a1.500 1.500 0 0 0 0-3zM98 152.700v3.600h3.600a1.800 1.800 0 0 0 0-3.600z" fill="#06223d" fill-rule="evenodd"/>`)
       + `<g transform="${giroC}"><path d="${CABECA}" fill="${PRETO}"/><path d="M48 49L47 25Q47 20 51 22L69 38Q56 41 48 49ZM152 49L153 26Q153 20 149 23L131 38Q144 41 152 49Z" fill="#1c3547"/>`
       + `<g${k('bk-olhos')}>${olho(73, 'e', p.palpE, n(p.bravo))}${olho(127, 'd', p.palpD, n(-p.bravo))}</g>`
       + `<path d="M${n(95 + fx)} ${n(99 + fy)}h10q1.500 0 .5 1.500l-4 4.500q-1.500 1.500-3 0l-4-4.500q-1-1.500.5-1.500z" fill="${AZUL}"/>`
       + `<g${k('bk-boca-sorriso')}>${boca}${presa}</g>${o.classes ? `<ellipse class="bk-boca-o" cx="100" cy="114" rx="8" ry="7" fill="#2b6f94" stroke="${AZUL}" stroke-width="2.600"/>` : ''}`
       + big(50, 100, -27, -5) + big(50, 107, -26, 3) + big(150, 100, 27, -5) + big(150, 107, 26, 3) + '</g>' + rec[1]
-      + braco(membro(71, 147, p.maoE, p.cotE), p.maoE, 'bk-braco-e') + braco(membro(129, 147, p.maoD, p.cotD), p.maoD, 'bk-braco-d') + '</g>';
+      + (o.rosto ? '' : braco(membro(71, 147, p.maoE, p.cotE), p.maoE, 'bk-braco-e') + braco(membro(129, 147, p.maoD, p.cotD), p.maoD, 'bk-braco-d')) + '</g>';
   }
-  raiz.BKGato = { desenhar, NORMAL, AZUL };
+  // só o rosto: ícone do BK nos botões e avatares
+  const rosto = (pose, op) => `<svg class="bk-rosto" viewBox="18 0 164 142" aria-hidden="true">${desenhar(pose, Object.assign({ rosto: true, classes: true }, op))}</svg>`;
+  raiz.BKGato = { desenhar, rosto, NORMAL, AZUL };
 })(typeof window !== 'undefined' ? window : globalThis);
