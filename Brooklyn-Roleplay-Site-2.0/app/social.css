@@ -1,0 +1,103 @@
+/* ===== estilo rede social + abertura + entrada ===== */
+.barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(0,0,0,.88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08); }
+.barra__dir { display: flex; align-items: center; gap: 8px; }
+.ico { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); position: relative; }
+.ico svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.chip-conta { height: 38px; padding: 0 14px; border-radius: 19px; background: var(--pink); color: var(--on-pink); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+
+.stories { display: flex; gap: 14px; overflow-x: auto; padding: 14px 16px 6px; scrollbar-width: none; }
+.stories::-webkit-scrollbar { display: none; }
+.story { flex: none; width: 66px; display: grid; justify-items: center; gap: 6px; }
+.story small { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.8); white-space: nowrap; }
+.anel { width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: conic-gradient(var(--pink), #fff, var(--pink)); display: grid; place-items: center; }
+.story:active .anel { transform: scale(.94); }
+.av { width: 100%; height: 100%; border-radius: 50%; background: #0b0b0d; display: grid; place-items: center; border: 2px solid #000; overflow: hidden; }
+.av svg { width: 24px; height: 24px; fill: none; stroke: var(--pink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.av--bk img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transform: scale(1.35); transform-origin: 50% 24%; }
+
+.status { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.1); }
+.status__l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.status__l i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #666; }
+.on .status__l i { background: #2bd46a; box-shadow: 0 0 0 4px rgba(43,212,106,.25); }
+.status b { display: block; font-size: 13.5px; }
+.status small { font-size: 10.5px; color: rgba(255,255,255,.5); letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+.status em { font-style: normal; padding: 2px 6px; margin-left: 4px; border-radius: 4px; background: var(--pink); color: var(--on-pink); }
+.ipbtn { flex: none; text-align: right; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); }
+.ipbtn small { display: block; font-size: 9px; }
+.ipbtn b { font-family: ui-monospace, monospace; font-size: 11.5px; }
+.ipbtn:active { background: #fff; color: #000; }
+
+.aviso-pc { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(135deg, rgba(137,207,240,.16), rgba(137,207,240,.04)); border: 1px solid rgba(137,207,240,.35); display: grid; gap: 4px; }
+.aviso-pc b { font-family: var(--tit); font-weight: 400; text-transform: uppercase; font-size: 20px; letter-spacing: .02em; }
+.aviso-pc span { font-size: 13px; color: rgba(255,255,255,.75); line-height: 1.45; }
+.aviso-pc .btn { justify-self: start; margin-top: 8px; }
+
+/* posts */
+.feed { display: grid; gap: 18px; }
+.post { border-radius: 16px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.08); overflow: hidden; }
+.post__topo { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.post__topo .av { width: 38px; height: 38px; flex: none; }
+.post__topo .av img { width: 70%; }
+.post__topo b { display: block; font-size: 13.5px; }
+.post__topo small { font-size: 11px; color: rgba(255,255,255,.5); }
+.post__topo .selo { margin-left: auto; }
+.post__img { position: relative; aspect-ratio: 4 / 3; background: #111 center / cover no-repeat; }
+.post__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent 50%); }
+.post__corpo { padding: 12px 14px 4px; }
+.post__corpo h3 { font-family: var(--tit); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1; }
+.post__corpo p { color: rgba(255,255,255,.75); font-size: 13.5px; line-height: 1.5; margin-top: 6px; white-space: pre-line; }
+.acoes { display: flex; align-items: center; gap: 4px; padding: 6px 8px 10px; }
+.acoes button { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border-radius: 19px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.8); }
+.acoes svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.acoes .curtiu { color: #ff5d7a; }
+.acoes .curtiu svg { fill: #ff5d7a; stroke: #ff5d7a; animation: pulo .35s ease; }
+@keyframes pulo { 50% { transform: scale(1.35); } }
+
+.vazio-bk { text-align: center; padding: 10px 10px 18px; }
+.vazio-bk img { width: 150px; margin: 0 auto; animation: bob 3s ease-in-out infinite; }
+.vazio-bk h3 { font-family: var(--tit); font-weight: 400; text-transform: uppercase; font-size: 26px; margin: 8px 0 6px; }
+.vazio-bk p { color: rgba(255,255,255,.7); line-height: 1.5; font-size: 14px; }
+.breve { list-style: none; display: grid; gap: 10px; }
+.breve li { padding: 14px 16px; border-radius: 14px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.08); }
+.breve b { display: block; } .breve span { font-size: 13px; color: rgba(255,255,255,.65); }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+/* entrada (login / visitante) */
+#entrada { position: fixed; inset: 0; z-index: 60; background: #000; overflow-y: auto; padding-top: env(safe-area-inset-top); }
+.entrada__fundo { position: absolute; left: 0; right: 0; top: 0; height: 46%; display: flex; justify-content: center; align-items: flex-end; opacity: .5; mask: linear-gradient(#000 40%, transparent); -webkit-mask: linear-gradient(#000 40%, transparent); pointer-events: none; }
+.entrada__fundo img { height: 100%; margin: 0 -22px; }
+.entrada__corpo { position: relative; padding: 70px 22px 40px; display: grid; gap: 12px; }
+.entrada__logo { width: 64px; height: 64px; object-fit: contain; animation: bob 3.5s ease-in-out infinite; }
+.entrada__corpo h1 { margin: 4px 0 0; }
+.ou { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.5); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.ou i { flex: 1; height: 1px; background: rgba(255,255,255,.15); }
+.btn--grande { height: 54px; width: 100%; margin: 0; font-size: 13px; }
+.mini { font-size: 12.5px; color: rgba(255,255,255,.6); text-align: center; }
+.mini a { color: var(--pink); font-weight: 800; }
+.fechar-entrada { justify-self: center; color: rgba(255,255,255,.6); font-size: 13px; padding: 8px; }
+
+/* abertura */
+#splash { position: fixed; inset: 0; z-index: 100; background: #000; display: grid; place-items: center; overflow: hidden; transition: opacity .5s ease, transform .5s ease; }
+#splash.fim { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.sp-grade { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask: radial-gradient(circle at 50% 45%, #000, transparent 70%); animation: gradeIn 1.2s ease both; }
+.sp-luz { position: absolute; width: 130vw; height: 130vw; border-radius: 50%; background: radial-gradient(circle, rgba(137,207,240,.35), transparent 62%); animation: luz 2.6s ease-out both; }
+@keyframes gradeIn { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
+@keyframes luz { from { opacity: 0; transform: scale(.3); } 40% { opacity: 1; } to { opacity: .55; transform: scale(1); } }
+.sp-centro { position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; margin-top: -60px; }
+.sp-logo { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+.sp-logo img { width: 100%; position: relative; animation: logoIn .9s cubic-bezier(.2,1.4,.4,1) .2s both; filter: drop-shadow(0 0 22px rgba(137,207,240,.7)); }
+.sp-anel { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--pink); opacity: 0; animation: anel 1.6s ease-out .5s both; }
+.sp-anel--2 { animation-delay: .9s; }
+@keyframes logoIn { from { opacity: 0; transform: scale(.2) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@keyframes anel { from { opacity: .9; transform: scale(.8); } to { opacity: 0; transform: scale(2.6); } }
+.sp-nome { text-align: center; }
+.sp-nome span { display: block; font-family: var(--tit); font-size: 46px; letter-spacing: .08em; line-height: 1; animation: nomeIn .8s ease .9s both; }
+.sp-nome em { display: block; font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: .6em; color: var(--pink); margin-top: 6px; padding-left: .6em; animation: nomeIn .8s ease 1.15s both; }
+@keyframes nomeIn { from { opacity: 0; transform: translateY(16px); letter-spacing: .3em; } to { opacity: 1; transform: none; } }
+.sp-bk { position: absolute; z-index: 3; bottom: -10px; right: 6%; width: 38vw; max-width: 170px; animation: bkSobe .9s cubic-bezier(.2,1.2,.4,1) 1.5s both, bob 2.4s ease-in-out 2.4s infinite; filter: drop-shadow(0 0 18px rgba(137,207,240,.45)); }
+@keyframes bkSobe { from { transform: translateY(120%); } to { transform: none; } }
+.sp-balao { position: absolute; z-index: 4; right: calc(6% + 28vw); bottom: calc(max(38vw * 1.25, 150px) - 30px); max-width: 52vw; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: #fff; color: #000; font-size: 13px; font-weight: 800; animation: balao .5s ease 2.2s both; }
+@keyframes balao { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.sp-barra { position: absolute; left: 20%; right: 20%; bottom: calc(24px + env(safe-area-inset-bottom)); height: 3px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+.sp-barra i { display: block; height: 100%; width: 100%; background: var(--pink); transform-origin: left; animation: carrega 3s ease-out both; }
+@keyframes carrega { from { transform: scaleX(0); } to { transform: scaleX(1); } }

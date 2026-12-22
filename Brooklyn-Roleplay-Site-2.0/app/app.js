@@ -1,5 +1,5 @@
 // =========================================================
-// BROOKLYN RP — app Android (base v0.1)
+// BROOKLYN RP — app Android (v0.3: abertura, entrada/visitante, estilo rede social)
 // Mesma cara do site. Fala com a cidade pelo portal do site.
 // =========================================================
 (() => {
@@ -7,7 +7,6 @@
   const SITE = 'https://www.brooklynroleplay.com.br';
   const API = SITE + '/api/mta/bk_portal';
   const IP = '191.96.78.19:22077';
-  const MOBILESA = 'com.mobilesa.game';
   const DISCORD = 'https://discord.gg/KSP7CSW2YY';
 
   const P = (window.Capacitor && window.Capacitor.Plugins) || {};
@@ -59,6 +58,7 @@
 
   // ---------------- navegação
   function ir(qual) {
+    if (qual === 'novidades') qual = 'inicio';
     $$('.tela').forEach((t) => t.classList.toggle('ativa', t.id === 't-' + qual));
     $$('.abas button').forEach((b) => b.classList.toggle('ativa', b.dataset.ir === qual));
     const t = $('#t-' + qual); if (t) t.scrollTop = 0;
@@ -67,30 +67,11 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ir]'); if (b) return ir(b.dataset.ir);
     const l = e.target.closest('[data-link]');
-    if (l) abrirLink({ discord: DISCORD, regras: SITE + '/regras', forum: SITE + '/forum', site: SITE, feed: SITE + '/feed' }[l.dataset.link]);
+    if (l) abrirLink({ discord: DISCORD, regras: SITE + '/regras', forum: SITE + '/forum', site: SITE, feed: SITE + '/feed', loja: SITE + '/loja' }[l.dataset.link]);
   });
-  if (P.App) P.App.addListener('backButton', () => { if (!$('#t-inicio').classList.contains('ativa')) ir('inicio'); else P.App.exitApp(); });
+  if (P.App) P.App.addListener('backButton', () => { if (!$('#entrada').hidden && !$('#fecharEntrada').hidden) fecharEntrada(); else if (!$('#t-inicio').classList.contains('ativa')) ir('inicio'); else P.App.exitApp(); });
 
-  // ---------------- jogar (abre o MobileSA com o IP copiado)
-  async function jogar() {
-    vibrar();
-    await copiar(IP);
-    try {
-      if (P.AppLauncher) {
-        const { value } = await P.AppLauncher.canOpenUrl({ url: MOBILESA });
-        if (value) { aviso('IP copiado! Abrindo o MobileSA…'); await P.AppLauncher.openUrl({ url: MOBILESA }); return; }
-      }
-    } catch (e) {}
-    aviso('Você ainda não tem o MobileSA. Vou abrir a Play Store.', 3500);
-    setTimeout(baixarMSA, 900);
-  }
-  async function baixarMSA() {
-    try { if (P.AppLauncher) { await P.AppLauncher.openUrl({ url: 'market://details?id=' + MOBILESA }); return; } } catch (e) {}
-    abrirLink('https://play.google.com/store/apps/details?id=' + MOBILESA);
-  }
-  $('#jogar').onclick = jogar;
-  $('#baixarMSA').onclick = baixarMSA;
-  const copiarIP = async () => { vibrar(); aviso((await copiar(IP)) ? 'IP copiado! Cole no MobileSA.' : IP); };
+  const copiarIP = async () => { vibrar(); aviso((await copiar(IP)) ? 'IP copiado! Cole no MTA, no PC.' : IP); };
   $('#ip').onclick = copiarIP;
   $('#copiarIP').onclick = copiarIP;
 
@@ -111,7 +92,7 @@
       tema(c.tema || 'padrao');
     } catch (e) {
       document.body.classList.remove('on');
-      $('#online').textContent = 'Closed Beta · 18+';
+      $('#online').textContent = 'Servidor do Brooklyn';
       if (!temaAtual) tema('padrao');
     }
   }
@@ -133,18 +114,35 @@
         posts = l.map((p) => ({ ...p, foto: fotos[p.img] || '' }));
       }
     } catch (e) {}
-    $('#carrossel').innerHTML = posts.slice(0, 5).map((p) => `<button class="card" data-ir="novidades" style="background-image:url('${esc(p.foto)}')"><div>${p.destaque ? `<em class="selo">${esc(p.destaque)}</em>` : ''}<h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}</div></button>`).join('');
-    $('#feed').innerHTML = posts.map((p) => `<article class="post"><div class="post__img" style="background-image:url('${esc(p.foto)}')"><div>${p.destaque ? `<em class="selo">${esc(p.destaque)}</em>` : ''}<h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}</div></div>${p.texto ? `<div class="post__txt">${esc(p.texto)}</div>` : ''}${p.autor || p.criado ? `<div class="post__pe">${esc(p.autor || 'Equipe Brooklyn')}${p.criado ? ' · ' + esc(quando(p.criado)) : ''}</div>` : ''}</article>`).join('') || '<p class="vazio">Nada por aqui ainda.</p>';
+    const likes = JSON.parse((await ler('likes')) || '{}');
+    const coracao = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
+    $('#feed').innerHTML = posts.map((p, i) => {
+      const id = String(p.id || p.titulo).slice(0, 60), on = !!likes[id];
+      return `<article class="post" data-id="${esc(id)}"><div class="post__topo"><i class="av av--bk"><img src="assets/logo.png" alt="" /></i><div><b>${esc(p.autor || 'Brooklyn RP')}</b><small>${p.criado ? esc(quando(p.criado)) : 'Equipe Brooklyn'}</small></div>${p.destaque ? `<em class="selo">${esc(p.destaque)}</em>` : ''}</div>${p.foto ? `<div class="post__img" style="background-image:url('${esc(p.foto)}')"></div>` : ''}<div class="post__corpo"><h3>${esc(p.titulo)}</h3>${p.subtitulo ? `<p>${esc(p.subtitulo)}</p>` : ''}${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div><div class="acoes"><button data-curtir class="${on ? 'curtiu' : ''}">${coracao}<span>${on ? 'Curtiu' : 'Curtir'}</span></button><button data-comentar><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comentar</span></button><button data-compartilhar><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/></svg><span>Enviar</span></button></div></article>`;
+    }).join('') || '<p class="vazio">Nada por aqui ainda.</p>';
   }
+  document.addEventListener('click', async (e) => {
+    const post = e.target.closest('.post'); if (!post) return;
+    if (e.target.closest('[data-curtir]')) {
+      const likes = JSON.parse((await ler('likes')) || '{}'); const id = post.dataset.id;
+      likes[id] = !likes[id]; if (!likes[id]) delete likes[id];
+      await guardar('likes', JSON.stringify(likes)); vibrar();
+      const b = post.querySelector('[data-curtir]'); b.classList.toggle('curtiu', !!likes[id]); b.querySelector('span').textContent = likes[id] ? 'Curtiu' : 'Curtir';
+    } else if (e.target.closest('[data-comentar]')) {
+      aviso(token ? 'Comentários chegam em breve!' : 'Comentários só pra quem tem conta (em breve).');
+    } else if (e.target.closest('[data-compartilhar]')) {
+      vibrar(); aviso((await copiar(SITE + '/feed')) ? 'Link copiado!' : SITE + '/feed');
+    }
+  });
 
   // ---------------- conta
   async function mostrarPerfil() {
-    $('#login').hidden = true; $('#perfil').hidden = false;
+    $('#visitante').hidden = true; $('#perfil').hidden = false;
     let r;
     try { r = await portal('eu'); } catch (e) { r = {}; }
     if (!r.ok) {
       if (r.sair) { token = ''; await guardar('token', ''); }
-      $('#login').hidden = false; $('#perfil').hidden = true; $('#chipNome').textContent = 'Entrar';
+      $('#visitante').hidden = false; $('#perfil').hidden = true; $('#chipNome').textContent = 'Visitante';
       return;
     }
     const p = r.perfil;
@@ -173,13 +171,13 @@
     token = r.token; await guardar('token', token);
     $('#lSenha').value = '';
     vibrar(); aviso('Bem-vindo de volta, ' + (r.nome || r.conta) + '!');
-    mostrarPerfil();
+    await guardar('modo', 'conta'); fecharEntrada(true); mostrarPerfil();
   };
   $('#sair').onclick = async () => {
     try { await portal('sair'); } catch (e) {}
     token = ''; await guardar('token', '');
-    $('#perfil').hidden = true; $('#login').hidden = false; $('#chipNome').textContent = 'Entrar';
-    $('#contaSub').textContent = 'Entre com a mesma conta e senha do jogo.';
+    $('#perfil').hidden = true; $('#visitante').hidden = false; $('#chipNome').textContent = 'Visitante';
+    $('#contaSub').textContent = 'Você está como visitante.'; await guardar('modo', 'visitante');
   };
 
   // ---------------- efeitos do tema
@@ -210,13 +208,32 @@
   }
   addEventListener('resize', () => efeito(tipo));
 
-  // ---------------- começo
+  // ---------------- entrada (login / visitante) e abertura
+  function abrirEntrada(podeVoltar) { document.body.classList.add('sem-bk'); $('#entrada').hidden = false; $('#fecharEntrada').hidden = !podeVoltar; }
+  function fecharEntrada() { $('#entrada').hidden = true; mostrarBK(); }
+  const mostrarBK = () => document.body.classList.remove('sem-bk');
+  $('#visitar').onclick = async () => { await guardar('modo', 'visitante'); vibrar(); fecharEntrada(); aviso('Você está como visitante. Dá pra entrar na conta quando quiser.', 3500); };
+  $('#abrirEntrada').onclick = () => abrirEntrada(true);
+  $('#fecharEntrada').onclick = fecharEntrada;
+  $('#sino').onclick = () => { vibrar(); aviso('Notificações chegam em breve!'); };
+  $('#stBK').onclick = () => { vibrar(); window.bk && window.bk.abrir(); };
+
   (async () => {
     try { P.StatusBar && P.StatusBar.setBackgroundColor({ color: '#000000' }); } catch (e) {}
+    const t0 = Date.now();
     token = await ler('token');
+    const modo = await ler('modo');
     cidade(); feed();
     if (token) mostrarPerfil();
     setInterval(cidade, 20000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { cidade(); feed(); } });
+    // abertura: ~3s, toque pula
+    const sp = $('#splash'); let fim = false;
+    const sair = () => {
+      if (fim) return; fim = true; sp.classList.add('fim'); setTimeout(() => sp.remove(), 600);
+      if (token || modo === 'visitante') mostrarBK(); else abrirEntrada(false);
+    };
+    sp.onclick = sair;
+    setTimeout(sair, Math.max(300, 3200 - (Date.now() - t0)));
   })();
 })();

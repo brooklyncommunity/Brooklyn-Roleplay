@@ -6,40 +6,47 @@
   <meta name="theme-color" content="#000000" />
   <title>Brooklyn RP</title>
   <link rel="stylesheet" href="app.css" />
-<link rel="stylesheet" href="/main/files/css/mascote.css" />
-<style>#bk-bot{left:10px;bottom:calc(var(--abas) + 6px)}.bk-fab{width:84px;height:106px}.bk-balao{left:62px;bottom:86px}.bk-painel{bottom:118px;max-height:calc(100vh - var(--abas) - 150px)}</style>
+  <link rel="stylesheet" href="social.css" />
+  <link rel="stylesheet" href="/main/files/css/mascote.css" />
+  <style>#bk-bot{left:10px;bottom:calc(var(--abas) + 6px)}.bk-fab{width:84px;height:106px}.bk-balao{left:62px;bottom:86px}.bk-painel{bottom:118px;max-height:calc(100vh - var(--abas) - 150px)}body.sem-bk #bk-bot{display:none}</style>
 </head>
-<body>
+<body class="sem-bk">
   <div class="grade"></div>
   <canvas id="fx"></canvas>
 
-  <!-- ============ INÍCIO ============ -->
+  <!-- ============ INÍCIO (estilo rede social) ============ -->
   <section class="tela ativa" id="t-inicio">
-    <div class="capa">
-      <div class="brilho"></div>
-      <div class="palavra">Brooklyn</div>
-      <div class="elenco">
-        <img src="assets/p1.webp" class="e e1" alt="" />
-        <img src="assets/p2.webp" class="e e2" alt="" />
-        <img src="assets/p4.webp" class="e e3" alt="" />
+    <header class="barra">
+      <div class="marca"><img src="assets/logo.png" alt="" /><span><b>Brooklyn</b><i>Roleplay</i></span></div>
+      <div class="barra__dir">
+        <button class="ico" id="sino" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button>
+        <button class="chip-conta" id="chipConta" data-ir="conta"><span id="chipNome">Visitante</span></button>
       </div>
-      <div class="desce"></div>
-      <header class="topo">
-        <div class="marca"><img src="assets/logo.png" alt="" /><span><b>Brooklyn</b><i>Roleplay</i></span></div>
-        <button class="chip-conta" id="chipConta" data-ir="conta"><span id="chipNome">Entrar</span></button>
-      </header>
+    </header>
+
+    <div class="stories" id="stories">
+      <button class="story" id="stBK"><span class="anel"><i class="av av--bk"><img src="assets/mascote-bk.svg" alt="" /></i></span><small>BK</small></button>
+      <button class="story" data-ir="chat"><span class="anel"><i class="av"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i></span><small>BKCHAT</small></button>
+      <button class="story" data-link="discord"><span class="anel"><i class="av"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h4"/></svg></i></span><small>Fazer WL</small></button>
+      <button class="story" data-link="regras"><span class="anel"><i class="av"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></i></span><small>Regras</small></button>
+      <button class="story" data-link="forum"><span class="anel"><i class="av"><svg viewBox="0 0 24 24"><path d="M3 6h18v10H8l-5 4z"/></svg></i></span><small>Fórum</small></button>
+      <button class="story" data-link="loja"><span class="anel"><i class="av"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg></i></span><small>Loja</small></button>
     </div>
 
     <div class="corpo">
-      <div class="kicker"><i id="pontinho"></i><span id="online">Conectando na cidade…</span><em id="tema" hidden></em></div>
-      <h1>Sua vida.<br /><span>Suas regras.</span></h1>
-      <p class="texto">Crie seu personagem, arrume um corre e escreva a sua história. Quem decide o rumo é você.</p>
+      <div class="status">
+        <div class="status__l"><i id="pontinho"></i><div><b id="online">Conectando na cidade…</b><small>Closed Beta · 18+ <em id="tema" hidden></em></small></div></div>
+        <button class="ipbtn" id="ip"><small>IP</small><b>191.96.78.19:22077</b></button>
+      </div>
 
-      <button class="jogar" id="jogar"><span>Jogar</span><small>Abre o MobileSA com o IP do Brooklyn</small></button>
-      <button class="ip" id="ip"><small>IP do servidor · toque pra copiar</small><b>191.96.78.19:22077</b></button>
+      <div class="aviso-pc">
+        <b>Jogo no PC por enquanto</b>
+        <span>A versão pro celular está sendo criada pela nossa equipe. Enquanto isso, o app serve pra acompanhar tudo da cidade.</span>
+        <button class="btn btn--rosa" data-ir="guia">Como entrar na cidade</button>
+      </div>
 
-      <h2 class="sec">Novidades <a data-ir="novidades">Ver tudo</a></h2>
-      <div class="carrossel" id="carrossel"></div>
+      <h2 class="sec">Na cidade <a data-link="feed">Ver no site</a></h2>
+      <div class="feed" id="feed"></div>
 
       <h2 class="sec">Quem você vai ser?</h2>
       <div class="papeis">
@@ -53,21 +60,33 @@
     </div>
   </section>
 
-  <!-- ============ NOVIDADES ============ -->
-  <section class="tela" id="t-novidades">
-    <div class="cab"><h1>Novidades da <span>cidade</span></h1></div>
-    <div class="corpo"><div class="feed" id="feed"></div></div>
+  <!-- ============ BKCHAT ============ -->
+  <section class="tela" id="t-chat">
+    <div class="cab"><h1>BK<span>CHAT</span></h1><p>O chat de toda a cidade, direto no app.</p></div>
+    <div class="corpo">
+      <div class="vazio-bk">
+        <img src="assets/mascote-bk.svg" alt="" />
+        <h3>Estamos montando a sala</h3>
+        <p>Aqui vai ser o lugar onde todo mundo da cidade conversa, com moderação da equipe e denúncia de mensagens.</p>
+      </div>
+      <ul class="breve">
+        <li><b>Sala global</b><span>Todos os moradores no mesmo papo.</span></li>
+        <li><b>Só com conta</b><span>Visitantes leem; quem tem conta fala.</span></li>
+        <li><b>Segurança</b><span>Moderação, denúncia e limite de mensagens.</span></li>
+      </ul>
+    </div>
   </section>
 
-  <!-- ============ JOGAR PELO CELULAR ============ -->
+  <!-- ============ COMO ENTRAR ============ -->
   <section class="tela" id="t-guia">
-    <div class="cab"><h1>Como <span>jogar</span></h1><p>Três passos e você tá na cidade.</p></div>
+    <div class="cab"><h1>Como <span>entrar</span></h1><p>O Brooklyn roda no PC por enquanto.</p></div>
     <div class="corpo">
       <ol class="passos">
-        <li><b>01</b><div><h3>Instale o MobileSA</h3><p>É o app que roda o MTA no Android. Baixe pela Play Store.</p><button class="btn" id="baixarMSA">Abrir na Play Store</button></div></li>
-        <li><b>02</b><div><h3>Faça a WL no Discord</h3><p>Entre no Discord, leia as regras e responda à whitelist.</p><button class="btn" data-link="discord">Abrir o Discord</button></div></li>
-        <li><b>03</b><div><h3>Adicione o Brooklyn</h3><p>No MobileSA, toque em adicionar servidor, cole o IP e salve nos favoritos. Depois é só tocar em Jogar aqui no app.</p><button class="btn btn--rosa" id="copiarIP">Copiar IP</button></div></li>
+        <li><b>01</b><div><h3>Faça a WL no Discord</h3><p>Entre no Discord, leia as regras e responda à whitelist.</p><button class="btn" data-link="discord">Abrir o Discord</button></div></li>
+        <li><b>02</b><div><h3>Prepare o PC</h3><p>Instale o MTA:SA no computador. Em breve, nosso launcher abre tudo sozinho.</p><button class="btn" data-link="site">Ver no site</button></div></li>
+        <li><b>03</b><div><h3>Entre na cidade</h3><p>Adicione o IP do Brooklyn no MTA e jogue assim que for aprovado.</p><button class="btn btn--rosa" id="copiarIP">Copiar IP</button></div></li>
       </ol>
+      <div class="aviso-pc"><b>E no celular?</b><span>Estamos criando o nosso próprio jeito de jogar pelo celular. Quando estiver pronto, avisamos por aqui.</span></div>
       <div class="links">
         <button data-link="regras">Regras da cidade <i>→</i></button>
         <button data-link="forum">Fórum <i>→</i></button>
@@ -79,14 +98,13 @@
 
   <!-- ============ CONTA ============ -->
   <section class="tela" id="t-conta">
-    <div class="cab"><h1>Sua <span>conta</span></h1><p id="contaSub">Entre com a mesma conta e senha do jogo.</p></div>
+    <div class="cab"><h1>Sua <span>conta</span></h1><p id="contaSub">Você está como visitante.</p></div>
     <div class="corpo">
-      <form class="login" id="login">
-        <label>Conta<input id="lConta" autocomplete="username" autocapitalize="off" spellcheck="false" /></label>
-        <label>Senha<input id="lSenha" type="password" autocomplete="current-password" /></label>
-        <button class="jogar jogar--menor" type="submit"><span>Entrar</span></button>
-        <p class="erro" id="lErro" hidden></p>
-      </form>
+      <div id="visitante" class="aviso-pc">
+        <b>Entre com a conta do jogo</b>
+        <span>Com a conta você vê seu perfil, seus personagens e, em breve, banco, mochila e chat.</span>
+        <button class="btn btn--rosa" id="abrirEntrada">Entrar na minha conta</button>
+      </div>
       <div id="perfil" hidden>
         <div class="perfil-topo">
           <div class="avatar" id="pAvatar"></div>
@@ -106,14 +124,47 @@
   <!-- barra de baixo -->
   <nav class="abas">
     <button class="ativa" data-ir="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
-    <button data-ir="novidades"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>Novidades</span></button>
-    <button data-ir="guia"><svg viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM11 17h2"/></svg><span>Jogar</span></button>
+    <button data-ir="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>BKCHAT</span></button>
+    <button data-ir="guia"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8l6 4-6 4z"/></svg><span>Entrar</span></button>
     <button data-ir="conta"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>Conta</span></button>
   </nav>
 
+  <!-- ============ ENTRADA (login / visitante) ============ -->
+  <section id="entrada" hidden>
+    <div class="entrada__fundo"><img src="assets/p1.webp" alt="" /><img src="assets/p2.webp" alt="" /><img src="assets/p4.webp" alt="" /></div>
+    <div class="entrada__corpo">
+      <img class="entrada__logo" src="assets/logo.png" alt="" />
+      <h1>Bem-vindo à <span>cidade</span></h1>
+      <p class="texto">Entre com a mesma conta do jogo ou dê uma olhada como visitante.</p>
+      <form class="login" id="login">
+        <label>Conta<input id="lConta" autocomplete="username" autocapitalize="off" spellcheck="false" /></label>
+        <label>Senha<input id="lSenha" type="password" autocomplete="current-password" /></label>
+        <button class="jogar jogar--menor" type="submit"><span>Entrar</span></button>
+        <p class="erro" id="lErro" hidden></p>
+      </form>
+      <div class="ou"><i></i><span>ou</span><i></i></div>
+      <button class="btn btn--grande" id="visitar">Entrar como visitante</button>
+      <p class="mini">Ainda não tem conta? Ela nasce na WL: <a data-link="discord">faça pelo Discord</a>.</p>
+      <button class="fechar-entrada" id="fecharEntrada" hidden>Voltar</button>
+    </div>
+  </section>
+
+  <!-- ============ ABERTURA ============ -->
+  <div id="splash">
+    <div class="sp-grade"></div>
+    <div class="sp-luz"></div>
+    <div class="sp-centro">
+      <div class="sp-logo"><i class="sp-anel"></i><i class="sp-anel sp-anel--2"></i><img src="assets/logo.png" alt="" /></div>
+      <div class="sp-nome"><span>BROOKLYN</span><em>ROLEPLAY</em></div>
+    </div>
+    <img class="sp-bk" src="assets/mascote-bk.svg" alt="" />
+    <div class="sp-balao">Bem-vindo à cidade!</div>
+    <div class="sp-barra"><i></i></div>
+  </div>
+
   <div class="aviso" id="aviso" hidden></div>
   <script>window.BK_APP=true</script>
-<script src="app.js"></script>
-<script src="/main/files/js/mascote.js" defer></script>
+  <script src="app.js"></script>
+  <script src="/main/files/js/mascote.js" defer></script>
 </body>
 </html>

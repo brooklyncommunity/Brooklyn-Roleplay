@@ -1,6 +1,6 @@
 {
   "name": "brooklyn-app",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "App oficial do Brooklyn Roleplay para Android",
   "scripts": {

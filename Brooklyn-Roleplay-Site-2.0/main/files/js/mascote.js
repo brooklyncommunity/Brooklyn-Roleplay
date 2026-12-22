@@ -87,11 +87,11 @@
     { id: 'oi', q: '', k: ['oi', 'ola', 'olá', 'eae', 'e ai', 'e aí', 'opa', 'bom dia', 'boa tarde', 'boa noite', 'salve'],
       a: 'Opa, tudo certo? Me diz o que você precisa ou escolhe uma das opções aqui embaixo.' },
   ];
-  // dentro do app Android: sem launcher (é de PC) e com o passo a passo do MobileSA
+  // dentro do app Android: sem launcher (é de PC); jogo no celular ainda em criação
   const APP = !!window.BK_APP;
   if (APP) {
     const e = FAQ.find(f => f.id === 'entrar');
-    e.a = 'É rapidinho, são 3 passos:<ol><li><b>Instale o MobileSA</b> pela Play Store. Ele roda o MTA no seu celular.</li><li><b>Faça a WL no Discord</b>: responda à whitelist e a equipe te responde por lá.</li><li><b>Adicione o IP do Brooklyn</b> no MobileSA e entre quando for aprovado.</li></ol>';
+    e.a = 'O Brooklyn roda no <b>PC</b> por enquanto. A versão pro celular está sendo criada por nós, aguarde! Pra ir adiantando: <ol><li><b>Faça a WL no Discord</b>: responda à whitelist e a equipe te responde por lá.</li><li><b>Prepare o MTA no PC</b> e adicione o IP do Brooklyn.</li></ol>';
     e.x = [A('Fazer a WL', DISCORD), { t: 'Copiar IP', copy: IP, s: 1 }];
     const l = FAQ.find(f => f.id === 'launcher'); l.k = [];
   }

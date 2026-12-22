@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="400" viewBox="0 0 160 200" aria-hidden="true" focusable="false">
+  <ellipse  cx="80" cy="190" rx="34" ry="6" fill="#000" opacity=".38"/>
+  <g >
+    <g >
+      <line x1="80" y1="32" x2="80" y2="13" stroke="#89cff0" stroke-width="4" stroke-linecap="round"/>
+      <circle fill="#89cff0" cx="80" cy="10" r="6"/>
+    </g>
+    <rect x="13" y="56" width="13" height="26" rx="6.5" fill="#1c1f26" stroke="#89cff0" stroke-width="3"/>
+    <rect x="134" y="56" width="13" height="26" rx="6.5" fill="#1c1f26" stroke="#89cff0" stroke-width="3"/>
+    <rect x="22" y="26" width="116" height="82" rx="32" fill="#14161b" stroke="#89cff0" stroke-width="4"/>
+    <rect x="34" y="38" width="92" height="58" rx="25" fill="#07080b"/>
+    <g >
+      <g ><ellipse cx="62" cy="64" rx="9" ry="11.5" fill="#89cff0"/><circle cx="58.5" cy="58.5" r="3.2" fill="#fff" opacity=".92"/></g>
+      <g ><ellipse cx="98" cy="64" rx="9" ry="11.5" fill="#89cff0"/><circle cx="94.5" cy="58.5" r="3.2" fill="#fff" opacity=".92"/></g>
+    </g>
+    <circle cx="45" cy="81" r="5.5" fill="#89cff0" opacity=".22"/><circle cx="115" cy="81" r="5.5" fill="#89cff0" opacity=".22"/>
+    <path stroke="#89cff0" d="M68 80 Q80 91 92 80" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+    <g >
+      <path d="M48 128 Q36 136 34 154" fill="none" stroke="#89cff0" stroke-width="14" stroke-linecap="round"/>
+      <path d="M48 128 Q36 136 34 154" fill="none" stroke="#1c1f26" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <rect x="46" y="112" width="68" height="56" rx="24" fill="#14161b" stroke="#89cff0" stroke-width="4"/>
+    <text x="80" y="152" text-anchor="middle" font-size="34" font-weight="900" fill="#89cff0" font-family="Anton, Impact, 'Arial Black', sans-serif">B</text>
+    <g >
+      <path d="M112 128 Q124 136 126 154" fill="none" stroke="#89cff0" stroke-width="14" stroke-linecap="round"/>
+      <path d="M112 128 Q124 136 126 154" fill="none" stroke="#1c1f26" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <ellipse fill="#89cff0" cx="80" cy="176" rx="15" ry="5"/>
+    
+  </g>
+</svg>
