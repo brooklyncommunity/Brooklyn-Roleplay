@@ -1,5 +1,5 @@
 // =========================================================
-// BROOKLYN RP — app Android (v0.6: rede ligada ao celular do jogo, abertura, entrada/visitante, estilo rede social)
+// MIAUH — o app do Brooklyn RP (v0.6: rede ligada ao celular do jogo, abertura, entrada/visitante, estilo rede social)
 // Mesma cara do site. Fala com a cidade pelo portal do site.
 // =========================================================
 (() => {
@@ -178,7 +178,7 @@
   // ---------------- buscar
   const LUGARES = [
     ['Como entrar na cidade', 'jogar entrar pc mta launcher instalar', 'ir', 'guia'], ['Fazer a WL', 'whitelist wl discord aprovacao', 'link', 'discord'], ['Regras da cidade', 'regras rdm vdm punicao', 'link', 'regras'],
-    ['Copiar o IP do servidor', 'ip servidor conectar', 'ip', ''], ['Comprar PV', 'loja pv pix vip comprar', 'link', 'loja'], ['BKCHAT', 'chat conversar', 'ir', 'chat'], ['Fórum', 'forum topico denuncia postar', 'link', 'forum'], ['Minha conta', 'conta perfil login personagem', 'ir', 'conta'],
+    ['Copiar o IP do servidor', 'ip servidor conectar', 'ip', ''], ['Comprar PV', 'loja pv pix vip comprar', 'link', 'loja'], ['Conversas', 'chat zap mensagem conversar sala bkchat', 'ir', 'chat'], ['Fórum', 'forum topico denuncia postar', 'link', 'forum'], ['Minha conta', 'conta perfil login personagem', 'ir', 'conta'],
   ];
   const semAcento = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function buscar() {
@@ -374,7 +374,7 @@
       let h = 5381; for (const x of t) for (let i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0; return h;
     } catch (e) { return null; }
   }
-  const ocupado = () => !!($('#splash') || !$('#visor').hidden || !$('#entrada').hidden || !$('#editor').hidden || !$('#folha').hidden || !$('#studio').hidden || $('.bk-painel.on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''));
+  const ocupado = () => !!($('#splash') || !$('#visor').hidden || !$('#entrada').hidden || !$('#editor').hidden || !$('#folha').hidden || !$('#studio').hidden || !$('#zap').hidden || $('.bk-painel.on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''));
   async function vigiarAtualizacao() {
     let minha = await versaoNoSite(), ult = Date.now(), nova = false;
     const ver = async () => {
@@ -389,7 +389,7 @@
 
   window.BKApp = {
     barraDoCelular,
-    portal, imagens, aviso, vibrar, esc, ir, guia, guardar, ler, quando, eu, abrirEntrada, ICO, cartaoOficial, pintarFeed, curtidas, carimbo,
+    portal, imagens, copiar, aviso, vibrar, esc, ir, guia, guardar, ler, quando, eu, abrirEntrada, ICO, cartaoOficial, pintarFeed, curtidas, carimbo,
     logado: () => !!token, oficiais: () => (ehPadrao ? [] : postsAtuais), padrao: () => (ehPadrao ? postsAtuais : []),
     abrirStoryDe: (h) => { stories.push(h); abrirStory(stories.length - 1); }, storyAberto: () => !$('#visor').hidden,
   };

@@ -87,3 +87,24 @@ img[data-h] { opacity: 0; transition: opacity .25s; } img.ok { opacity: 1; }
 /* logo branca vira escura nos temas claros */
 :root:is([data-modo=cinza], [data-modo=branco], [data-modo=ceu], [data-modo=algodao], [data-modo=menta]) :is(.marca, .stories .anel, .post header .av, .aviso-item .av) img[src$="logo.png"] { filter: brightness(0) opacity(.86); }
 .abas [data-ir=reels].ativa svg { fill: none; stroke-width: 2.600; }
+
+/* marca */
+.marca--miauh { gap: 10px; } .marca--miauh img { width: 36px; height: 36px; border-radius: 10px; } .marca--miauh > b { font-weight: 800; font-size: 23px; letter-spacing: -.03em; }
+/* conversas */
+#irChat { position: relative; } .conta-n { position: absolute; right: -3px; top: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #d6304a; color: #fff; font: 700 11.5px/20px 'Inter', sans-serif; text-align: center; box-shadow: 0 0 0 2px var(--bg); }
+#t-chat .topo-tela h1 { flex: 1; }
+.conversa { width: 100%; display: flex; align-items: center; gap: 13px; padding: 11px 16px; text-align: left; } .conversa + .conversa { box-shadow: inset 78px 1px 0 -77px transparent, inset 0 1px 0 var(--linha); } .conversa .av { width: 52px; height: 52px; flex: none; }
+.conversa__m { flex: 1; min-width: 0; } .conversa__m b { display: block; font-size: 15.5px; font-weight: 600; } .conversa__m small { display: block; margin-top: 3px; font-size: 14px; color: var(--fraco); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .conversa__m small i:not(.tique) { font-style: normal; font-weight: 600; } .tem-nova .conversa__m small { color: var(--tx); font-weight: 600; }
+.conversa__d { flex: none; display: grid; justify-items: end; gap: 6px; align-self: start; padding-top: 5px; } .conversa__d time { font-size: 12.5px; color: var(--fraco); } .conversa__d em { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--pink); color: var(--on-pink); font: 800 12px/22px 'Inter', sans-serif; text-align: center; }
+.av--sala { background: var(--ac); color: var(--bg); } .av--sala svg { width: 56%; height: 56%; }
+.av-on { position: relative; flex: none; display: block; } .av-on.on::after { content: ''; position: absolute; right: 1px; bottom: 1px; width: 13px; height: 13px; border-radius: 50%; background: #22a054; box-shadow: 0 0 0 2.500px var(--bg); }
+.tique { display: inline-block; width: 19px; height: 15px; margin: 0 4px 0 0; vertical-align: -3px; opacity: .65; } .tique svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.600; } .tique.lida { opacity: 1; color: var(--ac); }
+#zap { position: fixed; inset: 0; z-index: 63; display: flex; flex-direction: column; background: var(--fundo); color: var(--tx); padding-top: env(safe-area-inset-top); height: 100vh; height: 100dvh; } #zap[hidden] { display: none; }
+#zap > header { display: flex; align-items: center; gap: 2px; padding: 8px 14px 8px 2px; background: var(--nav); border-bottom: 1px solid var(--linha); } #zap .quem .av { width: 40px; height: 40px; } #zap .quem small.on { color: var(--ac); font-weight: 600; }
+.msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 16px; display: flex; flex-direction: column; gap: 5px; overscroll-behavior: contain; } .msgs > :first-child { margin-top: auto; } .msgs .vazio-bk, .msgs .vazio { margin: auto; }
+.dia { align-self: center; margin: 10px 0 6px; padding: 5px 12px; border-radius: 12px; background: var(--cart); font-size: 12px; font-weight: 600; color: var(--fraco); }
+.msg { align-self: flex-start; max-width: 78%; padding: 8px 12px 6px; border-radius: 18px 18px 18px 6px; background: var(--sup); } .msg.minha { align-self: flex-end; border-radius: 18px 18px 6px 18px; background: var(--pink); color: var(--on-pink); } .msg.minha .tique.lida { color: inherit; }
+.msg > b { display: block; font-size: 12.5px; font-weight: 700; color: var(--ac); margin-bottom: 2px; } .msg p { font-size: 15.5px; line-height: 1.38; overflow-wrap: anywhere; white-space: pre-wrap; } .msg time { display: flex; justify-content: flex-end; align-items: center; gap: 3px; margin-top: 2px; font-size: 11px; opacity: .78; } .msg time .tique { margin: 0; } .apagada { font-style: italic; opacity: .7; }
+.msg__f { display: block; width: min(62vw, 280px); aspect-ratio: 4 / 5; margin: -3px -7px 6px; border-radius: 13px; overflow: hidden; background: var(--cart); } .msg__f img { width: 100%; height: 100%; object-fit: cover; }
+#zap .escreve { padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); background: var(--nav); } #zap .zfoto { background: none; color: var(--ac); width: 42px; } #zap .zfoto svg { width: 26px; height: 26px; } .escreve :disabled { opacity: .5; }
+.den-msg { margin: 0 16px; padding: 12px; border-radius: 18px; background: var(--cart); } .den-msg p { margin-top: 8px; line-height: 1.45; overflow-wrap: anywhere; } .den-msg .msg__f { margin: 10px 0 0; width: 200px; }

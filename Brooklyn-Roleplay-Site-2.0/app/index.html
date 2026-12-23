@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
-  <title>Brooklyn RP</title>
+  <title>Miauh</title>
   <script>try{document.documentElement.dataset.modo=localStorage.getItem("modoCor")||"ceu"}catch(e){}</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="/main/files/css/mascote.css" />
@@ -18,11 +18,11 @@
   <!-- ============ INÍCIO ============ -->
   <section class="tela ativa" id="t-inicio">
     <header class="barra">
-      <div class="marca"><img src="assets/logo.png" alt="Brooklyn RP" /><em id="tema" hidden></em></div>
+      <div class="marca marca--miauh"><img src="assets/miauh.png" alt="" /><b>Miauh</b><em id="tema" hidden></em></div>
       <div class="barra__dir">
         <button class="redondo" id="novoPost" aria-label="Criar publicação"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="redondo" id="sino" aria-label="Avisos"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21.500h4"/></svg><i class="ponto" id="sinoPonto" hidden></i></button>
-        <button class="redondo redondo--azul" data-ir="chat" aria-label="BKCHAT"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H10l-4 3.500V17H4zM8 9.500h8M8 13h5"/></svg></button>
+        <button class="redondo redondo--azul" data-ir="chat" id="irChat" aria-label="Conversas"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H10l-4 3.500V17H4zM8 9.500h8M8 13h5"/></svg><i class="conta-n" id="zapN" hidden></i></button>
       </div>
     </header>
     <div class="stories" id="stories"></div>
@@ -50,10 +50,10 @@
     <div class="lista-cartoes" id="avisos"></div>
   </section>
 
-  <!-- ============ BKCHAT ============ -->
+  <!-- ============ CONVERSAS ============ -->
   <section class="tela" id="t-chat">
-    <div class="topo-tela"><button class="voltar" data-ir="inicio" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>BKCHAT</h1></div>
-    <div class="vazio-bk"><span data-rosto></span><h2>Estamos montando a sala</h2><p>Aqui a cidade inteira vai conversar. Quem tem conta fala, visitante só lê, e a equipe modera.</p></div>
+    <div class="topo-tela"><button class="voltar" data-ir="inicio" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Conversas</h1><button class="redondo" id="novaConversa" aria-label="Nova conversa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div id="conversas"></div>
   </section>
 
   <!-- ============ LOJA ============ -->
@@ -133,6 +133,9 @@
     <header><button class="voltar" id="studioVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>BK Studio</b></header>
     <iframe id="studioTela" title="BK Studio"></iframe>
   </section>
+
+  <!-- ============ CONVERSA ABERTA ============ -->
+  <section id="zap" role="dialog" aria-modal="true" aria-label="Conversa" hidden></section>
 
   <!-- ============ EDITORES E FOLHAS ============ -->
   <section id="editor" role="dialog" aria-modal="true" hidden></section>

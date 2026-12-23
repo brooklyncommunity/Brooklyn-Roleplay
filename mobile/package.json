@@ -1,8 +1,8 @@
 {
   "name": "brooklyn-app",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
-  "description": "App oficial do Brooklyn Roleplay para Android",
+  "description": "Miauh, o app oficial do Brooklyn Roleplay para Android",
   "scripts": {
     "sync": "cap sync android"
   },

@@ -62,6 +62,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V=$(node -p "require('./package.json').version")
-          gh release view app >/dev/null 2>&1 || gh release create app --title "App Android Brooklyn" --notes "App oficial do Brooklyn RP para Android." --latest=false --prerelease
-          gh release edit app --title "App Android Brooklyn v$V" --latest=false
+          gh release view app >/dev/null 2>&1 || gh release create app --title "Miauh (app do Brooklyn RP)" --notes "Miauh: o app oficial do Brooklyn RP para Android." --latest=false --prerelease
+          gh release edit app --title "Miauh v$V · app do Brooklyn RP" --latest=false
           gh release upload app Brooklyn-RP.apk --clobber

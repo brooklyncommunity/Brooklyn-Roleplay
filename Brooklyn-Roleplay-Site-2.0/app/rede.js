@@ -1,5 +1,5 @@
 // =========================================================
-// REDE DO BROOKLYN — o mesmo Instagram do celular do jogo (brooklyn_iphone)
+// MIAUH — a mesma rede do Miauh no celular do jogo (brooklyn_iphone): feed e conversas
 // Tudo passa por portal('rede', { acao, dados, char }). Também cuida da
 // aparência do app e do BK Studio embutido (só para a equipe).
 // =========================================================
@@ -41,10 +41,10 @@
       EU = r.perfil && !Array.isArray(r.perfil) ? r.perfil : null; chars = lista(r.chars); char = String(r.char || '');
       genero = String((chars.find((c) => String(c.id) === char) || {}).genero || '').toLowerCase();
       estado = EU ? 'pronto' : 'semPerfil';
-      if (r.novas) $('#sinoPonto').hidden = false;
+      if (r.novas) $('#sinoPonto').hidden = false; contar(r.zap);
       if (EU && EU.tema && !(await B.ler('modoCor'))) modo(EU.tema);
     } else estado = r.semPersonagem ? 'semPersonagem' : r.chegando ? 'chegando' : 'fora';
-    pintarTudo();
+    pintarTudo(); pulsar();
   }
   function pintarTudo() {
     $('#irStudio').hidden = $('#irDenuncias').hidden = !equipe;
@@ -53,6 +53,7 @@
     if ($('#t-perfil').classList.contains('ativa')) perfil();
     if ($('#t-reels').classList.contains('ativa')) reels();
     if ($('#t-buscar').classList.contains('ativa')) explorar();
+    if ($('#t-chat').classList.contains('ativa')) conversas();
     $('#abaPerfil').innerHTML = EU && EU.foto ? `<span class="aba-foto">${img(EU.foto)}</span>` : ICO.gente; olhar();
   }
   // o que mostrar quando ainda não dá pra usar a rede
@@ -60,7 +61,7 @@
     const b = (t, a) => `<button class="pilula" data-porta="${a}">${t}</button>`;
     if (estado === 'visitante') return nada('Entre com a conta do jogo', 'O perfil, os posts e os stories são os mesmos do celular do seu personagem.', b('Entrar na minha conta', 'login'));
     if (estado === 'semPersonagem') return nada('Falta o seu personagem', 'Entre na cidade pelo PC e crie um personagem. O celular dele abre o seu perfil aqui.', b('Como entrar na cidade', 'guia'));
-    if (estado === 'semPerfil') return nada('Crie seu perfil', 'Ele aparece aqui e no Instagram do celular, dentro do jogo.', b('Criar perfil', 'criar'));
+    if (estado === 'semPerfil') return nada('Crie seu perfil', 'É o mesmo aqui e no Miauh do celular, dentro do jogo. Lá ele entra sozinho.', b('Criar perfil', 'criar'));
     if (estado === 'chegando') return nada('A rede está chegando', 'Aqui vão ficar os perfis, posts, stories e reels da cidade, ligados ao celular do jogo.');
     if (estado === 'fora') return nada('A rede está fora do ar', 'O celular da cidade não respondeu. Tente de novo daqui a pouco.', b('Tentar de novo', 'tentar'));
     return '<p class="vazio">Carregando…</p>';
@@ -133,13 +134,14 @@
   });
   document.addEventListener('scroll', (e) => { const f = e.target; if (!f.matches || !f.matches('[data-fotos]')) return; const i = Math.round(f.scrollLeft / f.clientWidth), d = f.nextElementSibling; d && d.matches('.pontos') && $$('i', d).forEach((x, k) => x.classList.toggle('on', k === i)); }, true);
   function sumir(id) { $$(`[data-pid="${id}"]`).forEach((x) => x.remove()); $$(`[data-abre="${id}"]`).forEach((x) => x.remove()); delete POSTS[id]; }
+  const MOTIVOS = ['Ofensa ou preconceito', 'Conteúdo adulto', 'Golpe ou spam', 'Quebra de regra da cidade'];
   function opcoes(p) {
     const f = folha('', `<div class="menu">${p.eu || equipe ? `<button data-o="apagar" class="perigo">${p.eu ? 'Apagar publicação' : 'Remover como equipe'}</button>` : ''}${p.eu ? '' : '<button data-o="denunciar">Denunciar</button>'}<button data-o="sair">Cancelar</button></div>`);
     f.onclick = async (e) => {
       const o = e.target.closest('[data-o]'); if (!o) return;
       if (o.dataset.o === 'sair') return fecharFolha();
       if (o.dataset.o === 'apagar') { if (!o.dataset.certeza) { o.dataset.certeza = 1; o.textContent = 'Toque de novo pra confirmar'; return; } fecharFolha(); if ((await rede('apagar', { id: p.id })).ok) { sumir(p.id); aviso('Publicação removida.'); } return; }
-      f.innerHTML = `<h2>O que tem de errado?</h2><div class="menu">${['Ofensa ou preconceito', 'Conteúdo adulto', 'Golpe ou spam', 'Quebra de regra da cidade'].map((m) => `<button data-m>${m}</button>`).join('')}</div>`;
+      f.innerHTML = `<h2>O que tem de errado?</h2><div class="menu">${MOTIVOS.map((m) => `<button data-m>${m}</button>`).join('')}</div>`;
       $$('[data-m]', f).forEach((b) => (b.onclick = async () => { fecharFolha(); if ((await rede('denunciar', { id: p.id, motivo: b.textContent })).ok) aviso('Denúncia enviada pra equipe.'); }));
     };
   }
@@ -254,7 +256,7 @@
     let fotos; try { fotos = await Promise.all(arqs.map((a) => encolher(a))); } catch (e) { return aviso(e.message); }
     const e = editor(`<header><button class="voltar" data-fecha aria-label="Cancelar">${IC.x}</button><h1>${NOMES[tipo]}</h1><button class="pilula" data-vai>Publicar</button></header>
       <div class="previa previa--${tipo}">${fotos.map((f) => `<img src="${f}" alt="Prévia" />`).join('')}</div>
-      <label class="campo"><span>Legenda</span><textarea maxlength="300" rows="3" placeholder="${tipo === 'story' ? 'Escreva algo (opcional)' : 'O que está rolando na cidade?'}"></textarea></label><p class="dica">Aparece aqui e no Instagram do celular, dentro do jogo.</p>`);
+      <label class="campo"><span>Legenda</span><textarea maxlength="300" rows="3" placeholder="${tipo === 'story' ? 'Escreva algo (opcional)' : 'O que está rolando na cidade?'}"></textarea></label><p class="dica">Aparece aqui e no Miauh do celular, dentro do jogo.</p>`);
     $('[data-vai]', e).onclick = async (ev) => {
       const b = ev.currentTarget; b.disabled = true;
       try {
@@ -281,7 +283,7 @@
       <div class="pf"><button class="pf__foto ${p.story ? 'tem' : ''}" ${p.story ? `data-storyde="${esc(p.usuario)}"` : ''} aria-label="Foto de ${esc(p.usuario)}">${rostoDe(p)}</button>
       <div class="pf__n"><button data-lista="posts"><b>${num(p.posts)}</b>posts</button><button data-lista="seguidores"><b id="nSeguidores" data-de="${esc(p.usuario)}">${num(p.seguidores)}</b>seguidores</button><button data-lista="seguindo"><b>${num(p.seguindo)}</b>seguindo</button></div></div>
       <div class="pf__t"><h1>${esc(p.nome)}${selo(p.verificado)}</h1><small>@${esc(p.usuario)}${p.meSegue ? ' · segue você' : ''}</small>${p.bio ? `<p>${esc(p.bio)}</p>` : meu ? '<p class="fraco">Conte quem é o seu personagem. Toque em Editar perfil.</p>' : ''}
-      <div class="pf__b">${meu ? '<button class="pilula pilula--linha" data-editar>Editar perfil</button><button class="pilula" data-novo>Publicar</button>' : botaoSeguir(p, 'pilula')}</div></div>
+      <div class="pf__b">${meu ? '<button class="pilula pilula--linha" data-editar>Editar perfil</button><button class="pilula" data-novo>Publicar</button>' : botaoSeguir(p, 'pilula') + `<button class="pilula pilula--linha" data-zap="${esc(p.usuario)}">Mensagem</button>`}</div></div>
       <div class="guias guias--ic" role="tablist"><button role="tab" aria-selected="true" data-g="post" aria-label="Publicações">${IC.grade}</button><button role="tab" aria-selected="false" data-g="reel" aria-label="Reels">${IC.reel}</button>${meu ? `<button role="tab" aria-selected="false" data-g="salvos" aria-label="Salvos">${IC.salvar}</button>` : ''}</div><div class="grade-fotos" id="gradePf"></div>`;
     const pinta = (l, v) => { $('#gradePf').innerHTML = l.length ? quadradinhos(l) : `<p class="vazio">${v}</p>`; olhar(a); };
     const aba = async (k) => { $$('[data-g]', a).forEach((b) => b.setAttribute('aria-selected', b.dataset.g === k)); if (k === 'salvos') { const s = await rede('salvos'); return pinta(lista(s.lista), 'O que você salvar aparece aqui.'); } pinta(g.filter((x) => x.tipo === k), k === 'post' ? 'Nenhuma publicação ainda.' : 'Nenhum reel ainda.'); };
@@ -301,7 +303,7 @@
     const e = editor(`<header><button class="voltar" data-fecha aria-label="Cancelar">${IC.x}</button><h1>Criar perfil</h1></header><form class="forma"><p>Esse vai ser o perfil do seu personagem, aqui e no celular do jogo.</p>
       <label class="campo"><span>Nome</span><input name="nome" maxlength="30" value="${esc(c.nome || '')}" /></label><label class="campo"><span>Usuário</span><input name="usuario" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="seu.nome" value="${esc((c.nome || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').trim().replace(/ +/g, '.').slice(0, 20))}" /></label>
       <p class="lg-erro" hidden role="alert"></p><button class="pilula">Criar perfil</button></form>`);
-    $('form', e).onsubmit = async (ev) => { ev.preventDefault(); const f = ev.target, r = await rede('criar', { usuario: f.usuario.value.trim(), nome: f.nome.value.trim() }, true); if (!r.ok) { const x = $('.lg-erro', e); x.textContent = r.erro; x.hidden = false; return; } fecharEditor(); EU = r.perfil; estado = 'pronto'; aviso('Perfil criado!'); pintarTudo(); pilhaPerfil = []; ir('perfil'); };
+    $('form', e).onsubmit = async (ev) => { ev.preventDefault(); const f = ev.target, r = await rede('criar', { usuario: f.usuario.value.trim(), nome: f.nome.value.trim() }, true); if (!r.ok) { const x = $('.lg-erro', e); x.textContent = r.erro; x.hidden = false; return; } fecharEditor(); EU = r.perfil; estado = 'pronto'; aviso('Perfil criado! Ele já está no celular do jogo também.'); pintarTudo(); pilhaPerfil = []; ir('perfil'); };
   }
   function editarPerfil() {
     const novo = {}, e = editor(`<header><button class="voltar" data-fecha aria-label="Cancelar">${IC.x}</button><h1>Editar perfil</h1><button class="pilula" data-vai>Salvar</button></header>
@@ -345,6 +347,111 @@
     if (l.length && !B.oficiais().length) $('#avisos').innerHTML = '';
   }
 
+  // ---------------- conversas (as mesmas do Miauh no celular do jogo)
+  let Z = null, nZap = 0;       // conversa aberta
+  const hora = (ts) => { if (!ts) return ''; const d = new Date(ts * 1000), h = new Date(); return d.toDateString() === h.toDateString() ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }); };
+  const IGLOBO = `<span class="av av--sala">${svg('<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5.500 5 11.500 0 17M12 3.500c-5 5.500-5 11.500 0 17"/>')}</span>`;
+  const TIQUE = (l) => `<i class="tique ${l ? 'lida' : ''}" role="img" aria-label="${l ? 'lida' : 'enviada'}"><svg viewBox="0 0 28 24"><path d="m3 12.500 5 5L18 7"/>${l ? '<path d="m13 16.500 1 1L24 7"/>' : ''}</svg></i>`;
+  function contar(n) { nZap = Number(n) || 0; const b = $('#zapN'); b.hidden = !nZap; b.textContent = nZap > 99 ? '99+' : nZap; $('#irChat').setAttribute('aria-label', nZap ? `Conversas, ${plural(nZap, 'nova', 'novas')}` : 'Conversas'); }
+  async function conversas(quieto) {
+    const a = $('#conversas'); $('#novaConversa').hidden = estado !== 'pronto';
+    if (estado !== 'pronto') { a.innerHTML = porta(); return; }
+    if (!quieto && !a.firstChild) a.innerHTML = '<p class="vazio">Carregando…</p>';
+    const r = await rede('conversas', {}, true);
+    if (!r.ok) { if (!quieto) a.innerHTML = r.chegando ? nada('As conversas estão chegando', 'Falta só o servidor da cidade reiniciar.') : nada('Não abriu agora', 'A cidade não respondeu. Tente de novo.', '<button class="pilula" data-porta="tentar">Tentar de novo</button>'); return; }
+    const l = lista(r.lista), s = r.sala || {}; contar(l.reduce((n, c) => n + (c.novas || 0), 0));
+    const linha = (at, av, nome, u, novas, extra) => `<button class="conversa ${novas ? 'tem-nova' : ''}" ${at}>${av}<span class="conversa__m"><b>${nome}</b><small>${extra}${esc(u.texto || '')}</small></span><span class="conversa__d"><time>${hora(u.ts)}</time>${novas ? `<em>${novas > 98 ? '99+' : novas}</em>` : ''}</span></button>`;
+    a.innerHTML = linha('data-sala', IGLOBO, 'Sala da cidade', s, s.novas, s.de ? `<i>@${esc(s.de)}:</i> ` : '')
+      + l.map((c) => linha(`data-zap="${esc(c.usuario)}"`, `<span class="av-on ${c.online ? 'on' : ''}">${rostoDe(c)}</span>`, esc(c.usuario) + selo(c.verificado), c.ult || {}, c.novas, c.ult && c.ult.meu ? TIQUE(c.ult.lida) : '')).join('')
+      + (l.length ? '' : nada('Nenhuma conversa privada', 'Abra o perfil de alguém e toque em Mensagem.', '<button class="pilula" data-procurar>Procurar pessoas</button>')); olhar(a);
+  }
+  const procurar = () => { ir('buscar'); $('#q').focus(); };
+  $('#novaConversa').onclick = procurar;
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-procurar]')) return procurar();
+    if (e.target.closest('[data-sala]')) return abrirZap({ sala: true });
+    const z = e.target.closest('[data-zap]'); if (z && pronto()) { fecharFolha(); abrirZap({ usuario: z.dataset.zap }); }
+  });
+  function balao(m) {
+    if (m.apagada) return `<div class="msg ${m.meu ? 'minha' : ''}" data-mid="${m.id}"><p class="apagada">Mensagem apagada</p></div>`;
+    return `<div class="msg ${m.meu ? 'minha' : ''}" data-mid="${m.id}" tabindex="0" role="button">${m.de ? `<b>@${esc(m.de.usuario)}</b>` : ''}${m.foto ? `<span class="msg__f">${img(m.foto, 'Foto')}</span>` : ''}${m.texto ? `<p>${esc(m.texto)}</p>` : ''}<time>${hora(m.ts)}${m.meu && !Z.sala ? TIQUE((Z.lidoAte || 0) >= m.id) : ''}</time></div>`;
+  }
+  async function abrirZap(q) {
+    if (!pronto()) return;
+    const eu = Z = { ...q, msgs: [], falha: 0 }, e = $('#zap');
+    e.innerHTML = `<header><button class="voltar" data-zx aria-label="Voltar">${IC.volta}</button><button class="quem" ${q.sala ? 'disabled' : 'data-zperfil'}>${q.sala ? IGLOBO : '<span class="av"></span>'}<span><b>${q.sala ? 'Sala da cidade' : esc(q.usuario)}</b><small>${q.sala ? 'Todo mundo lê. A equipe modera.' : ''}</small></span></button>${q.sala ? '' : `<button class="mais" data-zmais aria-label="Mais opções">${IC.mais}</button>`}</header>
+      <div class="msgs" aria-live="polite"><p class="vazio">Carregando…</p></div><form class="escreve"><button type="button" class="zfoto" aria-label="Mandar foto">${IC.foto}</button><input maxlength="500" placeholder="Mensagem" aria-label="Mensagem" enterkeyhint="send" autocomplete="off" /><button aria-label="Enviar">${IC.envia}</button></form>`;
+    e.hidden = false; vibrar(); clearTimeout(pulsoT);
+    $('[data-zx]', e).onclick = fecharZap; const pf = $('[data-zperfil]', e); if (pf) pf.onclick = () => { fecharZap(); abrirPerfil(q.usuario); };
+    const mz = $('[data-zmais]', e); if (mz) mz.onclick = () => {
+      const f = folha('', `<div class="menu"><button data-o="ver">Ver perfil</button><button data-o="bloq" class="${eu.bloqueei ? '' : 'perigo'}">${eu.bloqueei ? 'Desbloquear' : 'Bloquear'}</button><button data-o="sair">Cancelar</button></div>`);
+      f.onclick = async (ev) => { const o = ev.target.closest('[data-o]'); if (!o) return; fecharFolha(); if (o.dataset.o === 'ver') { fecharZap(); abrirPerfil(q.usuario); } if (o.dataset.o === 'bloq') { const r = await rede('bloquear', { usuario: q.usuario, on: !eu.bloqueei }); if (r.ok) { eu.bloqueei = r.bloqueei; topoZap(); aviso(r.bloqueei ? 'Bloqueado. Essa pessoa não consegue mais te mandar mensagem.' : 'Desbloqueado.'); } } };
+    };
+    const cx = $('.msgs', e), inp = $('input', e);
+    $('form', e).onsubmit = (ev) => { ev.preventDefault(); const t = inp.value.trim(); if (!t) return; inp.value = ''; mandar({ texto: t }); };
+    $('.zfoto', e).onclick = async () => { const [arq] = await pegar(false); if (!arq || Z !== eu) return; aviso('Enviando foto…'); try { mandar({ foto: await subir(await encolher(arq)) }); } catch (x) { aviso(x.message || 'A foto não subiu.'); } };
+    cx.onscroll = () => { if (cx.scrollTop < 60 && eu.mais && !eu.indo) antigas(eu); };
+    cx.onclick = (ev) => { const m = ev.target.closest('[data-mid]'); if (m) opcoesMsg(eu.msgs.find((x) => x.id === +m.dataset.mid)); };
+    const r = await rede('conversa', q); if (Z !== eu) return; if (!r.ok) return fecharZap();
+    Object.assign(eu, { msgs: lista(r.msgs), mais: r.mais, com: r.com, online: r.online, visto: r.visto, lidoAte: r.lidoAte, bloqueei: r.bloqueei });
+    topoZap(); pintarZap(true); baterZap();
+  }
+  function topoZap() {
+    if (!Z || Z.sala || !Z.com) return; const e = $('#zap .quem'), c = Z.com;
+    e.innerHTML = `${rostoDe(c)}<span><b>${esc(c.usuario)}${selo(c.verificado)}</b><small class="${Z.online && !Z.bloqueei ? 'on' : ''}">${Z.bloqueei ? 'bloqueado' : Z.online ? 'online' : Z.visto ? 'visto há ' + tempo(Z.visto).replace('agora', 'pouco') : esc(c.nome || '')}</small></span>`; olhar(e);
+    const f = $('#zap form'); $$('input, button', f).forEach((x) => (x.disabled = !!Z.bloqueei)); $('input', f).placeholder = Z.bloqueei ? 'Desbloqueie pra conversar' : 'Mensagem';
+  }
+  function pintarZap(fim) {
+    const cx = $('#zap .msgs'), perto = fim || cx.scrollHeight - cx.scrollTop - cx.clientHeight < 90; let dia = '';
+    cx.innerHTML = Z.msgs.length ? Z.msgs.map((m) => { const d = new Date(m.ts * 1000).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), h = d === dia ? '' : `<p class="dia">${d === new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) ? 'Hoje' : d}</p>`; dia = d; return h + balao(m); }).join('') : nada(Z.sala ? 'A sala está quieta' : 'Comece a conversa', Z.sala ? 'Dê um oi pra cidade.' : 'Mande a primeira mensagem.');
+    olhar(cx); if (perto) cx.scrollTop = cx.scrollHeight;
+  }
+  async function antigas(eu) {
+    eu.indo = true; const cx = $('#zap .msgs'), r = await rede('conversa', { usuario: eu.usuario, sala: eu.sala, antes: eu.msgs[0].id }, true); eu.indo = false; if (Z !== eu || !r.ok) return;
+    const h = cx.scrollHeight - cx.scrollTop; eu.msgs = lista(r.msgs).concat(eu.msgs); eu.mais = r.mais; pintarZap(); cx.scrollTop = cx.scrollHeight - h;
+  }
+  const juntar = (eu, l) => { const tem = new Set(eu.msgs.map((m) => m.id)), n = l.filter((m) => !tem.has(m.id)); if (n.length) eu.msgs = eu.msgs.concat(n).sort((a, b) => a.id - b.id); return n.length; };
+  async function mandar(d) {
+    const eu = Z; if (!eu) return; const r = await rede('falar', { usuario: eu.usuario, sala: eu.sala, ...d }); if (Z !== eu) return;
+    if (r.ok) { juntar(eu, [r.msg]); pintarZap(true); } else { const i = $('#zap input'); if (d.texto && !i.value) i.value = d.texto; }
+  }
+  // enquanto a conversa está aberta, busca novidades a cada 3 s (mais devagar se a cidade não responder)
+  let zapT = 0;
+  function baterZap() {
+    clearTimeout(zapT); const eu = Z; if (!eu) return;
+    zapT = setTimeout(async () => {
+      if (Z !== eu) return; if (document.hidden) return baterZap();
+      const u = eu.msgs.length ? eu.msgs[eu.msgs.length - 1].id : 0, r = await rede('conversa', { usuario: eu.usuario, sala: eu.sala, depois: u }, true); if (Z !== eu) return;
+      if (r.ok) {
+        eu.falha = 0; let mudou = juntar(eu, lista(r.msgs)); const ap = new Set(lista(r.apagadas));
+        eu.msgs.forEach((m) => { if (ap.has(m.id) && !m.apagada) { m.apagada = true; mudou = 1; } });
+        if ((r.lidoAte || 0) !== (eu.lidoAte || 0)) { eu.lidoAte = r.lidoAte; mudou = 1; }
+        if (r.online !== eu.online || r.visto !== eu.visto) { eu.online = r.online; eu.visto = r.visto; topoZap(); }
+        if (mudou) pintarZap();
+      } else eu.falha++;
+      baterZap();
+    }, 3000 * Math.min(5, 1 + eu.falha));
+  }
+  function opcoesMsg(m) {
+    if (!m || m.apagada) return; const pode = m.meu || (equipe && Z.sala);
+    const f = folha('', `<div class="menu">${m.texto ? '<button data-o="copiar">Copiar texto</button>' : ''}${m.de ? `<button data-o="ver">Ver @${esc(m.de.usuario)}</button>` : ''}${pode ? `<button data-o="apagar" class="perigo">${m.meu ? 'Apagar para todos' : 'Remover como equipe'}</button>` : ''}${m.meu ? '' : '<button data-o="denunciar" class="perigo">Denunciar</button>'}<button data-o="sair">Cancelar</button></div>`);
+    f.onclick = async (e) => {
+      const o = e.target.closest('[data-o]'); if (!o) return; const k = o.dataset.o;
+      if (k === 'denunciar') { f.innerHTML = `<h2>O que tem de errado?</h2><p class="dica">A equipe vai ver só esta mensagem.</p><div class="menu">${MOTIVOS.map((t) => `<button data-m>${t}</button>`).join('')}</div>`; $$('[data-m]', f).forEach((b) => (b.onclick = async () => { fecharFolha(); if ((await rede('denunciarMsg', { id: m.id, motivo: b.textContent })).ok) aviso('Denúncia enviada pra equipe.'); })); return; }
+      fecharFolha();
+      if (k === 'copiar') aviso((await B.copiar(m.texto)) ? 'Copiado!' : 'Não consegui copiar.');
+      if (k === 'ver') { fecharZap(); abrirPerfil(m.de.usuario); }
+      if (k === 'apagar' && (await rede('apagarMsg', { id: m.id })).ok) { m.apagada = true; Z && pintarZap(); }
+    };
+  }
+  function fecharZap() { if ($('#zap').hidden) return false; $('#zap').hidden = true; $('#zap').innerHTML = ''; Z = null; clearTimeout(zapT); if ($('#t-chat').classList.contains('ativa')) conversas(true); pulsar(); return true; }
+  // bolinhas de avisos e conversas
+  let pulsoT = 0;
+  function pulsar() {
+    clearTimeout(pulsoT); if (estado !== 'pronto') return; const naLista = $('#t-chat').classList.contains('ativa');
+    pulsoT = setTimeout(async () => { if (!document.hidden && !Z) { if (naLista) await conversas(true); else { const r = await rede('pulso', {}, true); if (r.ok) { contar(r.zap); if (r.novas) $('#sinoPonto').hidden = false; } } } pulsar(); }, naLista ? 7000 : 30000);
+  }
+
   // ---------------- aparência
   const MODOS = { ceu: 'Céu', escuro: 'Noite', cinza: 'Cinza Brooklyn', branco: 'Branco', algodao: 'Algodão-doce', menta: 'Menta', por: 'Pôr do sol', neon: 'Neon' };
   const botoesModo = (at) => { const f = /^f|mulher|menina/.test(genero), m = /^m|homem|menino/.test(genero); const o = f ? ['algodao', 'ceu', 'menta', 'por', 'branco', 'neon', 'cinza', 'escuro'] : m ? ['escuro', 'neon', 'cinza', 'por', 'ceu', 'branco', 'menta', 'algodao'] : Object.keys(MODOS); return o.map((k) => `<button type="button" data-modo="${k}" aria-pressed="${k === at}"><i data-tema="${k}"></i>${MODOS[k]}</button>`).join(''); };
@@ -363,8 +470,8 @@
   // ---------------- equipe: denúncias e BK Studio
   $('#irDenuncias').onclick = async () => {
     const f = folha('Denúncias', '<p class="vazio">Carregando…</p>', 'cheia');
-    const pintar = (l) => { f.innerHTML = l.length ? l.map((p) => `<div class="denuncia"><p><b>${plural(p.denuncias, 'denúncia', 'denúncias')}</b> ${esc(p.motivos || '')}</p>${carta(p)}<div class="pf__b"><button class="pilula pilula--linha" data-mantem="${p.id}">Manter</button><button class="pilula perigo-b" data-remove="${p.id}">Remover</button></div></div>`).join('') : '<p class="vazio">Nenhuma denúncia em aberto.</p>'; olhar(f); $$('[data-mantem]', f).forEach((b) => (b.onclick = async () => pintar(lista((await rede('denuncias', { manter: +b.dataset.mantem })).lista)))); $$('[data-remove]', f).forEach((b) => (b.onclick = async () => { if ((await rede('apagar', { id: +b.dataset.remove })).ok) { sumir(+b.dataset.remove); pintar(lista((await rede('denuncias')).lista)); } })); };
-    const r = await rede('denuncias'); r.ok ? pintar(lista(r.lista)) : fecharFolha();
+    const pintar = (l, ms = []) => { f.innerHTML = l.length || ms.length ? ms.map((m) => `<div class="denuncia"><p><b>${plural(m.denuncias, 'denúncia', 'denúncias')}</b> ${esc(m.motivos || '')} · ${m.sala ? 'Sala da cidade' : 'conversa privada'}</p><div class="den-msg"><button class="quem" data-u="${esc(m.autor.usuario)}">${rostoDe(m.autor)}<span><b>${esc(m.autor.usuario)}</b><small>${tempo(m.ts)}</small></span></button>${m.foto ? `<span class="msg__f">${img(m.foto)}</span>` : ''}${m.texto ? `<p>${esc(m.texto)}</p>` : ''}</div><div class="pf__b"><button class="pilula pilula--linha" data-mantemm="${m.id}">Manter</button><button class="pilula perigo-b" data-removem="${m.id}">Remover</button></div></div>`).join('') + l.map((p) => `<div class="denuncia"><p><b>${plural(p.denuncias, 'denúncia', 'denúncias')}</b> ${esc(p.motivos || '')}</p>${carta(p)}<div class="pf__b"><button class="pilula pilula--linha" data-mantem="${p.id}">Manter</button><button class="pilula perigo-b" data-remove="${p.id}">Remover</button></div></div>`).join('') : '<p class="vazio">Nenhuma denúncia em aberto.</p>'; olhar(f); const de = async (d) => { const x = await rede('denuncias', d); pintar(lista(x.lista), lista(x.msgs)); }; $$('[data-mantem]', f).forEach((b) => (b.onclick = () => de({ manter: +b.dataset.mantem }))); $$('[data-mantemm]', f).forEach((b) => (b.onclick = () => de({ manterMsg: +b.dataset.mantemm }))); $$('[data-removem]', f).forEach((b) => (b.onclick = async () => { if ((await rede('apagarMsg', { id: +b.dataset.removem })).ok) de(); })); $$('[data-remove]', f).forEach((b) => (b.onclick = async () => { if ((await rede('apagar', { id: +b.dataset.remove })).ok) { sumir(+b.dataset.remove); de(); } })); };
+    const r = await rede('denuncias'); r.ok ? pintar(lista(r.lista), lista(r.msgs)) : fecharFolha();
   };
   $('#irStudio').onclick = async () => {
     aviso('Abrindo o BK Studio…', 1500); try { const r = await B.portal('eu', { querStudio: true }); if (r.perfil && r.perfil.studio) { localStorage.setItem('bk:token', r.perfil.studio); localStorage.setItem('bk:conta', r.perfil.conta); } } catch (e) {}
@@ -377,8 +484,8 @@
   // ---------------- liga tudo
   let ultimaTela = 'inicio';
   document.addEventListener('click', (e) => { if (e.target.closest('.abas [data-ir=perfil]')) pilhaPerfil = []; }, true);
-  document.addEventListener('bk:tela', ({ detail: t }) => { fecharFolha(); if (t === 'perfil') perfil(); else if (['inicio', 'buscar', 'reels', 'avisos'].includes(t)) { ultimaTela = t; pilhaPerfil = []; } if (t === 'reels') reels(); if (t === 'buscar') explorar(); if (t === 'avisos') atividade(); document.body.classList.toggle('em-reels', t === 'reels'); });
+  document.addEventListener('bk:tela', ({ detail: t }) => { fecharFolha(); if (t === 'perfil') perfil(); else if (['inicio', 'buscar', 'reels', 'avisos'].includes(t)) { ultimaTela = t; pilhaPerfil = []; } if (t === 'reels') reels(); if (t === 'buscar') explorar(); if (t === 'avisos') atividade(); if (t === 'chat') conversas(); pulsar(); document.body.classList.toggle('em-reels', t === 'reels'); });
   document.addEventListener('bk:conta', (e) => { conta = e.detail; R = null; entrar(); });
-  window.BKRede = { feed: () => feed(false), seguindo, stories, voltar: () => fecharStudio() || fecharEditor() || fecharFolha() || (!B.storyAberto() && $('#t-perfil').classList.contains('ativa') && pilhaPerfil.length > 0 && (voltarPerfil(), true)) };
+  window.BKRede = { feed: () => feed(false), seguindo, stories, voltar: () => fecharStudio() || fecharEditor() || fecharFolha() || fecharZap() || (!B.storyAberto() && $('#t-perfil').classList.contains('ativa') && pilhaPerfil.length > 0 && (voltarPerfil(), true)) };
   if (!B.logado()) { ajustes(); pintarFeed(); }
 })();
