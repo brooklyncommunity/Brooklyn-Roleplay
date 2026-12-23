@@ -120,6 +120,7 @@
     <div class="topo-tela"><button class="voltar" data-ir="perfil" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></div>
     <div class="lista-cartoes">
       <div class="cartao"><b>Aparência</b><p id="modoTxt">Escolha as cores do seu app.</p><div class="modos" id="modos"></div></div>
+      <div class="cartao" id="cxNotif" hidden><b>Notificações</b><p id="notifTxt"></p><button class="pilula" id="notifB" hidden></button><button class="pilula pilula--linha" id="notifFb" hidden>Enviar arquivo do Firebase</button><input type="file" id="fbArq" accept=".json,application/json" hidden /></div>
       <div class="cartao" id="qualChar" hidden><b>Personagem do perfil</b><p>Cada personagem tem o próprio celular e o próprio perfil.</p><div class="chars-lista" id="charsLista"></div></div>
       <div class="atalhos">
         <button id="irStudio" hidden>BK Studio</button><button id="irDenuncias" hidden>Denúncias da rede</button>
@@ -136,6 +137,15 @@
 
   <!-- ============ CONVERSA ABERTA ============ -->
   <section id="zap" role="dialog" aria-modal="true" aria-label="Conversa" hidden></section>
+
+  <!-- ============ TRAVA: desmaiado, preso, sem celular ou banido (igual no jogo) ============ -->
+  <section class="sempre-escuro" id="trava" role="alertdialog" aria-modal="true" aria-labelledby="trTit" hidden>
+    <div class="tr-gato" id="trGato"></div>
+    <h2 id="trTit"></h2>
+    <p id="trTxt"></p>
+    <div class="tr-tempo" id="trTempo" hidden><b id="trNum"></b><i><u id="trBarra"></u></i><small id="trPe"></small></div>
+    <div class="tr-b" id="trB"></div>
+  </section>
 
   <!-- ============ EDITORES E FOLHAS ============ -->
   <section id="editor" role="dialog" aria-modal="true" hidden></section>

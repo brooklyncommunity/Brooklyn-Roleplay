@@ -374,7 +374,7 @@
       let h = 5381; for (const x of t) for (let i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0; return h;
     } catch (e) { return null; }
   }
-  const ocupado = () => !!($('#splash') || !$('#visor').hidden || !$('#entrada').hidden || !$('#editor').hidden || !$('#folha').hidden || !$('#studio').hidden || !$('#zap').hidden || $('.bk-painel.on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''));
+  const ocupado = () => !!($('#splash') || !$('#visor').hidden || !$('#entrada').hidden || !$('#editor').hidden || !$('#folha').hidden || !$('#studio').hidden || !$('#zap').hidden || document.body.classList.contains('travado') || $('.bk-painel.on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''));
   async function vigiarAtualizacao() {
     let minha = await versaoNoSite(), ult = Date.now(), nova = false;
     const ver = async () => {
@@ -391,7 +391,7 @@
     barraDoCelular,
     portal, imagens, copiar, aviso, vibrar, esc, ir, guia, guardar, ler, quando, eu, abrirEntrada, ICO, cartaoOficial, pintarFeed, curtidas, carimbo,
     logado: () => !!token, oficiais: () => (ehPadrao ? [] : postsAtuais), padrao: () => (ehPadrao ? postsAtuais : []),
-    abrirStoryDe: (h) => { stories.push(h); abrirStory(stories.length - 1); }, storyAberto: () => !$('#visor').hidden,
+    fecharStory, abrirStoryDe: (h) => { stories.push(h); abrirStory(stories.length - 1); }, storyAberto: () => !$('#visor').hidden,
   };
 
   (async () => {

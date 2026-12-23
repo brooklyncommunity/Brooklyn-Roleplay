@@ -1,6 +1,6 @@
 {
   "name": "brooklyn-app",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "Miauh, o app oficial do Brooklyn Roleplay para Android",
   "scripts": {
@@ -15,6 +15,7 @@
     "@capacitor/core": "^7.0.0",
     "@capacitor/haptics": "^7.0.0",
     "@capacitor/preferences": "^7.0.0",
+    "@capacitor/push-notifications": "^7.0.0",
     "@capacitor/splash-screen": "^7.0.0",
     "@capacitor/status-bar": "^7.0.0",
     "@fontsource/anton": "^5.0.0",

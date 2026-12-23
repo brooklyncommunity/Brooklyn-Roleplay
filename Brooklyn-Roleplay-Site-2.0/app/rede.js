@@ -24,11 +24,12 @@
 
   // ---------------- conversa com o servidor
   let char = '', EU = null, estado = 'visitante';     // visitante | carregando | fora | semPersonagem | semPerfil | pronto
-  let equipe = false, chars = [], genero = '', conta = null;
+  let equipe = false, podeBanir = false, chars = [], genero = '', conta = null;
   async function rede(acao, dados = {}, quieto) {
     let r;
     try { r = await B.portal('rede', { acao, dados, char }); } catch (e) { r = { ok: false, fora: true, erro: 'Sem conexão com a cidade.' }; }
     if (r.erro === 'Ação desconhecida.') r.fora = r.chegando = true;
+    if (r.trava && !Array.isArray(r.trava) && acao !== 'eu') { travar(r.trava); return r; }
     if (!r.ok && !quieto) aviso(r.erro || 'Não deu certo. Tente de novo.');
     return r;
   }
@@ -42,12 +43,14 @@
       genero = String((chars.find((c) => String(c.id) === char) || {}).genero || '').toLowerCase();
       estado = EU ? 'pronto' : 'semPerfil';
       if (r.novas) $('#sinoPonto').hidden = false; contar(r.zap);
+      PU = { ...(r.push || {}), direcao: !!r.podeFirebase }; podeBanir = !!r.podeBanir;
       if (EU && EU.tema && !(await B.ler('modoCor'))) modo(EU.tema);
     } else estado = r.semPersonagem ? 'semPersonagem' : r.chegando ? 'chegando' : 'fora';
-    pintarTudo(); pulsar();
+    const t = r.ok && r.trava; pintarTudo(); if (t || TR) travar(t || null); else pulsar();
+    ligarPush();
   }
   function pintarTudo() {
-    $('#irStudio').hidden = $('#irDenuncias').hidden = !equipe;
+    $('#irStudio').hidden = $('#irDenuncias').hidden = !equipe; pintarNotif();
     feed(true); seguindoPronto = false; if (!$('#feedSeg').hidden) seguindo();
     stories(); ajustes();
     if ($('#t-perfil').classList.contains('ativa')) perfil();
@@ -134,7 +137,7 @@
   });
   document.addEventListener('scroll', (e) => { const f = e.target; if (!f.matches || !f.matches('[data-fotos]')) return; const i = Math.round(f.scrollLeft / f.clientWidth), d = f.nextElementSibling; d && d.matches('.pontos') && $$('i', d).forEach((x, k) => x.classList.toggle('on', k === i)); }, true);
   function sumir(id) { $$(`[data-pid="${id}"]`).forEach((x) => x.remove()); $$(`[data-abre="${id}"]`).forEach((x) => x.remove()); delete POSTS[id]; }
-  const MOTIVOS = ['Ofensa ou preconceito', 'Conteúdo adulto', 'Golpe ou spam', 'Quebra de regra da cidade'];
+  const MOTIVOS = ['Ofensa ou preconceito', 'Pornografia ou conteúdo adulto', 'Golpe ou spam', 'Quebra de regra da cidade'];
   function opcoes(p) {
     const f = folha('', `<div class="menu">${p.eu || equipe ? `<button data-o="apagar" class="perigo">${p.eu ? 'Apagar publicação' : 'Remover como equipe'}</button>` : ''}${p.eu ? '' : '<button data-o="denunciar">Denunciar</button>'}<button data-o="sair">Cancelar</button></div>`);
     f.onclick = async (e) => {
@@ -244,6 +247,7 @@
     throw new Error('Essa foto é grande demais.');
   }
   async function subir(dataUrl) {
+    await conferir(dataUrl);
     const b = dataUrl.split(',')[1], up = Math.random().toString(36).slice(2, 12), T = 60000, total = Math.ceil(b.length / T); let r = {};
     for (let i = 0; i < total; i++) { r = await rede('foto', { up, i: i + 1, total, dados: b.slice(i * T, (i + 1) * T) }, true); if (!r.ok) throw new Error(r.erro || 'A foto não subiu.'); }
     if (!r.hash) throw new Error('A foto não chegou inteira.'); FOTOS[r.hash] = dataUrl; return r.hash;
@@ -427,7 +431,7 @@
         eu.msgs.forEach((m) => { if (ap.has(m.id) && !m.apagada) { m.apagada = true; mudou = 1; } });
         if ((r.lidoAte || 0) !== (eu.lidoAte || 0)) { eu.lidoAte = r.lidoAte; mudou = 1; }
         if (r.online !== eu.online || r.visto !== eu.visto) { eu.online = r.online; eu.visto = r.visto; topoZap(); }
-        if (mudou) pintarZap();
+        if (mudou) { const u = eu.msgs[eu.msgs.length - 1]; if (lista(r.msgs).length && u && !u.meu) tocar(); pintarZap(); }
       } else eu.falha++;
       baterZap();
     }, 3000 * Math.min(5, 1 + eu.falha));
@@ -447,9 +451,82 @@
   function fecharZap() { if ($('#zap').hidden) return false; $('#zap').hidden = true; $('#zap').innerHTML = ''; Z = null; clearTimeout(zapT); if ($('#t-chat').classList.contains('ativa')) conversas(true); pulsar(); return true; }
   // bolinhas de avisos e conversas
   let pulsoT = 0;
+  async function pulsoJa() { if (Z || TR || estado !== 'pronto') return; const a = nZap, r = await rede('pulso', {}, true); if (!r.ok) return; contar(r.zap); if (r.novas) $('#sinoPonto').hidden = false; if (nZap > a) { tocar(); if ($('#t-chat').classList.contains('ativa')) conversas(true); else aviso(nZap === 1 ? 'Você tem uma mensagem nova.' : `Você tem ${nZap} mensagens novas.`); } }
   function pulsar() {
-    clearTimeout(pulsoT); if (estado !== 'pronto') return; const naLista = $('#t-chat').classList.contains('ativa');
-    pulsoT = setTimeout(async () => { if (!document.hidden && !Z) { if (naLista) await conversas(true); else { const r = await rede('pulso', {}, true); if (r.ok) { contar(r.zap); if (r.novas) $('#sinoPonto').hidden = false; } } } pulsar(); }, naLista ? 7000 : 30000);
+    clearTimeout(pulsoT);
+    if (TR) { pulsoT = setTimeout(async () => { if (!document.hidden) { const r = await rede('estado', {}, true); if (r.ok && (!r.trava || Array.isArray(r.trava))) return travar(null); } pulsar(); }, 4000); return; }
+    if (estado !== 'pronto') return; const naLista = $('#t-chat').classList.contains('ativa');
+    pulsoT = setTimeout(async () => { if (!document.hidden && !Z) { if (naLista) await conversas(true); else await pulsoJa(); } pulsar(); }, naLista ? 7000 : 10000);
+  }
+
+  // ---------------- trava: o app fecha junto com o jogo (desmaiado, preso, sem celular, banido)
+  let TR = null, trEm = 0, trT = 0;
+  const TRAVAS = {
+    desmaiado: { tit: 'Você está desmaiado', txt: 'Seu celular caiu da sua mão. O Miauh volta quando o SAMU te reanimar.', pe: 'até a morte', gato: { palpE: 1.1, palpD: 1.1, bravo: 0, cabeca: -9 }, xis: true },
+    morto: { tit: 'Seu personagem morreu', txt: 'Ele está a caminho do hospital. O Miauh volta quando você acordar.', gato: { palpE: 1.1, palpD: 1.1, bravo: 0, cabeca: -9 }, xis: true },
+    preso: { tit: 'Você está preso', txt: 'A polícia ficou com o seu celular. O Miauh volta quando você for solto.', pe: 'de pena', gato: { palpE: .42, palpD: .42, bravo: 15 }, grade: true },
+    semcelular: { tit: 'Você está sem celular', txt: 'Seu personagem não tem um celular na mochila. Compre um na cidade e o Miauh abre com a mesma conta.', gato: { palpE: .2, palpD: .2, bravo: -11 } },
+    banido: { tit: 'Conta banida', txt: 'Você foi banido do Brooklyn.', pe: 'até acabar', gato: { palpE: .45, palpD: .45, bravo: 17 } },
+  };
+  const relogio = (s) => { s = Math.max(0, Math.ceil(s)); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, d = (v) => String(v).padStart(2, '0'); return h > 47 ? `${Math.round(h / 24)} dias` : h ? `${h}:${d(m)}:${d(s % 60)}` : `${d(m)}:${d(s % 60)}`; };
+  function travar(t) {
+    const e = $('#trava'), antes = TR; if (!t || Array.isArray(t) || !TRAVAS[t.tipo]) t = null; TR = t; trEm = Date.now();
+    document.body.classList.toggle('travado', !!t); clearInterval(trT);
+    if (!t) { e.hidden = true; if (antes) { vibrar(); aviso(antes.tipo === 'preso' ? 'Você está solto. Bem-vindo de volta!' : 'O Miauh voltou!'); pintarTudo(); } return pulsar(); }
+    const d = TRAVAS[t.tipo];
+    if (!antes || antes.tipo !== t.tipo) {
+      fecharFolha(); fecharZap(); fecharEditor(); B.fecharStory(); vibrar();
+      const verm = (s) => s.replace(/#89cff0/g, '#ff3d52').replace(/#dff5ff/g, '#ffe3e6').replace(/#1c3547/g, '#4a1119').replace(/#2b6f94/g, '#8c1f2d');
+      const xis = '<g transform="rotate(-9 100 126)" fill="none" stroke="#ff3d52" stroke-width="7" stroke-linecap="round"><path d="M62 76l22 20M84 76 62 96M116 76l22 20M138 76l-22 20"/></g></svg>';
+      $('#trGato').innerHTML = verm(window.BKGato.rosto(d.gato)).replace('</svg>', d.xis ? xis : '</svg>') + (d.grade ? '<span class="tr-grade"><i></i><i></i><i></i><i></i><i></i></span>' : ''); $('#trGato').className = 'tr-gato tr-' + t.tipo;
+      $('#trTit').textContent = d.tit;
+      $('#trB').innerHTML = (t.tipo === 'banido' ? '<button class="pilula" data-link="discord">Falar com a equipe</button><button class="pilula pilula--linha" data-tsair>Sair da conta</button>' : '')
+        + (chars.length > 1 && t.tipo !== 'banido' ? '<button class="pilula pilula--linha" data-tchar>Usar outro personagem</button>' : '') + (equipe && t.tipo !== 'banido' ? '<button class="pilula pilula--linha" data-tden>Denúncias</button><button class="pilula pilula--linha" data-tstudio>BK Studio</button>' : '');
+    }
+    $('#trTxt').textContent = d.txt + (t.tipo === 'preso' && t.motivo ? ` Motivo: ${t.motivo}.` : t.tipo === 'banido' && t.motivo ? ` Motivo: ${t.motivo}.` : '');
+    const tem = t.restante != null; $('#trTempo').hidden = !tem; $('#trTempo i').hidden = !t.total; $('#trPe').textContent = t.parado ? 'de pena · só corre com você na cidade' : d.pe || '';
+    const bate = () => { const r = t.parado ? t.restante : Math.max(0, t.restante - (Date.now() - trEm) / 1000); $('#trNum').textContent = relogio(r); if (t.total) $('#trBarra').style.transform = `scaleX(${Math.min(1, r / t.total)})`; };
+    if (tem) { bate(); trT = setInterval(bate, 250); }
+    e.hidden = false; pulsar();
+  }
+  $('#trB').onclick = (e) => {
+    if (e.target.closest('[data-tden]')) $('#irDenuncias').click(); if (e.target.closest('[data-tstudio]')) $('#irStudio').click(); if (e.target.closest('[data-tsair]')) { travar(null); $('#sair').click(); }
+    if (e.target.closest('[data-tchar]')) { const f = folha('Escolha o personagem', `<div class="menu">${chars.map((c) => `<button data-c="${esc(c.id)}">${esc(c.nome)}</button>`).join('')}</div>`); f.onclick = async (ev) => { const b = ev.target.closest('[data-c]'); if (!b) return; fecharFolha(); char = b.dataset.c; await B.guardar('char', char); pilhaPerfil = []; R = null; TR = null; entrar(); }; }
+  };
+
+  // ---------------- notificações no celular de verdade
+  const P = (window.Capacitor && window.Capacitor.Plugins) || {}, Push = P.PushNotifications; let PU = {}, pushOk = false, tokenPush = '', som = null;
+  function tocar() { try { som = som || new Audio('assets/miauh.mp3'); som.currentTime = 0; som.play().catch(() => {}); } catch (e) {} vibrar(); }
+  const podePush = async () => { try { return !!Push && PU.ligado && +(await P.App.getInfo()).build >= 8; } catch (e) { return false; } };
+  async function ligarPush(pedir) {
+    if (!(await podePush()) || estado !== 'pronto') return pintarNotif();
+    let p = await Push.checkPermissions(); if (p.receive !== 'granted' && (pedir || p.receive === 'prompt')) p = await Push.requestPermissions();
+    pushOk = p.receive === 'granted'; pintarNotif(); if (!pushOk) return;
+    await Push.createChannel({ id: 'miauh', name: 'Mensagens e avisos', description: 'Mensagens, curtidas e seguidores', importance: 5, visibility: 0, sound: 'miauh.wav', vibration: true, lights: true, lightColor: '#89cff0' });
+    if (tokenPush) return mandarToken(); await Push.register();
+  }
+  const mandarToken = () => rede('token', { token: tokenPush }, true);
+  if (Push) {
+    Push.addListener('registration', (t) => { tokenPush = t.value; B.guardar('push', tokenPush); mandarToken(); });
+    Push.addListener('pushNotificationReceived', () => { pulsoJa(); });
+    Push.addListener('pushNotificationActionPerformed', (a) => { const d = (a.notification && a.notification.data) || {}, abrir = () => { if (estado !== 'pronto') return setTimeout(abrir, 400); if (TR) return; if (d.abrir === 'zap' && d.usuario) { ir('chat'); abrirZap({ usuario: d.usuario }); } else ir('avisos'); }; abrir(); });
+  }
+  async function pintarNotif() {
+    const quem = estado === 'pronto', native = !!Push, b = $('#notifB'); $('#cxNotif').hidden = !(quem && (native || PU.direcao)); b.hidden = !(native && PU.ligado && !pushOk && await podePush()); b.textContent = 'Ativar notificações';
+    $('#notifTxt').textContent = !PU.ligado ? 'As notificações com o app fechado ainda não foram ligadas pela equipe.' : pushOk ? 'Ligadas. Mensagens e avisos chegam mesmo com o app fechado.' : native ? (await podePush() ? 'Receba mensagens e avisos mesmo com o app fechado.' : 'Baixe a versão nova do Miauh pra receber com o app fechado.') : 'Ligadas para quem usa o app no Android.';
+    if (PU.erro) $('#notifTxt').textContent += ' ' + PU.erro; $('#notifFb').hidden = !PU.direcao; $('#notifFb').textContent = PU.ligado ? 'Trocar arquivo do Firebase' : 'Enviar arquivo do Firebase';
+  }
+  $('#notifB').onclick = async () => { await ligarPush(true); if (!pushOk) aviso('O Android bloqueou. Ative em Ajustes do celular > Apps > Miauh > Notificações.', 5000); };
+  $('#notifFb').onclick = () => $('#fbArq').click();
+  $('#fbArq').onchange = async (e) => { const a = e.target.files[0]; e.target.value = ''; if (!a) return; let c; try { c = JSON.parse(await a.text()); } catch (x) { return aviso('Esse arquivo não é um .json.'); } const r = await rede('firebase', { conta: { client_email: c.client_email, private_key: c.private_key, project_id: c.project_id } }); if (r.ok) { PU.ligado = true; PU.erro = ''; aviso('Notificações ligadas!'); ligarPush(); } };
+  document.addEventListener('click', (e) => { if (e.target.closest('#sair') && tokenPush) rede('token', { token: tokenPush, sair: true }, true); }, true);
+
+  // ---------------- foto adulta não sobe: o próprio celular confere antes de enviar
+  let filtroP = null;
+  const filtro = () => (filtroP = filtroP || new Promise((ok) => { const s = document.createElement('script'); s.src = 'filtro.js'; s.onload = () => ok(window.BKFiltro); s.onerror = () => { filtroP = null; ok(null); }; document.head.append(s); }));
+  async function conferir(dataUrl) {
+    let r; try { const f = await filtro(); if (!f) return; const i = new Image(); i.src = dataUrl; await i.decode(); r = await Promise.race([f.olhar(i), new Promise((ok) => setTimeout(ok, 15000))]); } catch (e) { return; }
+    if (r && (r.Porn || 0) + (r.Hentai || 0) > .9) { rede('suspeita', {}, true); throw new Error('Essa foto parece ter conteúdo adulto e não pode ser enviada. Pornografia dá ban.'); }
   }
 
   // ---------------- aparência
@@ -470,7 +547,7 @@
   // ---------------- equipe: denúncias e BK Studio
   $('#irDenuncias').onclick = async () => {
     const f = folha('Denúncias', '<p class="vazio">Carregando…</p>', 'cheia');
-    const pintar = (l, ms = []) => { f.innerHTML = l.length || ms.length ? ms.map((m) => `<div class="denuncia"><p><b>${plural(m.denuncias, 'denúncia', 'denúncias')}</b> ${esc(m.motivos || '')} · ${m.sala ? 'Sala da cidade' : 'conversa privada'}</p><div class="den-msg"><button class="quem" data-u="${esc(m.autor.usuario)}">${rostoDe(m.autor)}<span><b>${esc(m.autor.usuario)}</b><small>${tempo(m.ts)}</small></span></button>${m.foto ? `<span class="msg__f">${img(m.foto)}</span>` : ''}${m.texto ? `<p>${esc(m.texto)}</p>` : ''}</div><div class="pf__b"><button class="pilula pilula--linha" data-mantemm="${m.id}">Manter</button><button class="pilula perigo-b" data-removem="${m.id}">Remover</button></div></div>`).join('') + l.map((p) => `<div class="denuncia"><p><b>${plural(p.denuncias, 'denúncia', 'denúncias')}</b> ${esc(p.motivos || '')}</p>${carta(p)}<div class="pf__b"><button class="pilula pilula--linha" data-mantem="${p.id}">Manter</button><button class="pilula perigo-b" data-remove="${p.id}">Remover</button></div></div>`).join('') : '<p class="vazio">Nenhuma denúncia em aberto.</p>'; olhar(f); const de = async (d) => { const x = await rede('denuncias', d); pintar(lista(x.lista), lista(x.msgs)); }; $$('[data-mantem]', f).forEach((b) => (b.onclick = () => de({ manter: +b.dataset.mantem }))); $$('[data-mantemm]', f).forEach((b) => (b.onclick = () => de({ manterMsg: +b.dataset.mantemm }))); $$('[data-removem]', f).forEach((b) => (b.onclick = async () => { if ((await rede('apagarMsg', { id: +b.dataset.removem })).ok) de(); })); $$('[data-remove]', f).forEach((b) => (b.onclick = async () => { if ((await rede('apagar', { id: +b.dataset.remove })).ok) { sumir(+b.dataset.remove); de(); } })); };
+    const pintar = (l, ms = []) => { f.innerHTML = l.length || ms.length ? ms.map((m) => `<div class="denuncia"><p><b>${plural(m.denuncias, 'denúncia', 'denúncias')}</b> ${esc(m.motivos || '')} · ${m.sala ? 'Sala da cidade' : 'conversa privada'}</p><div class="den-msg"><button class="quem" data-u="${esc(m.autor.usuario)}">${rostoDe(m.autor)}<span><b>${esc(m.autor.usuario)}</b><small>${tempo(m.ts)}</small></span></button>${m.foto ? `<span class="msg__f">${img(m.foto)}</span>` : ''}${m.texto ? `<p>${esc(m.texto)}</p>` : ''}</div><div class="pf__b"><button class="pilula pilula--linha" data-mantemm="${m.id}">Manter</button><button class="pilula perigo-b" data-removem="${m.id}">Remover</button>${podeBanir ? `<button class="pilula perigo-b" data-banir="msg:${m.id}" data-motivo="${esc(m.motivos || '')}">Banir</button>` : ''}</div></div>`).join('') + l.map((p) => `<div class="denuncia"><p><b>${plural(p.denuncias, 'denúncia', 'denúncias')}</b> ${esc(p.motivos || '')}</p>${carta(p)}<div class="pf__b"><button class="pilula pilula--linha" data-mantem="${p.id}">Manter</button><button class="pilula perigo-b" data-remove="${p.id}">Remover</button>${podeBanir && !p.eu ? `<button class="pilula perigo-b" data-banir="id:${p.id}" data-motivo="${esc(p.motivos || '')}">Banir</button>` : ''}</div></div>`).join('') : '<p class="vazio">Nenhuma denúncia em aberto.</p>'; olhar(f); const de = async (d) => { const x = await rede('denuncias', d); pintar(lista(x.lista), lista(x.msgs)); }; $$('[data-banir]', f).forEach((b) => (b.onclick = async () => { if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Confirmar ban'; return; } b.disabled = true; const [k, v] = b.dataset.banir.split(':'), r = await rede('banir', { [k]: +v, motivo: b.dataset.motivo }); if (r.ok) { aviso(`@${r.usuario} foi banido do servidor.`); if (k === 'id') sumir(+v); de(); } else b.disabled = false; })); $$('[data-mantem]', f).forEach((b) => (b.onclick = () => de({ manter: +b.dataset.mantem }))); $$('[data-mantemm]', f).forEach((b) => (b.onclick = () => de({ manterMsg: +b.dataset.mantemm }))); $$('[data-removem]', f).forEach((b) => (b.onclick = async () => { if ((await rede('apagarMsg', { id: +b.dataset.removem })).ok) de(); })); $$('[data-remove]', f).forEach((b) => (b.onclick = async () => { if ((await rede('apagar', { id: +b.dataset.remove })).ok) { sumir(+b.dataset.remove); de(); } })); };
     const r = await rede('denuncias'); r.ok ? pintar(lista(r.lista), lista(r.msgs)) : fecharFolha();
   };
   $('#irStudio').onclick = async () => {
