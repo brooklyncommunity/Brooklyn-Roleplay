@@ -29,7 +29,7 @@
   // ---------------- utilidades
   let avisoT;
   const aviso = (t, ms = 3000) => { const a = $('#aviso'); a.textContent = t; a.hidden = false; clearTimeout(avisoT); avisoT = setTimeout(() => (a.hidden = true), ms); };
-  const vibrar = () => { try { P.Haptics && P.Haptics.impact({ style: 'LIGHT' }); } catch (e) {} };
+  const vibrar = () => { if (document.documentElement.dataset.semvib) return; try { P.Haptics && P.Haptics.impact({ style: 'LIGHT' }); } catch (e) {} };
   const guardar = async (k, v) => { try { if (P.Preferences) await P.Preferences.set({ key: k, value: v ?? '' }); else localStorage.setItem(k, v ?? ''); } catch (e) {} };
   const ler = async (k) => { try { if (P.Preferences) return (await P.Preferences.get({ key: k })).value || ''; return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   async function copiar(t) {
@@ -178,7 +178,7 @@
   // ---------------- buscar
   const LUGARES = [
     ['Como entrar na cidade', 'jogar entrar pc mta launcher instalar', 'ir', 'guia'], ['Fazer a WL', 'whitelist wl discord aprovacao', 'link', 'discord'], ['Regras da cidade', 'regras rdm vdm punicao', 'link', 'regras'],
-    ['Copiar o IP do servidor', 'ip servidor conectar', 'ip', ''], ['Comprar PV', 'loja pv pix vip comprar', 'link', 'loja'], ['Conversas', 'chat zap mensagem conversar sala bkchat', 'ir', 'chat'], ['Fórum', 'forum topico denuncia postar', 'link', 'forum'], ['Minha conta', 'conta perfil login personagem', 'ir', 'conta'],
+    ['Copiar o IP do servidor', 'ip servidor conectar', 'ip', ''], ['Comprar PV', 'loja pv pix vip comprar', 'link', 'loja'], ['Conversas', 'chat zap mensagem conversar sala bkchat', 'ir', 'chat'], ['Fórum', 'forum topico denuncia postar', 'link', 'forum'], ['Minha conta', 'conta perfil login personagem', 'ir', 'conta'], ['Miauh Club', 'club grupo comunidade faccao fac policia hospital mecanico groove balas', 'ir', 'club'], ['Configurações', 'ajustes configuracao tema cor notificacao privacidade termos regras', 'ir', 'ajustes'],
   ];
   const semAcento = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function buscar() {
@@ -366,7 +366,7 @@
 
   // ---------------- atualização sozinha: as telas vêm do site. Se mudou algo lá, o app
   // recarrega ao voltar pra ele ou depois de uns minutos, sem atrapalhar quem está no meio de algo.
-  const PARTES = ['./', 'app.js', 'rede.js', 'entrada.js', 'gato.js', 'app.css', 'social.css', 'entrada.css', 'rede.css'];
+  const PARTES = ['./', 'app.js', 'rede.js', 'entrada.js', 'gato.js', 'app.css', 'social.css', 'entrada.css', 'rede.css', 'mais.css', 'club.js', 'live.js', 'textos.js', 'mais.js'];
   async function versaoNoSite() {
     if (navigator.onLine === false) return null;
     try {
@@ -374,7 +374,7 @@
       let h = 5381; for (const x of t) for (let i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0; return h;
     } catch (e) { return null; }
   }
-  const ocupado = () => !!($('#splash') || !$('#visor').hidden || !$('#entrada').hidden || !$('#editor').hidden || !$('#folha').hidden || !$('#studio').hidden || !$('#zap').hidden || document.body.classList.contains('travado') || $('.bk-painel.on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''));
+  const ocupado = () => !!($('#splash') || !$('#visor').hidden || !$('#entrada').hidden || !$('#editor').hidden || !$('#folha').hidden || !$('#studio').hidden || !$('#zap').hidden || !$('#live').hidden || document.body.classList.contains('travado') || $('.bk-painel.on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''));
   async function vigiarAtualizacao() {
     let minha = await versaoNoSite(), ult = Date.now(), nova = false;
     const ver = async () => {

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="social.css" />
   <link rel="stylesheet" href="entrada.css" />
   <link rel="stylesheet" href="rede.css" />
+  <link rel="stylesheet" href="mais.css" />
 </head>
 <body class="sem-bk">
   <canvas id="fx"></canvas>
@@ -18,7 +19,7 @@
   <!-- ============ INÍCIO ============ -->
   <section class="tela ativa" id="t-inicio">
     <header class="barra">
-      <div class="marca marca--miauh"><img src="assets/miauh.png" alt="" /><b>Miauh</b><em id="tema" hidden></em></div>
+      <div class="marca marca--miauh"><img src="assets/miauh.png" alt="" /><b>Miauh</b><button class="devs-pil" id="irDevs" data-ir="devs" hidden>Devs</button><em id="tema" hidden></em></div>
       <div class="barra__dir">
         <button class="redondo" id="novoPost" aria-label="Criar publicação"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="redondo" id="sino" aria-label="Avisos"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21.500h4"/></svg><i class="ponto" id="sinoPonto" hidden></i></button>
@@ -30,6 +31,7 @@
     <div class="guias" role="tablist">
       <button role="tab" id="gFeed" aria-selected="true" aria-controls="feed">Pra você</button>
       <button role="tab" id="gSeguindo" aria-selected="false" aria-controls="feedSeg">Seguindo</button>
+      <button role="tab" id="gReels" aria-selected="false" data-ir="reels">Reels</button>
       <button role="tab" id="gCidade" aria-selected="false" aria-controls="cidadeAba">Cidade</button>
     </div>
     <div class="feed" id="feedSeg" role="tabpanel" hidden></div>
@@ -116,24 +118,30 @@
   <!-- ============ PERFIL (o meu ou de outra pessoa) ============ -->
   <section class="tela" id="t-perfil"></section>
 
-  <!-- ============ AJUSTES ============ -->
+  <!-- ============ AJUSTES (as seções são montadas em mais.js) ============ -->
   <section class="tela" id="t-ajustes">
-    <div class="topo-tela"><button class="voltar" data-ir="perfil" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></div>
-    <div class="lista-cartoes">
-      <div class="cartao"><b>Aparência</b><p id="modoTxt">Escolha as cores do seu app.</p><div class="modos" id="modos"></div></div>
-      <div class="cartao" id="cxNotif" hidden><b>Notificações</b><p id="notifTxt"></p><button class="pilula" id="notifB" hidden></button><button class="pilula pilula--linha" id="notifFb" hidden>Enviar arquivo do Firebase</button><input type="file" id="fbArq" accept=".json,application/json" hidden /></div>
-      <div class="cartao" id="qualChar" hidden><b>Personagem do perfil</b><p>Cada personagem tem o próprio celular e o próprio perfil.</p><div class="chars-lista" id="charsLista"></div></div>
-      <div class="atalhos">
-        <button id="irStudio" hidden>BK Studio</button><button id="irDenuncias" hidden>Denúncias da rede</button>
-        <button data-ir="conta">Conta do jogo</button><button data-ir="loja">Loja</button><button data-link="regras">Regras da cidade</button>
-      </div>
-    </div>
+    <div class="topo-tela"><button class="voltar" data-ir="perfil" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Configurações</h1></div>
+    <div id="ajIndice"></div>
+    <div class="cartao aj-char" id="qualChar" hidden><b>Personagem do perfil</b><p>Cada personagem tem o próprio perfil.</p><div class="chars-lista" id="charsLista"></div></div>
   </section>
+  <section class="tela" id="t-aj"><div class="topo-tela"><button class="voltar" data-ir="ajustes" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ajTit"></h1></div><div id="ajCorpo"></div>
+    <div class="cartao aj-notif" id="cxNotif" hidden><b>Neste aparelho</b><p id="notifTxt"></p><button class="pilula" id="notifB" hidden></button><button class="pilula pilula--linha" id="notifFb" hidden></button><input type="file" id="fbArq" accept=".json,application/json" hidden /></div>
+  </section>
+  <section class="tela" id="t-estilo"></section>
+
+  <!-- ============ MIAUH CLUB ============ -->
+  <section class="tela" id="t-club"></section>
+  <section class="tela" id="t-comunidade"></section>
+
+  <!-- ============ MIAUHDEVS (só equipe) ============ -->
+  <section class="tela" id="t-devs"></section>
+  <section id="live" class="sempre-escuro" role="dialog" aria-modal="true" aria-label="Live" hidden></section>
+  <section id="fechado" class="sempre-escuro" hidden><span data-rosto></span><h2>O Miauh está em manutenção</h2><p id="fechadoTxt"></p></section>
 
   <!-- ============ BK STUDIO (só equipe) ============ -->
-  <section class="sempre-escuro" id="studio" hidden>
-    <header><button class="voltar" id="studioVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>BK Studio</b></header>
-    <iframe id="studioTela" title="BK Studio"></iframe>
+  <section id="studio" hidden>
+    <header><button class="voltar" id="studioVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>MiauhDevs</b></header>
+    <iframe id="studioTela" title="MiauhDevs"></iframe>
   </section>
 
   <!-- ============ CONVERSA ABERTA ============ -->
@@ -158,7 +166,7 @@
     <button class="ativa" data-ir="inicio" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M4 11 12 4.500 20 11v8.500h-5.500V14h-5v5.500H4z"/></svg></button>
     <button data-ir="buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></button>
     <button class="bk-meio" id="bkMeio" aria-label="Falar com o BK, ajudante do Brooklyn"><span data-rosto></span></button>
-    <button data-ir="reels" aria-label="Reels"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 9h16M9 4l2.500 5M14.500 4 17 9M10.500 12.500v4l3.500-2z"/></svg></button>
+    <button data-ir="club" aria-label="Miauh Club" class="aba-club"><svg viewBox="0 0 24 24"><circle cx="8.500" cy="8.500" r="3.300"/><circle cx="16.500" cy="9.500" r="2.600"/><path d="M2.800 19c.5-3.600 2.800-5.300 5.700-5.300s5.200 1.700 5.700 5.300M15.500 14.300c2.900-.3 5.100 1.200 5.700 4.700"/></svg><i class="conta-n" id="clubN" hidden></i></button>
     <button data-ir="perfil" aria-label="Meu perfil" id="abaPerfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.6-4 3.700-6 7.500-6s6.900 2 7.500 6z"/></svg></button>
   </nav>
 
@@ -200,6 +208,10 @@
   <script src="entrada.js"></script>
   <script src="app.js"></script>
   <script src="rede.js"></script>
+  <script src="club.js"></script>
+  <script src="live.js"></script>
+  <script src="textos.js"></script>
+  <script src="mais.js"></script>
   <script src="/main/files/js/mascote.js" defer></script>
 </body>
 </html>

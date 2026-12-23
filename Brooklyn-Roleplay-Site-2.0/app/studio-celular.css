@@ -1,18 +1,12 @@
-/* BK Studio dentro do app: o menu lateral vira barra embaixo */
+/* MiauhDevs dentro do app: a navegação já está na tela do app, aqui fica só o conteúdo */
+#topo { display: none !important; }
 @media (max-width: 760px) {
-  #app { display: flex !important; flex-direction: column-reverse; height: 100vh; height: 100dvh; }
-  #lado { flex: 1; min-height: 0; }
-  #trilho { flex-direction: row !important; width: 100%; height: 64px; padding: 4px 8px !important; overflow-x: auto; border: 0 !important; border-top: 1px solid var(--linha2) !important; scrollbar-width: none; }
-  #trilho .marca, #trilho .esp, #trilho a.nav { display: none !important; }
-  #navs { display: flex; gap: 4px; flex: none; }
-  #btnSair { display: none; }
-  #trilho { background: #0b0c10 !important; position: relative; z-index: 5; flex: none; }
-  .nav { flex: none; width: 66px; } .nav.on::before { display: none; }
-  #topo { padding: 10px 14px; gap: 10px; } #topo h1, #ticker { display: none; } #topo .vivo { flex: 1; }
-  #tela { padding: 14px !important; overflow-x: hidden; }
+  #app { display: block !important; height: 100vh; height: 100dvh; } #trilho { display: none !important; }
+  #lado { height: 100%; } #tela { padding: 8px 14px 30px !important; overflow-x: hidden; } .titulo h2 { font-size: 25px; }
   #gaveta { width: 100% !important; max-width: 100% !important; }
   .modal .caixa { width: calc(100vw - 24px) !important; max-height: 88vh; overflow: auto; }
   #tela [style*="grid-template-columns"], #tela .grid, #tela .cols, #tela .duas { grid-template-columns: minmax(0, 1fr) !important; }
+  #tela .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; } #tela .g4 .num { font-size: 26px; }
   #tela table { display: block; overflow-x: auto; max-width: 100%; }
-  input, select, textarea { font-size: 16px !important; }
+  input, select, textarea { font-size: 16px !important; } .btn { min-height: 42px; }
 }
