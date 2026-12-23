@@ -521,6 +521,26 @@
   $('#fbArq').onchange = async (e) => { const a = e.target.files[0]; e.target.value = ''; if (!a) return; let c; try { c = JSON.parse(await a.text()); } catch (x) { return aviso('Esse arquivo não é um .json.'); } const r = await rede('firebase', { conta: { client_email: c.client_email, private_key: c.private_key, project_id: c.project_id } }); if (r.ok) { PU.ligado = true; PU.erro = ''; aviso('Notificações ligadas!'); ligarPush(); } };
   document.addEventListener('click', (e) => { if (e.target.closest('#sair') && tokenPush) rede('token', { token: tokenPush, sair: true }, true); }, true);
 
+  // ---------------- versão nova do APK: avisa quem está com o antigo (versao.json diz qual é a atual)
+  // build = versão atual (0 = sem aviso) · fixa = primeira versão com a chave fixa: abaixo dela precisa desinstalar
+  let VS = null;
+  const baixarApk = async () => { const url = 'https://www.brooklynroleplay.com.br/baixar'; try { if (P.AppLauncher) { await P.AppLauncher.openUrl({ url }); return; } } catch (e) {} window.open(url, '_blank'); };
+  function mostrarVersao() {
+    const des = VS.tenho < (VS.fixa || 1e9), passos = des ? ['Toque em <b>Baixar</b> e espere terminar.', '<b>Desinstale</b> este Miauh: segure o ícone e toque em Desinstalar.', 'Abra o arquivo baixado na pasta <b>Downloads</b> e instale.', 'Entre com a mesma conta do jogo.'] : ['Toque em <b>Baixar</b> e espere terminar.', 'Abra o arquivo e toque em <b>Atualizar</b>.'];
+    const f = folha('Saiu versão nova do Miauh', `<div class="versao"><p>${esc(VS.novo || 'Melhorias no app.')}</p><ol>${passos.map((t) => `<li><span>${t}</span></li>`).join('')}</ol>${des ? '<p class="versao__ok">Você não perde nada: conta, posts e conversas ficam guardados.</p>' : ''}<button class="pilula" data-baixa>Baixar</button><button class="pilula pilula--linha" data-depois>Depois</button></div>`);
+    $('[data-baixa]', f).onclick = () => { vibrar(); baixarApk(); }; $('[data-depois]', f).onclick = fecharFolha;
+  }
+  async function verVersao() {
+    try {
+      if (!P.App || !window.Capacitor.isNativePlatform()) return;
+      const [v, i] = await Promise.all([fetch('versao.json', { cache: 'no-cache' }).then((r) => r.json()), P.App.getInfo()]), tenho = +i.build || 0;
+      if (!v.build || tenho >= v.build) return; VS = { ...v, tenho }; $('#novaVersao').hidden = false;
+      const hoje = v.build + ':' + new Date().toDateString(); if ((await B.ler('versaoVista')) === hoje) return;
+      const abrir = () => { if ($('#splash') || !$('#entrada').hidden || !$('#folha').hidden || !$('#editor').hidden || !$('#zap').hidden || TR || B.storyAberto()) return setTimeout(abrir, 1500); B.guardar('versaoVista', hoje); mostrarVersao(); }; setTimeout(abrir, 1500);
+    } catch (e) {}
+  }
+  $('#novaVersao').onclick = mostrarVersao; verVersao();
+
   // ---------------- foto adulta não sobe: o próprio celular confere antes de enviar
   let filtroP = null;
   const filtro = () => (filtroP = filtroP || new Promise((ok) => { const s = document.createElement('script'); s.src = 'filtro.js'; s.onload = () => ok(window.BKFiltro); s.onerror = () => { filtroP = null; ok(null); }; document.head.append(s); }));
